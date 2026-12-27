@@ -99,9 +99,9 @@ def validate(work):
     (src / "src/lib.rs").write_text(atelier())
     (src / "Cargo.toml").write_text(code("l8.2-1"))
     (src / "pyproject.toml").write_text(code("l8.2-2"))
-    smart = ROOT / "projects/smartvalue"
+    orbit = ROOT / "projects/orbitlab"
     wheels = work / "target/wheels"
-    for folder in (smart / "native", src):
+    for folder in (orbit / "native", src):
         run(
             "maturin",
             "build",
@@ -117,8 +117,8 @@ def validate(work):
     python = env / "bin/python"
     run("uv", "pip", "install", "--python", python, "pytest", *wheels.glob("*.whl"))
     os.environ.pop("REFERENCE_ONLY", None)
-    run(python, "-m", "unittest", "discover", "-s", "tests", cwd=smart)
-    run(python, "demo.py", cwd=smart)
+    run(python, "-m", "unittest", "discover", "-s", "tests", cwd=orbit)
+    run(python, "demo.py", cwd=orbit)
     extra = {
         "l8.5-3": "test_rejected_update()",
         "s8.8-2": "test_smoke()",
@@ -129,8 +129,8 @@ signal.emit(4)
 signal.emit(9)
 assert events==[4]""",
         "l2.8-2": "assert expected([(1,3.,0),(1,4.,0)],1)==(1,3.,0)",
-        "l9.1-1": "assert not v.get() and v.version==2",
-        "l9.1-2": "from smartvalue_native import SmartBool\nassert exercise(SmartBool)[:2]==(False,2)",
+        "l9.1-1": "assert not v.in_shadow() and v.version==2",
+        "l9.1-2": "from orbitlab_native import EclipseTracker\nassert exercise(EclipseTracker)[:2]==(False,2)",
         "l9.2-2": "assert len(list(sequences(4)))==31",
         "l8.4-2": "b.reset()\nassert a.value==0.0 and before==1.0",
     }

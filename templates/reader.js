@@ -17,6 +17,10 @@ function storage(key,value) {
     return null;
   }
 }
+const languageLink = $("a[hreflang]");
+languageLink.addEventListener("click", () => {
+  storage("language", languageLink.hreflang);
+});
 function theme(value) {
   document.documentElement.dataset.theme=value;
   $(".theme").textContent=value==="dark"?"☀":"☾";

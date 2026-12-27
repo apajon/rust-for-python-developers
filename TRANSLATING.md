@@ -1,12 +1,23 @@
-# Translation guide
+# Translate the course
 
-French is the editorial source. Stable IDs are listed in curriculum/lessons.toml. Translate a lesson and its solution together. For example, copy content/fr/lessons/M2/2.2.md and content/fr/solutions/M2/2.2.md to the matching paths in content/en/.
+English and French are published today. Pull requests in other languages are welcome. A single translated lesson or solution is enough to get started. You can work from either edition. French is the editorial reference when the two differ.
 
-Keep IDs, type names, function names and exercise inputs unchanged. Translate prose only. Keep the same ordered {{example ...}} references across languages. The lesson title starts with a single #. Use ## for section titles, one line per paragraph and shared references for code. Solutions inherit the lesson title.
+## Start a new language
 
-Run python publish.py in the prepared environment and inspect both pages. Review the compiler diagnostics and numerical examples before merging. The build requires a complete pair for every ID in each published language. Run python tools/test_reader.py with Playwright and Chromium to verify language switching.
+1. Choose a lesson from [the English sources](content/en/lessons) or [the French sources](content/fr/lessons). Check open pull requests for work on the same lesson.
+2. Copy the file to `translations/drafts/<language>/lessons/M<number>/<id>.md`. For example, a Spanish version of 2.2 goes in `translations/drafts/es/lessons/M2/2.2.md`. Use a language tag such as `es`, `de` or `pt-BR`.
+3. Translate the prose and headings. Keep the lesson ID, code identifiers, exercise inputs and ordered `{{example ...}}` markers. Keep a single title starting with `# ` and section headings starting with `## `. Write one paragraph per line.
+4. Open a pull request naming the language and lesson. Mention the edition you used and any terminology you would like reviewed. A solution may follow in another PR under `translations/drafts/es/solutions/M2/2.2.md`. Solutions inherit their lesson title.
 
-To introduce another language, add it to the curriculum, supply modules.txt and extend the interface text and language menu in tools/web.py and templates/reader.js. Extend BOOKS in tools/book.py and supply the reading guide, references and SmartBool appendix. Keep the commands in the shared project README. Use --approve books to review this material separately.
+You can submit a translation entirely through GitHub. Local validation is optional. From the repository root run `python tools/translations.py` with Python 3.12 to check draft paths and references. Drafts do not change the published site, book builds or English review manifest. Leave the curriculum, build scripts and approval records to maintainers.
+
+## Correct an existing edition
+
+Edit the corresponding file under `content/en/` or `content/fr/`. Include the lesson number in your PR. A changed source can trigger a review request. A maintainer checks the paired page and records approval before publication.
+
+## Maintainer checklist
+
+Promote a new language once its lessons, solutions, module labels, reading guide and reference pages have been reviewed. Add the language to the curriculum, reader navigation, search, book configuration, lab exports, review tooling and tests together. Verify direct links and offline downloads before listing it in the README. Use `--approve books` to review the current editions’ introductory material separately.
 
 ## Review a change
 

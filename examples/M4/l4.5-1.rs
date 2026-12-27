@@ -1,5 +1,5 @@
 mod state {
-    pub struct StateValue<T> {
+    pub struct SampleSlot<T> {
         value:T,
         version:u64,
     }

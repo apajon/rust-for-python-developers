@@ -13,12 +13,31 @@ def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def check_drafts(root, ids):
+    """Validate only submitted pages, without requiring a complete new edition."""
+    drafts = root / "translations/drafts"
+    for path in drafts.rglob("*.md"):
+        parts = path.relative_to(drafts).parts
+        if len(parts) != 4 or parts[1] not in ("lessons", "solutions"):
+            raise ValueError(f"Invalid translation draft path: {path}")
+        _, kind, module, filename = parts
+        if path.stem not in ids or module != "M" + path.stem.split(".")[0]:
+            raise ValueError(f"Unknown lesson in {path}")
+        text = path.read_text(encoding="utf-8")
+        if not text.strip() or (kind == "lessons" and not text.startswith("# ")):
+            raise ValueError(f"Empty draft or missing lesson title in {path}")
+        source = root / "content/fr" / kind / module / filename
+        if "{{example" in MARK.sub("", text) or MARK.findall(text) != MARK.findall(source.read_text(encoding="utf-8")):
+            raise ValueError(f"Check shared example IDs and order in {path}")
+
+
 def snapshot(root, files):
     config = tomllib.loads((root / "curriculum/lessons.toml").read_text())
     src = config["source"]
     if src != "fr" or set(config["languages"]) != {"fr", "en"}:
         raise ValueError("Update the translation checker for the new language set")
     ids = config["lessons"]
+    check_drafts(root, ids)
     result = {}
     modules = max(int(n.split(".")[0]) for n in ids) + 1
     for lang in (src, "en"):
@@ -33,7 +52,7 @@ def snapshot(root, files):
         for lang in (src, "en")
         for name in ("references.md", "reperes.md")
     }
-    for file in ("content/en/smartvalue.md", "projects/smartvalue/README.md"):
+    for file in ("content/en/orbitlab.md", "projects/orbitlab/README.md"):
         result["books"][file] = digest((root / file).read_text(encoding="utf-8"))
     for n in ids:
         row = result[n] = {}

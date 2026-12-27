@@ -1,6 +1,6 @@
-from smartvalue_native import SmartBool
-v = SmartBool(False)
-v.add_on_change(lambda e: print(e.old_value, e.new_value))
+from orbitlab_native import EclipseTracker
+v = EclipseTracker(False)
+v.on_transition(lambda e: print(e.was_in_shadow, e.in_shadow))
 for x in (True, True, False):
-    v.set(x)
-print(v.get(), v.version)
+    v.observe(x)
+print(v.in_shadow(), v.version)

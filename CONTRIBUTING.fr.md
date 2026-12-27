@@ -1,6 +1,4 @@
-# Rust pour développeurs Python
-
-Un parcours en français et en anglais de 54 leçons, de la première compilation à une extension Python avec PyO3 et Maturin. Deux projets relient les chapitres, un robot planaire 2R et un conteneur événementiel SmartBool.
+# Contribuer au cours
 
 ## Prévisualisation
 
@@ -15,7 +13,7 @@ Ouvre http://127.0.0.1:8000/ ou directement _site/index.html. Le script construi
 
 Pour un nouveau dépôt, crée le dépôt vide sur GitHub puis pousse la branche main. Dans Settings > Pages > Build and deployment, choisis GitHub Actions comme source. Dans Actions > Livre et site, lance Run workflow sur main si nécessaire. L’étape deployment affiche l’adresse du site.
 
-Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI compile les exemples Rust, vérifie les erreurs attendues et teste les deux roues Python sous Linux. Les commandes de test natives figurent dans projects/smartvalue/README.md.
+Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI compile les exemples Rust, vérifie les erreurs attendues et teste les deux roues Python sous Linux. Les commandes de test natives figurent dans projects/orbitlab/README.md.
 
 ## Éditions autonomes
 
@@ -25,7 +23,7 @@ Pour la reliure, imprime les PDF séparément sur papier Lettre US (8,5 × 11 po
 
 ## Reconstruction sous macOS ou Linux
 
-Depuis le dossier livre, avec uv et un accès réseau pour le premier téléchargement, exécute cette commande.
+Depuis la racine du dépôt, avec uv et un accès réseau pour le premier téléchargement, exécute cette commande.
 
 ~~~sh
 uv run --no-project --python 3.12 --with reportlab==4.4.10 python tools/book.py
@@ -50,7 +48,7 @@ Après chaque modification, cette commande suffit hors ligne.
 
 modules.txt contient les noms des modules dans l’ordre. reperes.md et references.md sont communs aux deux volumes. Les annexes reprennent directement les fichiers des projets dans projects/. Pour inclure un nouveau fichier de projet, ajoute son chemin dans render() de tools/book.py. Les polices du PDF et leur licence sont fournies. Ne modifie pas directement les fichiers de editions/, remplacés à chaque génération.
 
-Le livre se reconstruit indépendamment de la compilation des exemples. Voir projects/smartvalue/README.md pour les tests et le paquet natif.
+Le livre se reconstruit indépendamment de la compilation des exemples. Voir projects/orbitlab/README.md pour les tests et le paquet natif.
 
 ## Exemples partagés
 
@@ -62,7 +60,7 @@ Appuie sur / pour chercher un titre, une notion ou un extrait. Les corrigés res
 
 La progression repose sur les identifiants des leçons, communs aux deux langues. Le thème et les préférences restent dans le stockage local du navigateur. Les données ne sont pas synchronisées entre appareils et disparaissent si tu effaces les données du site. Utilise le serveur local indiqué plus haut pour que toutes les pages partagent leur progression. La lecture directe du dossier _site reste possible hors ligne.
 
-Le test facultatif tools/test_reader.py vérifie le site après génération avec Playwright et Chromium. Voir README.md pour les commandes.
+Le test facultatif tools/test_reader.py vérifie le site après génération avec Playwright et Chromium. Voir CONTRIBUTING.md pour les commandes.
 
 ## Suivi des traductions
 
@@ -79,3 +77,11 @@ Références de relecture pour ce module
 - [Durées de vie](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
 - [Destructeurs](https://doc.rust-lang.org/reference/destructors.html)
 - [Remplacement](https://doc.rust-lang.org/std/mem/fn.replace.html)
+
+## Site publié
+
+Le soutien passe par un simple lien vers Buy Me a Coffee. Le bouton GitHub utilise .github/FUNDING.yml.
+
+Dans Settings → Secrets and variables → Actions → Variables, définis CF_WEB_ANALYTICS_TOKEN avec l’identifiant public du site apajon.github.io dans Cloudflare Web Analytics. N’utilise jamais un jeton API. Filtre les chemins commençant par /rust-for-python-developers/ pour distinguer les visites des autres projets du domaine. Une consultation directe d’un PDF ne déclenche aucune mesure de page.
+
+Le workflow ajoute le script aux pages interactives uniquement lors du déploiement de main. Sans variable, la publication continue sans statistiques. Une valeur non vide mal formée bloque le déploiement. La commande python tools/test_pages_analytics.py vérifie le comportement sur une copie temporaire avec une valeur fictive après la génération.

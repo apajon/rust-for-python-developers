@@ -51,21 +51,28 @@ def render(corr, lang="fr"):
         src=((base / "solutions")/p.parent.name/p.name if corr else p).read_text()
         entries.append((n,title,parse(src)))
     if corr:
-        for root,letter,files in [('robot','A',['Cargo.toml','src/main.rs']),('smartvalue','B',['README.md','core/Cargo.toml','core/src/lib.rs','native/Cargo.toml','native/pyproject.toml','native/src/lib.rs','reference.py','tests/test_contract.py','demo.py'])]:
+        for root,letter,files in [('robot','A',['Cargo.toml','src/main.rs']),('orbitlab','B',['README.md','core/Cargo.toml','core/src/lib.rs','native/Cargo.toml','native/pyproject.toml','native/src/lib.rs','reference.py','tests/test_contract.py','demo.py'])]:
             for i,f in enumerate(files,1):
                 src=(Path("projects")/root/f).read_text()
                 if lang == "en" and f == "README.md":
                     commands = next(v for k,v in parse(src) if k == "code")
-                    src = (base / "smartvalue.md").read_text().replace(
+                    src = (base / "orbitlab.md").read_text().replace(
                         "{{commands}}", "~~~sh\n" + commands + "\n~~~")
                 blocks=parse(src) if f.endswith('.md') else [('code',src)]
                 entries.append((letter+'.'+str(i),root+' / '+f,blocks))
     refs=(base / "references.md").read_text()
+    notice = tr("Licences et attribution", "Licensing and attribution")
+    credit = tr("Textes et illustrations", "Text and illustrations")
+    mit = Path("LICENSES/MIT.txt").read_text().strip().split("\n\n")
+    refs += (f"\n## {notice}\nRust for Python Developers © 2026 Adrien Pajon et al.\n"
+             "https://apajon.github.io/rust-for-python-developers/\n"
+             f"{credit} · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n"
+             "## Code · MIT License\n" + "\n".join(" ".join(x.splitlines()) for x in mit[1:]))
     entries.append(('R',tr('Pour aller plus loin','Further reading'),parse(refs)))
     intro=parse((base / "reperes.md").read_text())
     def group(n):
         a=n[0]
-        return 'M'+a+'   /   '+modules[int(a)] if a.isdigit() else {'A':tr('Annexe A   /   Robot planaire','Appendix A   /   Planar robot'),'B':tr('Annexe B   /   SmartValue','Appendix B   /   SmartValue'),'R':'Documentation'}[a]
+        return 'M'+a+'   /   '+modules[int(a)] if a.isdigit() else {'A':tr('Annexe A   /   Robot planaire','Appendix A   /   Planar robot'),'B':tr('Annexe B   /   OrbitLab','Appendix B   /   OrbitLab'),'R':'Documentation'}[a]
     for turn in range(2):
         if not turn: pages={}
         c=canvas.Canvas(str(dest/('Rust-V2-'+what+'.pdf')),pagesize=(612,792),invariant=1)
@@ -147,7 +154,7 @@ def render(corr, lang="fr"):
             c.line(x,792-y,x+42,792-y-37);c.line(x+42,792-y-37,x+63,792-y+21)
             for a,b in [(x,y),(x+42,y+37),(x+63,y-21)]:
                 c.setFillColor(HexColor(navy));c.circle(a,792-b,4,fill=1,stroke=0)
-        txt(82,659,tr('Robot planaire 2R   /   SmartValue   /   PyO3','Planar 2R robot   /   SmartValue   /   PyO3'),'b',14)
+        txt(82,659,tr('Robot planaire 2R   /   OrbitLab   /   PyO3','Planar 2R robot   /   OrbitLab   /   PyO3'),'b',14)
         txt(82,690,tr('2e édition    •    Rust 2024     •     CPython 3.12     •     Volume ','Second edition    •    Rust 2024     •     CPython 3.12     •     Volume ')+('II' if corr else 'I'),'s',11,accent)
         c.showPage()
         sheet('intro',tr('Mode de lecture','How to use this book'),intro,tr('Avant de commencer','Getting started'))

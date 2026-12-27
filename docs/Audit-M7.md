@@ -17,7 +17,7 @@ La grille exclut les titres, le code partagé et les blocs délimités. Elle com
 | 3.4 et 3.5 | L’explication anglaise omettait la copie d’un seul entier et le risque de mise à jour partielle. | Clarification des droits sur la slice et du calcul des deux candidats avant écriture. |
 | 3.6 et 3.8 | Les solutions donnaient peu de moyens de distinguer deux réparations compilables. | Inversion des arguments, déplacement de la lecture, comparaison des valeurs observées et de la sémantique Python. |
 | 4.5, 5.2 et 5.4 | Politique NaN implicite en anglais, dépendance à index, ambiguïté sur le moment où insert écrit. | Politique demandée explicitement, trace des quatre entrées, rappel de la mutation avant retour. |
-| 8.6 et 8.7 | Deux chronométrages utilisent des unités et statistiques différentes. Signal ne comporte aucun drapeau busy. | Distinction entre minimum par lot et médiane par appel, puis entre Signal et SmartBool. |
+| 8.6 et 8.7 | Deux chronométrages utilisent des unités et statistiques différentes. Signal ne comporte aucun drapeau busy. | Distinction entre minimum par lot et médiane par appel, puis entre Signal et EclipseTracker. |
 | 9.2 | Le générateur affichait des séquences sans effectuer la comparaison annoncée dans les tests. | Test différentiel exécuté sur les 62 scénarios et intégré à l’annexe des deux langues. |
 
 ## Prochaines révisions et critères d’acceptation

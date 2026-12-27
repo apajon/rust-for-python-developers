@@ -46,3 +46,16 @@ with ZipFile("_site/Rust-M8-Labs.zip") as z:
             if program.startswith("M3/s"):
                 assert link not in lessons
 print("Offline module verified")
+
+for path in Path("_site").rglob("*.html"):
+    page = path.read_text()
+    if path.stem in {"Course", "Solutions", "Cours", "Corriges"}:
+        assert "buymeacoffee" not in page
+    else:
+        assert page.count('href="https://buymeacoffee.com/adrienpajon"') == 1, path
+for path in Path("_site").rglob("*.zip"):
+    with ZipFile(path) as archive:
+        for item in archive.namelist():
+            if item.endswith(".html"):
+                assert b"buymeacoffee" not in archive.read(item)
+print("Support link restricted to the web reader")

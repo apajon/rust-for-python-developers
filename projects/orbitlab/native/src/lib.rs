@@ -2,7 +2,7 @@ use pyo3::prelude::*;
 use pyo3::exceptions::{
     PyOverflowError, PyRuntimeError, PyTypeError,
 };
-use smart_core::{Change, State};
+use orbitlab_core::{Change, State};
 use std::time::SystemTime;
 
 #[pyclass(frozen)]
@@ -11,9 +11,9 @@ struct Event(Change);
 #[pymethods]
 impl Event {
     #[getter]
-    fn old_value(&self) -> bool { self.0.old_value }
+    fn was_in_shadow(&self) -> bool { self.0.was_in_shadow }
     #[getter]
-    fn new_value(&self) -> bool { self.0.new_value }
+    fn in_shadow(&self) -> bool { self.0.in_shadow }
     #[getter]
     fn version(&self) -> u64 { self.0.version }
     #[getter]
@@ -23,13 +23,13 @@ impl Event {
 type Callback = Py<PyAny>;
 
 #[pyclass]
-struct SmartBool {
+struct EclipseTracker {
     state: State,
     busy: bool,
     groups: [Vec<Callback>; 4],
 }
 
-impl SmartBool {
+impl EclipseTracker {
     fn add(&mut self, py: Python<'_>, i: usize, cb: Callback)
         -> PyResult<()> {
         if !cb.bind(py).is_callable() {
@@ -41,7 +41,7 @@ impl SmartBool {
 }
 
 #[pymethods]
-impl SmartBool {
+impl EclipseTracker {
     #[new]
     fn new(value: bool) -> Self {
         Self {
@@ -50,19 +50,19 @@ impl SmartBool {
             groups: std::array::from_fn(|_| Vec::new()),
         }
     }
-    fn get(&self) -> bool { self.state.get() }
+    fn in_shadow(&self) -> bool { self.state.in_shadow() }
     #[getter]
     fn version(&self) -> u64 { self.state.version() }
     #[getter]
     fn timestamp_ns(&self) -> u128 { self.state.timestamp_ns() }
 
-    fn add_on_update(&mut self, py: Python<'_>, cb: Callback)
+    fn on_sample(&mut self, py: Python<'_>, cb: Callback)
         -> PyResult<()> { self.add(py,0,cb) }
-    fn add_on_change(&mut self, py: Python<'_>, cb: Callback)
+    fn on_transition(&mut self, py: Python<'_>, cb: Callback)
         -> PyResult<()> { self.add(py,1,cb) }
-    fn add_on_rise(&mut self, py: Python<'_>, cb: Callback)
+    fn on_ingress(&mut self, py: Python<'_>, cb: Callback)
         -> PyResult<()> { self.add(py,2,cb) }
-    fn add_on_fall(&mut self, py: Python<'_>, cb: Callback)
+    fn on_egress(&mut self, py: Python<'_>, cb: Callback)
         -> PyResult<()> { self.add(py,3,cb) }
 
     fn clear(slf: Py<Self>, py: Python<'_>) -> PyResult<()> {
@@ -71,18 +71,18 @@ impl SmartBool {
         Ok(())
     }
 
-    fn set(slf: Py<Self>, py: Python<'_>, value: bool)
+    fn observe(slf: Py<Self>, py: Python<'_>, value: bool)
         -> PyResult<()> {
         let (event, pending) = {
             let mut s = slf.try_borrow_mut(py)?;
             if s.busy {
-                return Err(PyRuntimeError::new_err("set récursif"));
+                return Err(PyRuntimeError::new_err("appel récursif"));
             }
             let now = SystemTime::now()
                 .duration_since(SystemTime::UNIX_EPOCH)
                 .map_err(|_| PyRuntimeError::new_err("horloge"))?
                 .as_nanos();
-            let e = s.state.set(value, now)
+            let e = s.state.observe(value, now)
                 .map_err(|_| PyOverflowError::new_err("version"))?;
             let mut todo = Vec::new();
             let mut append = |i: usize| {
@@ -91,7 +91,7 @@ impl SmartBool {
                 }
             };
             append(0);
-            if e.old_value != e.new_value {
+            if e.was_in_shadow != e.in_shadow {
                 append(1);
                 append(if value { 2 } else { 3 });
             }
@@ -99,7 +99,7 @@ impl SmartBool {
             (e, todo)
         };
 
-        // Aucun garde sur SmartBool pendant les rappels Python.
+        // Aucun garde sur EclipseTracker pendant les rappels Python.
         let outcome = (|| -> PyResult<()> {
             let e = Py::new(py, Event(event))?;
             for cb in pending {
@@ -113,8 +113,8 @@ impl SmartBool {
 }
 
 #[pymodule]
-fn smartvalue_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_class::<SmartBool>()?;
+fn orbitlab_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<EclipseTracker>()?;
     m.add_class::<Event>()?;
     Ok(())
 }

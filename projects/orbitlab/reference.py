@@ -4,13 +4,13 @@ from time import time_ns
 
 @dataclass(frozen=True)
 class Event:
-    old_value: bool
-    new_value: bool
+    was_in_shadow: bool
+    in_shadow: bool
     version: int
     timestamp_ns: int
 
 
-class SmartBool:
+class EclipseTracker:
     def __init__(self, value: bool):
         if type(value) is not bool:
             raise TypeError("bool attendu")
@@ -19,7 +19,7 @@ class SmartBool:
         self._busy = False
         self.clear()
 
-    def get(self):
+    def in_shadow(self):
         return self._value
 
     @property
@@ -38,23 +38,23 @@ class SmartBool:
             raise TypeError("callable attendu")
         self._groups[i].append(cb)
 
-    def add_on_update(self, cb):
+    def on_sample(self, cb):
         self._add(0, cb)
 
-    def add_on_change(self, cb):
+    def on_transition(self, cb):
         self._add(1, cb)
 
-    def add_on_rise(self, cb):
+    def on_ingress(self, cb):
         self._add(2, cb)
 
-    def add_on_fall(self, cb):
+    def on_egress(self, cb):
         self._add(3, cb)
 
-    def set(self, value: bool):
+    def observe(self, value: bool):
         if type(value) is not bool:
             raise TypeError("bool attendu")
         if self._busy:
-            raise RuntimeError("set récursif")
+            raise RuntimeError("appel récursif")
         old = self._value
         version = self.version + (old != value)
         if version >= 2**64:

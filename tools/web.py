@@ -12,6 +12,11 @@ from . import book
 from .snippets import expand
 
 
+COFFEE = "https://buymeacoffee.com/adrienpajon"
+REPO = "https://github.com/apajon/rust-for-python-developers"
+EXTERNAL_LINKS = {COFFEE, REPO, REPO + "/blob/main/LICENSE.md"}
+
+
 def article(text, fr):
     types = iter(re.findall(r"^~~~(\w+)", expand(text), re.M))
     body = []
@@ -34,7 +39,7 @@ def article(text, fr):
 
 
 def build(out, ids, languages, texts):
-    for file in ("site.css", "reader.js", "arm.svg"):
+    for file in ("site.css", "reader.js", "language.js", "arm.svg"):
         shutil.copyfile(Path("templates") / file, out / file)
     for lang in languages:
         fr = lang == "fr"
@@ -84,7 +89,7 @@ def build(out, ids, languages, texts):
 
         def page(title, body, kind="", n="", root=False):
             base = "" if root else "../../" if n else "../"
-            local = "fr/" if root else "../" if n else ""
+            local = "en/" if root else "../" if n else ""
             target = (
                 f"{kind}/{n}.html" if n and (alt, n, kind) in texts else "index.html"
             )
@@ -95,9 +100,10 @@ def build(out, ids, languages, texts):
                 if n
                 else ""
             )
+            preference = '<script src="language.js"></script>' if root else ""
             return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>
-<link rel="stylesheet" href="{base}site.css">
+{preference}<link rel="stylesheet" href="{base}site.css">
 <script src="{local}search.js" defer></script><script src="{base}reader.js" defer></script></head>
 <body data-id="{n}" data-prefix="{local}" data-kind="{kind}">
 <header class="bar"><div class="top">{menu}<a class="brand" aria-label="{name}" href="{local}index.html"><b>{{r}}</b><span>Rust for Python Developers</span></a>
@@ -108,8 +114,16 @@ def build(out, ids, languages, texts):
 <dialog aria-label="{button}"><div class="row"><input type="search" aria-label="{button}" placeholder="{t("Notion, code ou numéro de leçon", "Topic, code or lesson number")}"><button class="icon close" aria-label="{t("Fermer", "Close")}">×</button></div><div id="results"></div></dialog>
 </body></html>"""
 
+        def footer():
+            return f"""<footer class="course-footer">
+<div><strong>Adrien Pajon</strong><br>
+<a href="{REPO}">GitHub</a> · <a href="{REPO}/blob/main/LICENSE.md">{t("Licences","Licensing")}</a></div>
+<a class="coffee" href="{COFFEE}" rel="noopener noreferrer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M8 3v2m5-2v2M3 22h16"/></svg>
+{t("M’offrir un café","Buy me a coffee")}</a></footer>"""
+
         def home(root):
-            pre = "fr/" if root else ""
+            pre = "en/" if root else ""
             image = "" if root else "../"
             headline = t(
                 "Rust pour<br><em>développeurs Python</em>",
@@ -123,8 +137,8 @@ def build(out, ids, languages, texts):
                 f"""<section id="books"><h2>Livres et annexes</h2><p>Deux volumes au format Lettre, avec marges pour reliure recto verso.</p>
 <div class="actions"><a class="btn" href="{pre}Cours.pdf">Cours · PDF ↓</a><a class="btn" href="{pre}Corriges.pdf">Corrigés · PDF ↓</a><a class="btn" href="{pre}livres.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Corriges.html#toc">Annexes et solutions →</a></div></section>"""
                 if fr
-                else """<section id="books"><h2>Books and appendices</h2><p>Two US Letter volumes with mirrored margins for double-sided printing and binding.</p>
-<div class="actions"><a class="btn" href="Course.pdf">Course · PDF ↓</a><a class="btn" href="Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="Solutions.html#toc">Appendices and solutions →</a></div></section>"""
+                else f"""<section id="books"><h2>Books and appendices</h2><p>Two US Letter volumes with mirrored margins for double-sided printing and binding.</p>
+<div class="actions"><a class="btn" href="{pre}Course.pdf">Course · PDF ↓</a><a class="btn" href="{pre}Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="{pre}books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Solutions.html#toc">Appendices and solutions →</a></div></section>"""
             )
             lab_url = ("" if root else "../") + "Rust-M8-Labs.zip"
             lab_text = t("Module 3 · TP hors ligne", "Module 3 · Offline labs")
@@ -138,12 +152,12 @@ def build(out, ids, languages, texts):
 <a id="resume" class="btn primary" href="{pre}lessons/{visible[0]}.html">{t("Commencer", "Start reading")} →</a>{secondary}</div></div>
 <img src="{image}arm.svg" alt="{t("Schéma du bras à deux articulations", "Two-link arm diagram")}"></div>
 <div class="end"><h2>{t("Parcours", "Curriculum")}</h2>{progress}</div>
-<nav>{nav(pre)}</nav>{docs}<p class="notice" role="status"></p></main>""",
+<nav>{nav(pre)}</nav>{docs}{footer()}<p class="notice" role="status"></p></main>""",
                 root=root,
             )
 
         (dest / "index.html").write_text(home(False))
-        if fr:
+        if lang == "en":
             (out / "index.html").write_text(home(True))
         for kind in ("lessons", "solutions"):
             folder = dest / kind
@@ -178,7 +192,7 @@ def build(out, ids, languages, texts):
                 body = f"""<div class="reader"><aside id="sidebar">{progress}<nav>{nav("../", n)}</nav></aside>
 <main><article><div class="tag">{label} {n} &nbsp; / &nbsp; {section}</div><h1>{esc(titles[n])}</h1>{content}
 <div class="actions">{actions}</div><p role="status" class="notice"></p>
-<div class="pager">{prev}{nxt}</div></article></main>
+<div class="pager">{prev}{nxt}</div>{footer()}</article></main>
 <nav class="toc"><small>{t("Sur cette page", "On this page")}</small>{toc}</nav></div>"""
                 (folder / f"{n}.html").write_text(
                     page(f"{label} {n} · {titles[n]} | {name}", body, kind, n)
