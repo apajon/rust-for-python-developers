@@ -6,4 +6,4 @@ Keep IDs, type names, function names and exercise inputs unchanged. Translate pr
 
 Run python publish.py in the prepared environment and inspect both pages. Review the compiler diagnostics and numerical examples before merging. Missing pairs stay out of navigation. An incomplete pair fails the build.
 
-To introduce another language, add it to the curriculum, supply modules.txt and a home template, and extend the label dictionary and language menu in publish.py. Book templates currently target French only.
+To introduce another language, add it to the curriculum, supply modules.txt and extend the interface text and language menu in tools/web.py and templates/reader.js. Book templates currently target French only.

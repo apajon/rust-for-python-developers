@@ -1,0 +1,183 @@
+"""Static reader with a language-specific local search index."""
+
+import json
+import re
+import shutil
+from html import escape as esc
+from pathlib import Path
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import get_lexer_by_name
+from . import book
+from .snippets import expand
+
+
+def article(text, fr):
+    types = iter(re.findall(r"^~~~(\w+)", expand(text), re.M))
+    body = []
+    toc = []
+    for typ, v in book.parse(text):
+        if typ == "head":
+            anchor = f"s{len(toc) + 1}"
+            toc.append(f'<a href="#{anchor}">{esc(v)}</a>')
+            body.append(f'<h3 id="{anchor}">{esc(v)}</h3>')
+        elif typ == "body":
+            body.append(f"<p>{esc(v)}</p>")
+        else:
+            lang = next(types)
+            lexer = get_lexer_by_name(lang, stripnl=False, ensurenl=False)
+            code = highlight(v, lexer, HtmlFormatter(nowrap=True)).rstrip("\n")
+            body.append(
+                f'<figure><div class="tool">{lang.upper()}<button class="copy">{"Copier" if fr else "Copy"}</button></div><pre tabindex="0"><code>{code}</code></pre></figure>'
+            )
+    return "".join(body), "".join(toc)
+
+
+def build(out, ids, languages, texts):
+    for file in ("site.css", "reader.js", "arm.svg"):
+        shutil.copyfile(Path("templates") / file, out / file)
+    for lang in languages:
+        fr = lang == "fr"
+
+        def t(a, b):
+            return a if fr else b
+
+        alt = t("en", "fr")
+        name = t("Rust pour développeurs Python", "Rust for Python Developers")
+        dest = out / lang
+        dest.mkdir(exist_ok=True)
+        visible = [n for n in ids if (lang, n, "lessons") in texts]
+        titles = {n: texts[lang, n, "lessons"].splitlines()[0][2:] for n in visible}
+        modules = (Path("content") / lang / "modules.txt").read_text().splitlines()
+        index = [
+            dict(
+                id=n,
+                title=titles[n],
+                module=modules[int(n.split(".")[0])],
+                text=" ".join(v for _, v in book.parse(texts[lang, n, "lessons"])),
+            )
+            for n in visible
+        ]
+        (dest / "search.js").write_text(
+            "window.courseIndex=" + json.dumps(index, ensure_ascii=False) + ";"
+        )
+        progress = '<div class="progress"><div id="count"></div><div class="track"><i></i></div></div>'
+
+        def nav(prefix, current=""):
+            items = []
+            for i, module in enumerate(modules):
+                rows = [
+                    f'<a class="entry" data-id="{n}" '
+                    + ('aria-current="page" ' if current == n else "")
+                    + f'href="{prefix}lessons/{n}.html"><span>{n}</span>{esc(titles[n])}</a>'
+                    for n in visible
+                    if n.startswith(f"{i}.")
+                ]
+                if rows:
+                    opened = current.startswith(f"{i}.") or (
+                        not current and (i == 0 or not fr)
+                    )
+                    items.append(
+                        f"<details{' open' if opened else ''}><summary><b>{i:02}</b>{esc(module)}</summary>{''.join(rows)}</details>"
+                    )
+            return "".join(items)
+
+        def page(title, body, kind="", n="", root=False):
+            base = "" if root else "../../" if n else "../"
+            local = "fr/" if root else "../" if n else ""
+            target = (
+                f"{kind}/{n}.html" if n and (alt, n, kind) in texts else "index.html"
+            )
+            altlabel = alt.upper() if target != "index.html" else t("EN · aperçu", "FR")
+            button = t("Rechercher", "Search")
+            menu = (
+                '<button class="icon menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button>'
+                if n
+                else ""
+            )
+            return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>
+<link rel="stylesheet" href="{base}site.css">
+<script src="{local}search.js" defer></script><script src="{base}reader.js" defer></script></head>
+<body data-id="{n}" data-prefix="{local}" data-kind="{kind}">
+<header class="bar"><div class="top">{menu}<a class="brand" aria-label="{name}" href="{local}index.html"><b>{{r}}</b><span>Rust for Python Developers</span></a>
+<button class="find" aria-label="{button}"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M11 11l6 6"/></svg><span>{button}</span><kbd>/</kbd></button>
+<a hreflang="{alt}" href="{base}{alt}/{target}">{altlabel}</a>
+<button class="icon theme" aria-label="{t("Changer de thème", "Toggle theme")}">☾</button></div></header>
+{body}
+<dialog aria-label="{button}"><div class="row"><input type="search" aria-label="{button}" placeholder="{t("Notion, code ou numéro de leçon", "Topic, code or lesson number")}"><button class="icon close" aria-label="{t("Fermer", "Close")}">×</button></div><div id="results"></div></dialog>
+</body></html>"""
+
+        def home(root):
+            pre = "fr/" if root else ""
+            image = "" if root else "../"
+            headline = t(
+                "Rust pour<br><em>développeurs Python</em>",
+                "Rust for<br><em>Python Developers</em>",
+            )
+            desc = t(
+                "Du premier programme au module Python natif, explore Rust en programmant un bras robotisé et un registre de données avec PyO3.",
+                "Try a lesson on Rust structs with a two-link robotic arm. The full course and printable books are available in French.",
+            )
+            docs = (
+                f"""<section id="books"><h2>Livres et annexes</h2><p>Deux volumes au format Lettre, avec marges pour reliure recto verso.</p>
+<div class="actions"><a class="btn" href="{pre}Cours.pdf">Cours · PDF ↓</a><a class="btn" href="{pre}Corriges.pdf">Corrigés · PDF ↓</a><a class="btn" href="{pre}livres.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Corriges.html#toc">Annexes et solutions →</a></div></section>"""
+                if fr
+                else ""
+            )
+            secondary = (
+                '<a class="btn" href="#books">Livres hors ligne ↓</a>' if fr else ""
+            )
+            return page(
+                name,
+                f"""<main class="cover"><div class="hero"><div>
+<div class="tag">{t("Formation pratique", "English preview")} &nbsp; / &nbsp; Rust 2024 · PyO3</div>
+<h1>{headline}</h1><p>{desc}</p><div class="actions">
+<a id="resume" class="btn primary" href="{pre}lessons/{visible[0]}.html">{t("Commencer", "Start reading")} →</a>{secondary}</div></div>
+<img src="{image}arm.svg" alt="{t("Schéma du bras à deux articulations", "Two-link arm diagram")}"></div>
+<div class="end"><h2>{t("Parcours", "Curriculum")}</h2>{progress}</div>
+<nav>{nav(pre)}</nav>{docs}<p class="notice" role="status"></p></main>""",
+                root=root,
+            )
+
+        (dest / "index.html").write_text(home(False))
+        if fr:
+            (out / "index.html").write_text(home(True))
+        for kind in ("lessons", "solutions"):
+            folder = dest / kind
+            folder.mkdir(exist_ok=True)
+            course = kind == "lessons"
+            label = t("Leçon", "Lesson") if course else t("Corrigé", "Solution")
+            for pos, n in enumerate(visible):
+                content, toc = article(texts[lang, n, kind], fr)
+                pair = "solutions" if course else "lessons"
+                link = (
+                    t("Voir le corrigé", "View solution")
+                    if course
+                    else t("Retour au cours", "Back to lesson")
+                )
+                actions = f'<a class="btn" href="../{pair}/{n}.html">{link} →</a>'
+                if course:
+                    actions = (
+                        f'<button id="complete" class="btn primary" aria-pressed="false">{t("Marquer comme terminée", "Mark complete")}</button>'
+                        + actions
+                    )
+                prev = (
+                    f'<a href="{visible[pos - 1]}.html">← {visible[pos - 1]} · {esc(titles[visible[pos - 1]])}</a>'
+                    if pos
+                    else ""
+                )
+                nxt = (
+                    f'<a href="{visible[pos + 1]}.html">{visible[pos + 1]} · {esc(titles[visible[pos + 1]])} →</a>'
+                    if pos + 1 < len(visible)
+                    else ""
+                )
+                section = esc(modules[int(n.split(".")[0])])
+                body = f"""<div class="reader"><aside id="sidebar">{progress}<nav>{nav("../", n)}</nav></aside>
+<main><article><div class="tag">{label} {n} &nbsp; / &nbsp; {section}</div><h1>{esc(titles[n])}</h1>{content}
+<div class="actions">{actions}</div><p role="status" class="notice"></p>
+<div class="pager">{prev}{nxt}</div></article></main>
+<nav class="toc"><small>{t("Sur cette page", "On this page")}</small>{toc}</nav></div>"""
+                (folder / f"{n}.html").write_text(
+                    page(f"{label} {n} · {titles[n]} | {name}", body, kind, n)
+                )

@@ -5,7 +5,7 @@ Un parcours francophone de 54 leçons, de la première compilation à une extens
 ## Prévisualisation
 
 ~~~sh
-uv run --no-project --python 3.12 --with reportlab==4.4.10 python publish.py
+uv run --no-project --python 3.12 --with reportlab==4.4.10 --with pygments==2.21.0 python publish.py
 python3 -m http.server 8000 --directory _site --bind 127.0.0.1
 ~~~
 
@@ -35,7 +35,7 @@ Pour reconstruire sans réseau, prépare une fois un environnement persistant en
 
 ~~~sh
 uv venv --python 3.12 .venv-livre
-uv pip install --python .venv-livre/bin/python reportlab==4.4.10
+uv pip install --python .venv-livre/bin/python reportlab==4.4.10 pygments==2.21.0
 ~~~
 
 Après chaque modification, cette commande suffit hors ligne.
@@ -55,3 +55,11 @@ Le livre se reconstruit indépendamment de la compilation des exemples. Voir pro
 ## Exemples partagés
 
 La balise {{example l2.1-1}} insère le fichier examples/M2/l2.1-1.rs. Chaque fichier porte un identifiant stable. Une traduction conserve les mêmes références dans le même ordre. Les programmes volontairement incorrects sont acceptés uniquement si le compilateur émet le diagnostic prévu. Les commandes de validation sont dans [examples/README.md](examples/README.md).
+
+## Lecture interactive
+
+Appuie sur / pour chercher un titre, une notion ou un extrait. Les corrigés restent hors de l’index. Échap ferme la recherche ou le menu mobile. Le bouton de fin de leçon permet de marquer une leçon comme terminée ou de revenir sur ce choix. Le bouton Reprendre ouvre la dernière leçon consultée ou la suivante à faire.
+
+La progression repose sur les identifiants des leçons, communs aux deux langues. Le thème et les préférences restent dans le stockage local du navigateur. Les données ne sont pas synchronisées entre appareils et disparaissent si tu effaces les données du site. Utilise le serveur local indiqué plus haut pour que toutes les pages partagent leur progression. La lecture directe du dossier _site reste possible hors ligne.
+
+Le test facultatif tools/test_reader.py vérifie le site après génération avec Playwright et Chromium. Voir README.md pour les commandes.

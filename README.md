@@ -9,14 +9,29 @@ The French edition includes 54 lessons, a separate answer book and printable PDF
 ## Preview with Python 3.12 and uv
 
 ~~~sh
-uv run --no-project --python 3.12 --with reportlab==4.4.10 python publish.py
+uv run --no-project --python 3.12 --with reportlab==4.4.10 --with pygments==2.21.0 python publish.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
 ~~~
 
-Open http://127.0.0.1:8000/ or _site/index.html. Each lesson and solution has a separate page. The language switch appears only when a translation exists. The French offline books are built in editions/.
+Open http://127.0.0.1:8000/ or _site/index.html. Each lesson and solution has a separate page. The language link goes to the matching page when available, otherwise to the preview home. The French offline books are built in editions/.
 
 ## GitHub Pages
 
 Select GitHub Actions under Settings > Pages. Run the Livre et site workflow from main. Subsequent pushes to main publish the generated site. Pull requests only build and test.
 
 The workflow checks lesson pairs, links and Python reference tests. It also compiles the shared examples, verifies expected errors and tests two installed Python wheels on Linux. See [example validation](examples/README.md). See [SmartValue](projects/smartvalue/README.md) for native build commands.
+
+## Reader
+
+Press / to search lesson titles, explanations and examples. Solutions are intentionally excluded from search. Use Escape to close the dialog or the mobile menu. Completion is manual. Progress is shared by lesson ID across translations, with a separate last lesson per language. The theme and progress stay in browser storage on the same origin. Clearing site data removes them. Use HTTP for reliable persistence across pages. No third-party scripts or remote fonts are needed.
+
+Pygments generates highlighted HTML at build time. Change templates/site.css, templates/reader.js and tools/web.py to customize the reader independently from the print edition.
+
+Optional Chromium test after building the site, in a Python environment with Playwright installed:
+
+~~~sh
+python -m playwright install chromium
+python tools/test_reader.py
+~~~
+
+Set TEST_CHROME to an existing Chromium executable to skip the installation. These checks run locally and are independent of the Pages workflow.

@@ -11,7 +11,7 @@ Use Rust stable, a native linker, uv and CPython 3.12 with development headers. 
 ~~~sh
 uv venv --python 3.12 .venv
 source .venv/bin/activate
-uv pip install reportlab==4.4.10 maturin==1.17.1
+uv pip install reportlab==4.4.10 pygments==2.21.0 maturin==1.17.1
 python tools/check.py
 cargo run --locked --manifest-path projects/robot/Cargo.toml
 cargo test --locked --manifest-path projects/smartvalue/core/Cargo.toml

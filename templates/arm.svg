@@ -1,0 +1,23 @@
+<svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#639993" opacity=".45"/></pattern>
+ <linearGradient id="link" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#35b3a5"/><stop offset="1" stop-color="#087068"/></linearGradient>
+ <g id="joint"><circle r="28" fill="#0c373e"/><circle r="23" fill="#c6eee1"/><circle r="15" fill="#f7faf6" stroke="#0c373e" stroke-width="2"/><circle r="6" fill="#0c373e"/></g>
+</defs>
+<rect width="460" height="340" fill="url(#grid)"/>
+<g stroke="#409488" stroke-width="1.25">
+<path d="M22 288H442M101 324V16M95 24l6-8 6 8M434 282l8 6-8 6"/>
+<path stroke-dasharray="5 6" d="M102 199H375V288M101 287L286 37M220 126H410M101 288L375 199"/>
+<circle cx="220" cy="126" r="171" stroke-dasharray="3 7"/>
+<path d="M182 287A81 81 0 0 0 149 223M264 67A74 74 0 0 1 287 157" stroke="#e16c39" stroke-width="2.5"/>
+</g>
+<g fill="#0d3641"><path d="M44 300v-12h114v12zM65 287l13-31h46l13 31z"/>
+<rect transform="translate(101 288) rotate(-53.7)" x="0" y="-16" width="201" height="39" rx="12"/>
+<rect transform="translate(220 126) rotate(25.2)" x="0" y="-13" width="171" height="33" rx="10"/></g>
+<g fill="url(#link)" stroke="#0d3641" stroke-width="2">
+<rect transform="translate(101 288) rotate(-53.7)" y="-19" width="201" height="36" rx="12"/>
+<rect transform="translate(220 126) rotate(25.2)" y="-16" width="171" height="30" rx="10"/></g>
+<path d="M127 242L196 149M254 136L350 181" stroke="#a3eee0" stroke-width="3" stroke-linecap="round"/>
+<use href="#joint" x="101" y="288"/><use href="#joint" x="220" y="126"/>
+<circle cx="375" cy="199" r="16" stroke="#103b40" stroke-width="4" fill="#ff864a"/><circle cx="375" cy="199" r="5" fill="#fff"/>
+<g font-family="monospace" font-size="15" font-weight="bold" fill="#267b73"><text x="78" y="24">y</text><text x="433" y="313">x</text><text x="187" y="255">q₁</text><text x="302" y="99">q₂</text><text x="397" y="202">TCP</text><text x="114" y="180">L₁</text><text x="295" y="193">L₂</text></g></svg>
