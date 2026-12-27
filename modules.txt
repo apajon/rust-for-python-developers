@@ -1,0 +1,10 @@
+Environnement et compilation
+Fondamentaux du langage
+Structures de données
+Ownership, emprunts et durées de vie
+Généricité et traits
+Gestion des erreurs
+Bibliothèques, tests et qualité
+Événements et callbacks
+Extensions Python avec PyO3
+Projet final • SmartValue

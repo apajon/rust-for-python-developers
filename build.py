@@ -1,0 +1,165 @@
+"""Édition locale. Python 3.12 et reportlab 4.4.10."""
+from pathlib import Path
+import os,re,html
+from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics as pm
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.utils import simpleSplit
+from reportlab.lib.colors import HexColor
+os.chdir(Path(__file__).resolve().parent)
+for k,f in zip('sbmt',['Sans','Sans-Bold','SansMono','Serif']):
+    pm.registerFont(TTFont(k,'polices/DejaVu'+f+'.ttf'))
+modules=Path('modules.txt').read_text().splitlines()
+dest=Path('editions')
+dest.mkdir(exist_ok=True)
+esc=html.escape
+css="""
+body{color:#172f40;background:#f9f8f3;font:19px/1.65 Georgia,serif;margin:auto;max-width:780px;padding:4vw}a{color:#00655e;text-decoration:none}a:hover{text-decoration:underline}header,section{padding:2em 0;border-top:2px solid #193849}h1,h2,h3,nav,small{font-family:system-ui,sans-serif;line-height:1.22}h1{font-size:clamp(2em,7vw,4em);letter-spacing:-.05em}h3,small{color:#a23f20}nav{font-size:16px}nav a{display:block;padding:.3em}pre{font:15px/1.5 Menlo,monospace;padding:1em;overflow:auto;background:#e5eeed;border-left:4px solid #00655e}section{margin-top:3em}small{font-weight:bold}footer{font:15px system-ui}section h2{font-size:1.7em}section h3{margin-top:1.8em}pre{tab-size:4}nav a:hover{background:#e5eeed} @media print{section{break-before:page}pre{white-space:pre-wrap}}
+"""
+def parse(src):
+    blocks=[]; lang=None
+    for line in src.splitlines():
+        if line.startswith('~~~'):
+            if lang is None: lang=line[3:]; lines=[]
+            else: blocks.append(('code','\n'.join(lines))); lang=None
+        elif lang is not None: lines.append(line)
+        elif line.startswith('## '): blocks.append(('head',line[3:]))
+        elif line and not line.startswith('# '): blocks.append(('body',line))
+    assert lang is None
+    return blocks
+def render(corr):
+    what='Corriges' if corr else 'Cours'
+    label='II   /   Corrigés et annexes' if corr else 'I   /   Cours et exercices'
+    accent='#9b4024' if corr else '#00685f'
+    navy='#162f41'
+    entries=[]
+    for p in sorted(Path('cours').glob('M*/*.md')):
+        n=p.stem; title=p.read_text().splitlines()[0][2:]
+        src=(Path('corriges')/p.parent.name/p.name if corr else p).read_text()
+        entries.append((n,title,parse(src)))
+    if corr:
+        for root,letter,files in [('robot','A',['Cargo.toml','src/main.rs']),('smartvalue','B',['README.md','core/Cargo.toml','core/src/lib.rs','native/Cargo.toml','native/pyproject.toml','native/src/lib.rs','reference.py','tests/test_contract.py','demo.py'])]:
+            for i,f in enumerate(files,1):
+                src=(Path('annexes')/root/f).read_text()
+                blocks=parse(src) if f.endswith('.md') else [('code',src)]
+                entries.append((letter+'.'+str(i),root+' / '+f,blocks))
+    refs=Path('references.md').read_text()
+    entries.append(('R','Pour aller plus loin',parse(refs)))
+    intro=parse(Path('reperes.md').read_text())
+    def group(n):
+        a=n[0]
+        return 'M'+a+'   /   '+modules[int(a)] if a.isdigit() else {'A':'Annexe A   /   Robot planaire','B':'Annexe B   /   SmartValue','R':'Documentation'}[a]
+    for turn in range(2):
+        if not turn: pages={}
+        c=canvas.Canvas(str(dest/('Rust-V2-'+what+'.pdf')),pagesize=(612,792),invariant=1)
+        c.setTitle('Rust pour Python   |   '+label)
+        c.setAuthor('Formation Rust')
+        def txt(x,y,v,font='s',size=11,color=navy,right=False):
+            c.setFillColor(HexColor(color));c.setFont(font,size)
+            (c.drawRightString if right else c.drawString)(x,792-y,v)
+        def box(x,y,w,h,col):
+            c.setFillColor(HexColor(col));c.rect(x,792-y-h,w,h,stroke=0,fill=1)
+        def start(key,top):
+            num=c.getPageNumber(); x=82 if num%2 else 52
+            box(x,43,478,1,accent)
+            txt(x,34,top,'b',9,accent)
+            txt(x+478,34,'RUST   /   PYTHON','b',9,navy,True)
+            txt(x,753,label,'s',9)
+            txt(x+478,753,str(num).zfill(2),'b',10,accent,True)
+            if key:
+                c.bookmarkPage(key); c.addOutlineEntry(top if key=='toc' else 'Mode de lecture' if key=='intro' else key+'   '+title,key)
+            return x
+        def sheet(key,title,blocks,top):
+            x=start(key,top)
+            t=title if key=='intro' else key+'   '+title
+            size=min(22,470/pm.stringWidth(t,'b',1))
+            txt(x,91,t,'b',size)
+            def layout(scale):
+                rows=[]
+                for typ,v in blocks:
+                    if typ=='code':
+                        lines=v.rstrip().splitlines()
+                        size=min(10.2*scale,449/max(1,max(pm.stringWidth(l,'m',1) for l in lines)))
+                        rows.append((typ,lines,'m',size,size*1.36,20))
+                    else:
+                        font,size,lead,gap=('b',12,17,9) if typ=='head' else ('t',11.6,17.6,12)
+                        rows.append((typ,simpleSplit(v,font,size*scale,476),font,size*scale,lead*scale,gap*scale))
+                return rows
+            rows=layout(1)
+            y=113
+            for idx,(typ,ls,font,size,lead,gap) in enumerate(rows):
+                if size<8: print('small',key,size)
+                def cont():
+                    c.showPage(); xx=start(None,top)
+                    txt(xx,78,t+'   /   suite','b',13)
+                    return xx,95
+                if typ=='code':
+                    while ls:
+                        cap=int((724-y-20)/lead)
+                        if cap<min(14,len(ls)): x,y=cont();continue
+                        if cap<len(ls) and len(ls)-cap<4: cap=max(4,len(ls)-4)
+                        piece,ls=ls[:cap],ls[cap:]
+                        h=len(piece)*lead+14
+                        box(x,y,478,h,'#edf2f3');box(x,y,2,h,accent)
+                        y+=6
+                        for line in piece:
+                            txt(x+12,y+size,line,font,size);y+=lead
+                        y+=17
+                else:
+                    reserve=0
+                    if typ=='head' and idx+1<len(rows):
+                        follow=rows[idx+1]
+                        reserve=gap+min(14,len(follow[1]))*follow[4]+(20 if follow[0]=='code' else 0)
+                        if ls[0] in ('Travail pratique','Étude de cas'):
+                            reserve=min(490,gap+sum(len(r[1])*r[4]+r[5] for r in rows[idx+1:])-rows[-1][5])
+                    if y+len(ls)*lead+reserve>729: x,y=cont()
+                    for line in ls:
+                        txt(x,y+size,line,font,size,accent if typ=='head' else navy)
+                        y+=lead
+                    y+=gap
+            c.showPage()
+        box(82,75,52,7,accent)
+        txt(82,116,'LIVRE DE COURS     /     '+label,'b',11,accent)
+        txt(80,213,'Rust','b',72)
+        txt(82,266,'pour développeurs Python','b',30)
+        txt(82,306,'Des premiers types à une extension native','t',18)
+        for i in range(8):
+            x=128+49*i; y=504-12*i
+            c.setStrokeColor(HexColor(accent));c.setLineWidth(2)
+            c.line(x,792-y,x+42,792-y-37);c.line(x+42,792-y-37,x+63,792-y+21)
+            for a,b in [(x,y),(x+42,y+37),(x+63,y-21)]:
+                c.setFillColor(HexColor(navy));c.circle(a,792-b,4,fill=1,stroke=0)
+        txt(82,659,'Robot planaire 2R   /   SmartValue   /   PyO3','b',14)
+        txt(82,690,'2e édition    •    Rust 2024     •     CPython 3.12     •     Volume '+('II' if corr else 'I'),'s',11,accent)
+        c.showPage()
+        sheet('intro','Mode de lecture',intro,'Avant de commencer')
+        for j,part in enumerate([entries[:27],entries[27:]]):
+            x=start('toc' if not j else None,'Sommaire   /   '+str(j+1))
+            y=67; last=''
+            for n,t,_ in part:
+                if n[0]!=last:
+                    txt(x,y,group(n[0]),'b',10,accent);y+=16;last=n[0]
+                txt(x,y,n,'b',9);txt(x+38,y,t,'s',10)
+                txt(x+478,y,str(pages.get(n,'')),'b',9,accent,True)
+                if turn:c.linkRect('',n,(x,792-y-3,x+478,792-y+10),relative=0,thickness=0)
+                y+=13.3 if len(part)>32 else 18
+            if y>747:print('TOC',y)
+            c.showPage()
+        for n,title,blocks in entries:
+            pages[n]=c.getPageNumber()
+            sheet(n,title,blocks,group(n))
+        c.save()
+    def htmlblocks(b):
+        return ''.join('<'+tag+'>'+esc(v)+'</'+tag+'>' for k,v in b for tag in [{'code':'pre','body':'p','head':'h3'}[k]])
+    h=['<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust • '+label+'</title><style>'+css+'</style><header><small>'+label+'</small><h1>Rust pour développeurs Python</h1></header>',htmlblocks(intro),'<nav id="toc"><h2>Sommaire</h2>']
+    last=''
+    for i,(n,t,b) in enumerate(entries):
+        if n[0]!=last:h.append('<h3>'+group(n)+'</h3>');last=n[0]
+        h.append(f'<a href="#l{n}">{n}　{esc(t)}</a>')
+    h.append('</nav>')
+    for i,(n,t,b) in enumerate(entries):
+        prevlink=f'<a href="#l{entries[i-1][0]}">← {entries[i-1][0]}</a> · ' if i else ''
+        nextlink=f' · <a href="#l{entries[i+1][0]}">{entries[i+1][0]} →</a>' if i+1<len(entries) else ''
+        h.append(f'<section id="l{n}"><small>{group(n)}</small><h2>{n}　{esc(t)}</h2>'+htmlblocks(b)+f'<footer>{prevlink}<a href="#toc">↑ Sommaire</a>{nextlink}</footer></section>')
+    (dest/('Rust-V2-'+what+'.html')).write_text(''.join(h)+'</html>',encoding='utf8')
+for corr in (False,True):render(corr)

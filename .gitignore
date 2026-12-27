@@ -1,0 +1,8 @@
+editions/
+_site/
+*.pyc
+__pycache__/
+.venv*/
+target/
+.DS_Store
+.env

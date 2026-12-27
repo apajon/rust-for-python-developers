@@ -1,0 +1,11 @@
+[package]
+name = "smartvalue_native"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+smart_core = { path = "../core" }
+pyo3 = "=0.27.2"
