@@ -1,0 +1,53 @@
+# Rust pour développeurs Python
+
+Un parcours francophone de 54 leçons, de la première compilation à une extension Python avec PyO3 et Maturin. Deux projets relient les chapitres, un robot planaire 2R et un conteneur événementiel SmartBool.
+
+## Prévisualisation
+
+~~~sh
+uv run --no-project --python 3.12 --with reportlab==4.4.10 python publish.py
+python3 -m http.server 8000 --directory _site --bind 127.0.0.1
+~~~
+
+Ouvre http://127.0.0.1:8000/ ou directement _site/index.html. Le script construit les livres autonomes dans editions/ et les pages reliées dans _site/. Les corrections sont accessibles uniquement en suivant un lien explicite. Les fichiers générés sont ignorés par Git.
+
+## GitHub Pages
+
+Pour un nouveau dépôt, crée le dépôt vide sur GitHub puis pousse la branche main. Dans Settings > Pages > Build and deployment, choisis GitHub Actions comme source. Dans Actions > Livre et site, lance Run workflow sur main si nécessaire. L’étape deployment affiche l’adresse du site.
+
+Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI ne compile pas les exemples Rust. Les commandes de test natives figurent dans projects/smartvalue/README.md.
+
+## Éditions autonomes
+
+Ouvre editions/Rust-V2-Cours.html après la génération. Les exercices et les solutions ont le même numéro.
+
+Pour la reliure, imprime les PDF séparément sur papier Lettre US (8,5 × 11 pouces), taille réelle, recto verso, retournement sur le bord long. Garde la couverture en page 1 de chaque volume pour respecter les marges intérieures alternées. Vérifie une première feuille avant le tirage complet.
+
+## Reconstruction sous macOS ou Linux
+
+Depuis le dossier livre, avec uv et un accès réseau pour le premier téléchargement, exécute cette commande.
+
+~~~sh
+uv run --no-project --python 3.12 --with reportlab==4.4.10 python tools/book.py
+~~~
+
+Pour reconstruire sans réseau, prépare une fois un environnement persistant en ligne.
+
+~~~sh
+uv venv --python 3.12 .venv-livre
+uv pip install --python .venv-livre/bin/python reportlab==4.4.10
+~~~
+
+Après chaque modification, cette commande suffit hors ligne.
+
+~~~sh
+.venv-livre/bin/python tools/book.py
+~~~
+
+## Modifier une leçon
+
+Édite par exemple content/fr/lessons/M2/2.1.md et relance la génération. La première ligne commence par « # » suivi d’une espace et du titre, repris automatiquement dans le volume II. Le fichier content/fr/solutions/M2/2.1.md contient la réponse. Conserve les mêmes chemins relatifs. Le générateur lit un sous-ensemble de Markdown en UTF-8. Utilise une ligne par paragraphe, « ## » puis une espace pour un intertitre et trois tildes pour ouvrir et fermer un bloc de code. Évite les lignes de code longues et contrôle le PDF après modification.
+
+modules.txt contient les noms des modules dans l’ordre. reperes.md et references.md sont communs aux deux volumes. Les annexes reprennent directement les fichiers des projets dans projects/. Pour inclure un nouveau fichier de projet, ajoute son chemin dans render() de tools/book.py. Les polices du PDF et leur licence sont fournies. Ne modifie pas directement les fichiers de editions/, remplacés à chaque génération.
+
+Le livre se reconstruit indépendamment de la compilation des exemples. Voir projects/smartvalue/README.md pour les tests et le paquet natif.

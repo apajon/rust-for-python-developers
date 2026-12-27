@@ -1,0 +1,10 @@
+Toolchain and builds
+Language fundamentals
+Data structures
+Ownership, borrowing and lifetimes
+Generics and traits
+Error handling
+Libraries, testing and quality
+Events and callbacks
+Python extensions with PyO3
+Final project • SmartValue

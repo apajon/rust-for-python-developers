@@ -6,10 +6,10 @@ from reportlab.pdfbase import pdfmetrics as pm
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import simpleSplit
 from reportlab.lib.colors import HexColor
-os.chdir(Path(__file__).resolve().parent)
+os.chdir(Path(__file__).resolve().parents[1])
 for k,f in zip('sbmt',['Sans','Sans-Bold','SansMono','Serif']):
-    pm.registerFont(TTFont(k,'polices/DejaVu'+f+'.ttf'))
-modules=Path('modules.txt').read_text().splitlines()
+    pm.registerFont(TTFont(k,'assets/fonts/DejaVu'+f+'.ttf'))
+modules=Path("content/fr/modules.txt").read_text().splitlines()
 dest=Path('editions')
 dest.mkdir(exist_ok=True)
 esc=html.escape
@@ -33,19 +33,19 @@ def render(corr):
     accent='#9b4024' if corr else '#00685f'
     navy='#162f41'
     entries=[]
-    for p in sorted(Path('cours').glob('M*/*.md')):
+    for p in sorted(Path("content/fr/lessons").glob('M*/*.md')):
         n=p.stem; title=p.read_text().splitlines()[0][2:]
-        src=(Path('corriges')/p.parent.name/p.name if corr else p).read_text()
+        src=(Path("content/fr/solutions")/p.parent.name/p.name if corr else p).read_text()
         entries.append((n,title,parse(src)))
     if corr:
         for root,letter,files in [('robot','A',['Cargo.toml','src/main.rs']),('smartvalue','B',['README.md','core/Cargo.toml','core/src/lib.rs','native/Cargo.toml','native/pyproject.toml','native/src/lib.rs','reference.py','tests/test_contract.py','demo.py'])]:
             for i,f in enumerate(files,1):
-                src=(Path('annexes')/root/f).read_text()
+                src=(Path("projects")/root/f).read_text()
                 blocks=parse(src) if f.endswith('.md') else [('code',src)]
                 entries.append((letter+'.'+str(i),root+' / '+f,blocks))
-    refs=Path('references.md').read_text()
+    refs=Path("content/fr/references.md").read_text()
     entries.append(('R','Pour aller plus loin',parse(refs)))
-    intro=parse(Path('reperes.md').read_text())
+    intro=parse(Path("content/fr/reperes.md").read_text())
     def group(n):
         a=n[0]
         return 'M'+a+'   /   '+modules[int(a)] if a.isdigit() else {'A':'Annexe A   /   Robot planaire','B':'Annexe B   /   SmartValue','R':'Documentation'}[a]
@@ -162,4 +162,5 @@ def render(corr):
         nextlink=f' · <a href="#l{entries[i+1][0]}">{entries[i+1][0]} →</a>' if i+1<len(entries) else ''
         h.append(f'<section id="l{n}"><small>{group(n)}</small><h2>{n}　{esc(t)}</h2>'+htmlblocks(b)+f'<footer>{prevlink}<a href="#toc">↑ Sommaire</a>{nextlink}</footer></section>')
     (dest/('Rust-V2-'+what+'.html')).write_text(''.join(h)+'</html>',encoding='utf8')
-for corr in (False,True):render(corr)
+if __name__ == "__main__":
+    for corr in (False, True): render(corr)
