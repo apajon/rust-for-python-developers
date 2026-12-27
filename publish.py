@@ -28,13 +28,20 @@ for lang in languages:
             texts[lang, n, kind] = body
     for n in ids:
         found = sum((lang, n, kind) in texts for kind in kinds)
-        if found == 1 or (not found and lang == config["source"]):
+        if found != len(kinds):
             raise ValueError(f"Incomplete pair: {lang}/{n}")
 
 for corr in (False, True):
     book.render(corr)
 out.mkdir(exist_ok=True)
 web.build(out, ids, languages, texts)
+for lang, other in (("en", "fr"), ("fr", "en")):
+    for kind in kinds:
+        for n in ids:
+            page = out / lang / kind / f"{n}.html"
+            link = f'hreflang="{other}" href="../../{other}/{kind}/{n}.html"'
+            if link not in page.read_text():
+                raise ValueError(f"Incorrect language link on {page}")
 fr = out / "fr"
 with ZipFile(fr / "livres.zip", "w", ZIP_DEFLATED) as z:
     for name in ("Cours", "Corriges"):

@@ -75,7 +75,7 @@ def build(out, ids, languages, texts):
                 ]
                 if rows:
                     opened = current.startswith(f"{i}.") or (
-                        not current and (i == 0 or not fr)
+                        not current and i == 0
                     )
                     items.append(
                         f"<details{' open' if opened else ''}><summary><b>{i:02}</b>{esc(module)}</summary>{''.join(rows)}</details>"
@@ -88,7 +88,7 @@ def build(out, ids, languages, texts):
             target = (
                 f"{kind}/{n}.html" if n and (alt, n, kind) in texts else "index.html"
             )
-            altlabel = alt.upper() if target != "index.html" else t("EN · aperçu", "FR")
+            altlabel = alt.upper()
             button = t("Rechercher", "Search")
             menu = (
                 '<button class="icon menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button>'
@@ -117,7 +117,7 @@ def build(out, ids, languages, texts):
             )
             desc = t(
                 "Du premier programme au module Python natif, explore Rust en programmant un bras robotisé et un registre de données avec PyO3.",
-                "Try a lesson on Rust structs with a two-link robotic arm. The full course and printable books are available in French.",
+                "Learn Rust by modelling a two-link robot, building an event-driven registry and importing your own native extension into Python with PyO3.",
             )
             docs = (
                 f"""<section id="books"><h2>Livres et annexes</h2><p>Deux volumes au format Lettre, avec marges pour reliure recto verso.</p>
@@ -131,7 +131,7 @@ def build(out, ids, languages, texts):
             return page(
                 name,
                 f"""<main class="cover"><div class="hero"><div>
-<div class="tag">{t("Formation pratique", "English preview")} &nbsp; / &nbsp; Rust 2024 · PyO3</div>
+<div class="tag">{t("Formation pratique", "Hands-on course")} &nbsp; / &nbsp; Rust 2024 · PyO3</div>
 <h1>{headline}</h1><p>{desc}</p><div class="actions">
 <a id="resume" class="btn primary" href="{pre}lessons/{visible[0]}.html">{t("Commencer", "Start reading")} →</a>{secondary}</div></div>
 <img src="{image}arm.svg" alt="{t("Schéma du bras à deux articulations", "Two-link arm diagram")}"></div>

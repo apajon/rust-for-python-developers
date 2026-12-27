@@ -71,6 +71,15 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Site) as server, sync_playwright() as
     assert page.locator(".hit").count() > 0
     page.fill("input", "zzxxqqddgg")
     expect(page.locator("#results")).to_contain_text("Aucune")
+    page.goto(url + "en/index.html")
+    page.click(".find")
+    page.fill("input", "8.7")
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(url + "en/lessons/8.7.html")
+    page.click(".actions a")
+    expect(page).to_have_url(url + "en/solutions/8.7.html")
+    page.click("a[hreflang=fr]")
+    expect(page).to_have_url(url + "fr/solutions/8.7.html")
     assert not errors, errors
     browser.close()
     server.shutdown()

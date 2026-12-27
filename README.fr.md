@@ -1,6 +1,6 @@
 # Rust pour développeurs Python
 
-Un parcours francophone de 54 leçons, de la première compilation à une extension Python avec PyO3 et Maturin. Deux projets relient les chapitres, un robot planaire 2R et un conteneur événementiel SmartBool.
+Un parcours en français et en anglais de 54 leçons, de la première compilation à une extension Python avec PyO3 et Maturin. Deux projets relient les chapitres, un robot planaire 2R et un conteneur événementiel SmartBool.
 
 ## Prévisualisation
 
