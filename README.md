@@ -4,7 +4,7 @@
 
 A practical course for Python engineers learning Rust. Build a planar robot model, work through ownership and borrowing, and expose an event-driven Rust component to Python with PyO3 and Maturin.
 
-Both the English and French sites include 54 lessons and 54 separate solutions. Open _site/en/index.html or _site/fr/index.html after building. Printable books are currently available in French.
+Both the English and French sites include 54 lessons and 54 separate solutions. Open _site/en/index.html or _site/fr/index.html after building. Both languages include separate printable course and solution volumes.
 
 ## Preview with Python 3.12 and uv
 
@@ -13,7 +13,7 @@ uv run --no-project --python 3.12 --with reportlab==4.4.10 --with pygments==2.21
 python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
 ~~~
 
-Open http://127.0.0.1:8000/ or _site/index.html. Each lesson and solution has a separate page. The language link goes to the matching page in the other language. The French offline books are built in editions/.
+Open http://127.0.0.1:8000/ or _site/index.html. Each lesson and solution has a separate page. The language link goes to the matching page in the other language. The four offline books are built as HTML and PDF in editions/. Download _site/en/books.zip or _site/fr/livres.zip for a complete language pair. Print each volume separately at actual size on US Letter paper, duplex, flipping on the long edge. Include the cover as page one for mirrored binding margins.
 
 ## GitHub Pages
 

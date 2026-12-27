@@ -6,7 +6,7 @@ Keep IDs, type names, function names and exercise inputs unchanged. Translate pr
 
 Run python publish.py in the prepared environment and inspect both pages. Review the compiler diagnostics and numerical examples before merging. The build requires a complete pair for every ID in each published language. Run python tools/test_reader.py with Playwright and Chromium to verify language switching.
 
-To introduce another language, add it to the curriculum, supply modules.txt and extend the interface text and language menu in tools/web.py and templates/reader.js. Book templates currently target French only.
+To introduce another language, add it to the curriculum, supply modules.txt and extend the interface text and language menu in tools/web.py and templates/reader.js. Extend BOOKS in tools/book.py and supply the reading guide, references and SmartBool appendix. Keep the commands in the shared project README. Use --approve books to review this material separately.
 
 ## Review a change
 

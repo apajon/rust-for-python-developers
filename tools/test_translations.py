@@ -16,13 +16,16 @@ class Review(unittest.TestCase):
         self.root = Path(temp.name)
         for folder in ("content", "curriculum", "translations"):
             shutil.copytree(ROOT / folder, self.root / folder)
+        guide = Path("projects/smartvalue/README.md")
+        (self.root / guide).parent.mkdir(parents=True)
+        shutil.copy(ROOT / guide, self.root / guide)
         self.files = dict(FILES)
         self.lock = self.root / "translations/en.json"
         self.lock.write_text("{}")
         import tomllib
         ids = tomllib.loads((self.root / "curriculum/lessons.toml").read_text())["lessons"]
         labels = (self.root / "content/fr/modules.txt").read_text().splitlines()
-        self.check(0, ids + [f"M{i}" for i in range(len(labels))])
+        self.check(0, ids + ["books"] + [f"M{i}" for i in range(len(labels))])
 
     def check(self, status, ids=()):
         out = io.StringIO()

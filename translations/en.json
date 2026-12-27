@@ -790,5 +790,13 @@
   "M9": {
     "en": "1764275c639b1ee141bf2e72caa8cfdd8b008f97750431e0782b35b1d22fa2b1",
     "fr": "f53d246dfd6e3d1a92c1c27467b0bc55ae4032219b89de7b607c31b621f5cd0f"
+  },
+  "books": {
+    "content/en/smartvalue.md": "6904d68de138340a35dc9fdc2861676d7c5b68b3d2817df080f3f0430f66aefd",
+    "en/references.md": "c59b55b91abcdf2dbc41b19063f4317989aae5d378f61a2a745d3142e9602ac7",
+    "en/reperes.md": "88225dce7a336062adbc5a2eb91318e68d853637fd2ec9aeaafd388e6ff06cd5",
+    "fr/references.md": "278094ab4b7b331e9bc6a8064384262e866a5089b9e6ff40c5112ef3e91b4597",
+    "fr/reperes.md": "5145ee484a143052a9c2e7c4f01a9c657665ee4300a852139bc3c57799065f2e",
+    "projects/smartvalue/README.md": "d2e04d545abd9f329ecd1965f5aa13c32b6b676e6b3da39b7440a38e6053df5b"
   }
 }

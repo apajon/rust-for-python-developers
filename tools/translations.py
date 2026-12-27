@@ -28,6 +28,13 @@ def snapshot(root, files):
             raise ValueError(f"Invalid module list in {base}")
         for i, label in enumerate(labels):
             result.setdefault(f"M{i}", {})[lang] = digest(label)
+    result["books"] = {
+        f"{lang}/{name}": digest((root / "content" / lang / name).read_text(encoding="utf-8"))
+        for lang in (src, "en")
+        for name in ("references.md", "reperes.md")
+    }
+    for file in ("content/en/smartvalue.md", "projects/smartvalue/README.md"):
+        result["books"][file] = digest((root / file).read_text(encoding="utf-8"))
     for n in ids:
         row = result[n] = {}
         for kind in ("lessons", "solutions"):

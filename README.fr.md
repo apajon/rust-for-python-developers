@@ -19,7 +19,7 @@ Chaque push sur main reconstruit les livres, contrôle les liens, exécute les t
 
 ## Éditions autonomes
 
-Ouvre editions/Rust-V2-Cours.html après la génération. Les exercices et les solutions ont le même numéro.
+Ouvre editions/Rust-V2-Cours.html ou editions/Rust-V2-Course.html après la génération. Les archives _site/fr/livres.zip et _site/en/books.zip contiennent chacune les deux volumes en HTML autonome et PDF. Les exercices et les solutions ont le même numéro.
 
 Pour la reliure, imprime les PDF séparément sur papier Lettre US (8,5 × 11 pouces), taille réelle, recto verso, retournement sur le bord long. Garde la couverture en page 1 de chaque volume pour respecter les marges intérieures alternées. Vérifie une première feuille avant le tirage complet.
 

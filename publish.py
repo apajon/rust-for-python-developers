@@ -31,8 +31,9 @@ for lang in languages:
         if found != len(kinds):
             raise ValueError(f"Incomplete pair: {lang}/{n}")
 
-for corr in (False, True):
-    book.render(corr)
+for lang in languages:
+    for corr in (False, True):
+        book.render(corr, lang)
 out.mkdir(exist_ok=True)
 web.build(out, ids, languages, texts)
 for lang, other in (("en", "fr"), ("fr", "en")):
@@ -42,13 +43,14 @@ for lang, other in (("en", "fr"), ("fr", "en")):
             link = f'hreflang="{other}" href="../../{other}/{kind}/{n}.html"'
             if link not in page.read_text():
                 raise ValueError(f"Incorrect language link on {page}")
-fr = out / "fr"
-with ZipFile(fr / "livres.zip", "w", ZIP_DEFLATED) as z:
-    for name in ("Cours", "Corriges"):
-        for ext in ("html", "pdf"):
-            f = Path("editions") / f"Rust-V2-{name}.{ext}"
-            z.write(f, f.name)
-            shutil.copyfile(f, fr / f"{name}.{ext}")
+for lang in languages:
+    course, solutions, archive = book.BOOKS[lang]
+    with ZipFile(out / lang / archive, "w", ZIP_DEFLATED) as z:
+        for name in (course, solutions):
+            for ext in ("html", "pdf"):
+                f = Path("editions") / f"Rust-V2-{name}.{ext}"
+                z.write(f, f.name)
+                shutil.copyfile(f, out / lang / f"{name}.{ext}")
 for f in out.rglob("*.html"):
     for href in re.findall(r'(?:href|src)="([^"]+)"', f.read_text()):
         path, _, anchor = href.partition("#")

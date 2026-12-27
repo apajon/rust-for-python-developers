@@ -123,11 +123,10 @@ def build(out, ids, languages, texts):
                 f"""<section id="books"><h2>Livres et annexes</h2><p>Deux volumes au format Lettre, avec marges pour reliure recto verso.</p>
 <div class="actions"><a class="btn" href="{pre}Cours.pdf">Cours · PDF ↓</a><a class="btn" href="{pre}Corriges.pdf">Corrigés · PDF ↓</a><a class="btn" href="{pre}livres.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Corriges.html#toc">Annexes et solutions →</a></div></section>"""
                 if fr
-                else ""
+                else """<section id="books"><h2>Books and appendices</h2><p>Two US Letter volumes with mirrored margins for double-sided printing and binding.</p>
+<div class="actions"><a class="btn" href="Course.pdf">Course · PDF ↓</a><a class="btn" href="Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="Solutions.html#toc">Appendices and solutions →</a></div></section>"""
             )
-            secondary = (
-                '<a class="btn" href="#books">Livres hors ligne ↓</a>' if fr else ""
-            )
+            secondary = f'<a class="btn" href="#books">{t("Livres hors ligne", "Offline books")} ↓</a>'
             return page(
                 name,
                 f"""<main class="cover"><div class="hero"><div>
