@@ -125,7 +125,7 @@
     "solutions/fr": "8efd795b86e9848f8bb6456dfd7d7b31602808c5b70c0900be6cc29239f5e7e3"
   },
   "1.6": {
-    "lessons/en": "cf79489ae2e81aa9c202f79b88fd3fb6e99f7d0f9542a481d5abb3d7f39ebd16",
+    "lessons/en": "aacdb99ed52024f7a3b15dadbb27c85e059995065571f94aba08841524307e92",
     "lessons/examples": {
       "l1.6-1.rs": "64db9b7cc0daa0b673f01259d2a49a8ed0a939922be9756ee2509e17088db51a",
       "l1.6-2.rs": "39f17b9e46ff20ca5a711411d0cb592479a9120e8b2fe33c1465b493a026b3f7",
@@ -139,13 +139,13 @@
     "solutions/fr": "cca1eecca12b9605c8fbcc2a812bacd044f13c099a7b518571acf16202ea00a5"
   },
   "1.7": {
-    "lessons/en": "7707fe0bc5bf539ed4cd06ed6a0e4ffb40aae2774f4394378814622a584e0265",
+    "lessons/en": "62acfd9a9d396da1bff096c384016f03993d2a638e2f1250d1d1491a920e4173",
     "lessons/examples": {
       "l1.7-1.rs": "0af071a4382ecdba621782095ef7746f2535e19801bda8c24e10956fbf6e5824",
       "l1.7-2.rs": "d150fd826a6deb44e2e130e4d26e49ce46c5b0a7be880308701c03f0a95a1dac"
     },
     "lessons/fr": "ac3a7fc7634708201cbfdf54b3fc1e306aaace52685c46c868887e5b711492ba",
-    "solutions/en": "f4e69a2fcaf7fb3fe7121be570644f351b98c556586774da7eb9d4cd763d140f",
+    "solutions/en": "32a5c2547dc0af423d31f6098bdb3887f406e948808fbb0911ed4efc39c46d63",
     "solutions/examples": {},
     "solutions/fr": "8659e819104d58e9e034ba74d52c59b4fea08a669694da22bf8e6480f0d4e312"
   },
@@ -221,13 +221,13 @@
     "solutions/fr": "bf1e51821cd6fab2341b0370ec80b2b17a4134e77fa42c1939c4125a337abbb3"
   },
   "2.6": {
-    "lessons/en": "0c14e2730e22aea16587693e01faec7d729887bb24f598adf88aedf5a465a8b5",
+    "lessons/en": "72c7d49d38220ec30fb4b82715dfefd904784ffd09af56f629f45b5986523fdf",
     "lessons/examples": {
       "l2.6-1.rs": "8614da6a4cdf8db4fcea99a98743f25304a09314dc5512fcc6fbc6986e04a69e",
       "l2.6-2.rs": "13ed4fbb9e0ce855493523c176702c2eeb5df3f037554be8b74106270a013eff",
       "l2.6-3.rs": "2404bb5ad8c273f2e1087504887764360440fd9ec7dc1a2a35787064dc8e22ce"
     },
-    "lessons/fr": "d7a0a713e332922de49f46e7410cf98961d856279eb9963b7293ee5a7ec64a6a",
+    "lessons/fr": "80f70e827d23050e061c512d4bab6a4329a31743664ea60df66a731eb8f0aa5f",
     "solutions/en": "d64f5ccb0e80621be52d763fc05dcffaab65b6c9c0f086db826e1de7fa972a18",
     "solutions/examples": {
       "s2.6-1.rs": "50688ba15a57f4f9304ff56d51eb0a8e062715664395a9089a8b1cd169776766"
@@ -254,7 +254,7 @@
       "l2.8-2.py": "b44787dbbe75e2ec8ff912a8078295a467facf6ea5b517c75b94d8b4e60802e8"
     },
     "lessons/fr": "8517e99363c5eb0c43c3859f92999b400130ded071a2af632afd13a9616b8054",
-    "solutions/en": "95ea5df03e26401bc197978cd2f45fd802f61c908034f0a86760c7e7b28ea39a",
+    "solutions/en": "281d675a0902aba2170946b50778b680550ded46f04b760f6020a640aa0d9c89",
     "solutions/examples": {
       "s2.8-1.rs": "97fe1aaafc21e688d5cac56f72e1974fc46ec04a7d28962489d56963ab785eb3"
     },
@@ -310,7 +310,7 @@
       "l3.4-3.rs": "8e7fc0daa2f786ae21ab79fc4a140a3ab773404990422a12af5caa1e06270d1a"
     },
     "lessons/fr": "d18324442672c0fd0ddee99896030b81d1a6cc3dc5af0667f60e60a9dce50cbe",
-    "solutions/en": "4b8af9786a914a2875d15fb5308a0a4d9426a119d976a52f6e525f94ed1e45a5",
+    "solutions/en": "e57baa4b6f88d3cbe22b64bb29f7dbd622fde4ad0b59f76aa0945269bf3089c8",
     "solutions/examples": {
       "s3.4-1.rs": "1275d0a8b7498be7058eca05b81a8c3d40e6fcfb7140f18d8306c15d73c2fa15"
     },
@@ -324,7 +324,7 @@
       "l3.5-3.rs": "6ac7b6936d47bf3dbea7bbe5118ab172c13b53b39cb00cdedcab139539abf84d"
     },
     "lessons/fr": "121f159560e99c0d7b5c8c066f3779077c62a806e80e67224302969a939e6ae5",
-    "solutions/en": "e828a63eb1c00524e7a5b769b14bb0a249d9fc48f0ef6ae06716f729d3da6665",
+    "solutions/en": "a48c23a4902fffc04e4753b0edb550c8627e1943b3b3803b5f1532d664f95292",
     "solutions/examples": {
       "s3.5-1.rs": "096c49c7f022c0cbc8c177756be4412c06eb26a7bb2285ba350fc7219b10f955"
     },
@@ -340,11 +340,11 @@
       "l3.6-5.rs": "d992b47a888a26202fb6e3527a636caae3d223f3c8d5ff85f93be96b5611ee01"
     },
     "lessons/fr": "f796aa1b73f0fa819d1894878e039e7066f5ccc8d4f27bb5c3fecde99f49727e",
-    "solutions/en": "bb2f4c2d72c29002225d20760dea42f89359002115f1ee3e43ef175738bb0c4d",
+    "solutions/en": "3774e3d124a0a367cfb2e1cae022d3ab236154ffcb52cd6e70bb1502f5e498dc",
     "solutions/examples": {
       "s3.6-1.rs": "4b66553a1fbf7bb801e416a3c7813a899a77aa9906eba30714d1aadef828da84"
     },
-    "solutions/fr": "2ae5541f88c78e33d70e21b1cdee2fa6b6dc940599b20260ff2fa86e524de05c"
+    "solutions/fr": "0490a91ecc4aa71f46368a3ca781089a6ae14386a2253560ad38ae711c5f43cf"
   },
   "3.7": {
     "lessons/en": "03f75c71bcd66a96e26b04de662e05ec68eba0c49942fef0f55e5b8358f51a8f",
@@ -367,11 +367,11 @@
       "l3.8-3.rs": "45798c8db11c2c2189920db91c3000d10e278cc4eb3ed23e4d02ade35954d737"
     },
     "lessons/fr": "3964b814e38fa7a8b71e80043a8f35d30ff94dff52f0a6f5f4485ef50ec72cc6",
-    "solutions/en": "1e61a2bb93482056dd663129e3a52d18ae648710a8234e959958522f063ea98b",
+    "solutions/en": "5889926161c71d3dcaf02098274523704f41bb0d94041410ad4ca8a190c53f3d",
     "solutions/examples": {
       "s3.8-1.rs": "3af4735514e1ed9621d70bc416329b74dfcfd7eca91e518ca55a1788ad25204f"
     },
-    "solutions/fr": "12f709e763e1487a26e994592e88ea600c17be35a8cd105199b8edce214a2fd1"
+    "solutions/fr": "d2d2f97056d9ffce54a06ed450bee0edd9c83c89499477f1347a3bddcf3d72f0"
   },
   "4.1": {
     "lessons/en": "02a75399f8d706373e459c24d04844c78c81060767ccc1b4bad34025bcc16e9c",
@@ -430,7 +430,7 @@
     "solutions/fr": "8410f9669dd2422d26b915f74caf91ed6667293507e62982328684e80de4a60b"
   },
   "4.5": {
-    "lessons/en": "09c8c87d7610990996bb67d4b1ac878df86a262b1203b573840bab8f268355bc",
+    "lessons/en": "36c6a10a3fe261786e96a98560d06694c59131bb6cee96359a90ef0050d0a075",
     "lessons/examples": {
       "l4.5-1.rs": "a9956aa2ac13ff6a86bfb6152c6d2919a158155bee3ef22eaff81be8413820ec",
       "l4.5-2.rs": "5e0bf7de0c1a7d9fffeaf524682185941524529cb737f4d6849a5cf691a6d9c2"
@@ -457,18 +457,18 @@
     "solutions/fr": "c3d2b3821d7b22bafc2a6d2d34e9279ec6f5f7cc99640fad470a3354ef2bb37a"
   },
   "5.2": {
-    "lessons/en": "8638d103adb026e919502dd694f839067e56bf459b305070908634d85abc26db",
+    "lessons/en": "b8ffc4661057185bfa5c3f22dd42ea2b2e61d2e9de480c9ab1045f45e3fde80b",
     "lessons/examples": {
       "l5.2-1.rs": "87552f8a08a7f6fc92acbe5b6bf128f9fdc013445cd6bdfa87a5930c71fa0e64",
       "l5.2-2.rs": "ef6a500206517b3886514a108498197fe62c544f725b639ade2ca971e5135078",
       "l5.2-3.rs": "afb07e3a58e3090e0e9e6ac48cd79ee8e53e72d590694e4edd35dbae4f1d004c"
     },
-    "lessons/fr": "6211a1f9097388ae8324d01ccf26459b0f43059757dfe10616ec7f8b65add558",
-    "solutions/en": "242cd9b26765f5fadaeca8bef7d7dda37975ceba10c5f881711899e7a3d010b5",
+    "lessons/fr": "f3271de1361bc6f5e57f0112eb57aa040d3e1cf4c86defda257cb4f8383d5076",
+    "solutions/en": "35c4e1f379ce2c83c1ad6ca8a1225397172f1be5cd3028d58f026d2d73ebf89c",
     "solutions/examples": {
       "s5.2-1.rs": "f1a51fc041af148d5f3f3cc18e780698a6edfec9488570d0c21587aec5c5943c"
     },
-    "solutions/fr": "324d2a5c8eafcdf62ec10a2b21eea10e2713be085bcd6f7c7aa5a73b80d7680f"
+    "solutions/fr": "d054a5811bcb4c779dfe099401de6c163d72443205d5082f2ef09ec34434f946"
   },
   "5.3": {
     "lessons/en": "a8fe4687273ff59a8cec9eda6e95322478e0fb2aa94343ef5da8889424477ffc",
@@ -484,13 +484,13 @@
     "solutions/fr": "7fe114805ffe4bb0ca0d1650d6a738921d2c27d8dce714f6d094ad30b4974759"
   },
   "5.4": {
-    "lessons/en": "154a09074bfa01027eb28c316e9820d41009eff356502882bf9d4dbd3362dafb",
+    "lessons/en": "cd2f60290f587158d208661f6b8cb1c60c88dd6682dc5bf4a9c52a20477fc31e",
     "lessons/examples": {
       "l5.4-1.rs": "664a66a9836cc5c2ecaff84193d023b1fc61970b833cb58041c668808768af61",
       "l5.4-2.rs": "051237ebea418f511d34e131d2d17cd9676033a51c8e857b51e047c86bb182a9"
     },
     "lessons/fr": "ec10bc96f6648b4bbee70f522b86bb6f27a3a004cc1bb725835fe5089fb924e4",
-    "solutions/en": "295c1826bb7cc7ff6559ad77c80e45765b1a15f760ae4ee63bcf4b620f7d641d",
+    "solutions/en": "c62924d2d20b4a00995695bdf40d2a61a035eaf64aa3024a51dbbab9ccb15921",
     "solutions/examples": {
       "s5.4-1.rs": "706b1ca6f57e6b44e5e185e07bae76ec9d623c63073ce8b7059fb8aca7c10a97"
     },
@@ -692,12 +692,12 @@
       "l8.6-3.py": "a26217dfc5478f3ccbfaa624c30da44a7122360a11d054df785fcd6077634979"
     },
     "lessons/fr": "3a0c983d067f8fb65ec3a3d0636742c7eb9726e5ef758ae324785d9cbfbd3c75",
-    "solutions/en": "c2734a7617849f5ae1c4cc0671175cb4287eb81199a2c6202053381db52c2cc3",
+    "solutions/en": "8d744344c667c3e4b08282adc04d3cba9ef337dea2a4850df357201e7cfb2223",
     "solutions/examples": {
       "s8.6-1.py": "7313592e8d06f94a8b5915cbee5e49249eb15e2c9b9dc05c7c145fd9070e3489",
       "s8.6-2.rs": "8a7db2ed199eb627003d9614996d66fcf9094b9c2e3ed4cc4aac777ec697b0ea"
     },
-    "solutions/fr": "7e47aa6492c24ff44faed7eb567b7b4183ab8e449d0db5175dcdf61d74a321d6"
+    "solutions/fr": "410a16313990a07ac33afa11ed2ac0806b7bb51a2565a83879b78f060ef34146"
   },
   "8.7": {
     "lessons/en": "4ce68ae71db8459c115f299b9ca595aacdca65a62b7a4fce531597507fce7a3f",
@@ -707,11 +707,11 @@
       "l8.7-3.rs": "e23bf3387907ed8aac5cc3b93db85937e270f3d9d4e410dd47269268d9ad251e"
     },
     "lessons/fr": "aff85972cd9d48ae9438a934b4b20aa0df3ca660267972b087477eea2973ca1d",
-    "solutions/en": "1ecfa97cb47fbca1780080c103ceecb1dd87c2d8f5ba3c37e361ed89b60e2563",
+    "solutions/en": "17caa5d18ff773eb90f67fae22f192f086bd2e3565b1c1021714c1d2c17175d3",
     "solutions/examples": {
       "s8.7-1.rs": "1bc9baaf70d95d3368ee474cde5dda48c0ace088ff855c99d9256ba374d4ad52"
     },
-    "solutions/fr": "d18236d88afb567ed54e33f89a4d7db3bf8e5820611c0fd3a8c8ed335f52c411"
+    "solutions/fr": "2b871ca18e60f6df0f7c1e0be0a0dedf7cdcab2b4d82e8efe6eb7a931d3a701f"
   },
   "8.8": {
     "lessons/en": "e1aa7138194c99d69a0bf665b29ce02b8af95d410b18aacd231eac32b8b3fa76",
@@ -745,11 +745,11 @@
       "l9.2-2.py": "5a1f1752cb2886cab7c46ecb00a5b28be16249b95b2fb7fb8865e335aaaf797b"
     },
     "lessons/fr": "a4dfd912d1ec05bae6ca37ec1de6ee69c406a8535ad2730569a9e22fb8f4e6fa",
-    "solutions/en": "2e12e9f8c39d709ac419ad09ee7050f8bc083715bc9c65d052a13542237f71bb",
+    "solutions/en": "7073abf28b433ab99a01e208519261e88886cc69dcbec3ae925813f53a8e2dea",
     "solutions/examples": {
       "s9.2-1.sh": "f0127d7e545340fe2fbfdcca537f15a87e4c0d54fd4de939d6e6a1469ec525a5"
     },
-    "solutions/fr": "2db4a7ad28462e7e8fd596080fdf432c67222450399fc64c9bfb71e3e7b547ae"
+    "solutions/fr": "fa5d33b52fc4e311ef6ce17cba29e4d0e6911495488ffcb336a4c3849d1857c6"
   },
   "M0": {
     "en": "10d6b03b3ee694a8fa979c027972d897e9f0356826e1bb04ff5afa840b6e8648",
