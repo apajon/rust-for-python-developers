@@ -35,3 +35,7 @@ python tools/test_reader.py
 ~~~
 
 Set TEST_CHROME to an existing Chromium executable to skip the installation. These checks run locally and are independent of the Pages workflow.
+
+## Translation checks
+
+Run `python tools/translations.py` to identify changes since the last bilingual review. Pending reviews block the Pages workflow. See the [translation guide](TRANSLATING.md) for selective approval and local tests.

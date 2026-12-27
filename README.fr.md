@@ -63,3 +63,7 @@ Appuie sur / pour chercher un titre, une notion ou un extrait. Les corrigés res
 La progression repose sur les identifiants des leçons, communs aux deux langues. Le thème et les préférences restent dans le stockage local du navigateur. Les données ne sont pas synchronisées entre appareils et disparaissent si tu effaces les données du site. Utilise le serveur local indiqué plus haut pour que toutes les pages partagent leur progression. La lecture directe du dossier _site reste possible hors ligne.
 
 Le test facultatif tools/test_reader.py vérifie le site après génération avec Playwright et Chromium. Voir README.md pour les commandes.
+
+## Suivi des traductions
+
+Lance `python tools/translations.py` pour identifier les leçons, corrigés, exemples et titres modifiés. Le contrôle fonctionne hors ligne. Après relecture de la leçon 2.1 et de son corrigé dans les deux langues, lance `python tools/translations.py --approve 2.1`. Pour le seul titre du module, utilise `--approve M2`. Versionne aussi `translations/en.json`. Les autres alertes restent actives et bloquent la publication Pages. La prévisualisation locale reste possible. Consulte le [guide de traduction](TRANSLATING.md).
