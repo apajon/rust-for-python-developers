@@ -1,12 +1,12 @@
 [package]
-name = "smartvalue_native"
+name = "orbitlab_native"
 version = "0.1.0"
 edition = "2024"
 
 [lib]
-name = "smartvalue_native"
+name = "orbitlab_native"
 crate-type = ["cdylib"]
 
 [dependencies]
-smart_core = { path = "../core" }
+orbitlab_core = { path = "../core" }
 pyo3 = "=0.27.2"

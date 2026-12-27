@@ -7,4 +7,4 @@ Error handling
 Libraries, testing and quality
 Events and callbacks
 Python extensions with PyO3
-Final project • SmartValue
+Final project • OrbitLab

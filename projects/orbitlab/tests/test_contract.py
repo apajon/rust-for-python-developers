@@ -1,6 +1,6 @@
 import os
 import unittest
-from reference import SmartBool as Reference
+from reference import EclipseTracker as Reference
 
 class Contract:
     factory = Reference
@@ -13,16 +13,16 @@ class Contract:
         log = []
         def record(kind):
             def receive(e):
-                assert v.get() == e.new_value
+                assert v.in_shadow() == e.in_shadow
                 assert v.timestamp_ns == e.timestamp_ns
-                log.append((kind, e.old_value, e.new_value, e.version))
+                log.append((kind, e.was_in_shadow, e.in_shadow, e.version))
             return receive
-        v.add_on_update(record("u"))
-        v.add_on_change(record("c"))
-        v.add_on_rise(record("r"))
-        v.add_on_fall(record("f"))
+        v.on_sample(record("u"))
+        v.on_transition(record("c"))
+        v.on_ingress(record("r"))
+        v.on_egress(record("f"))
         for x in (False, True, True, False):
-            v.set(x)
+            v.observe(x)
         assert log == [
             ("u", False, False, 0),
             ("u", False, True, 1),
@@ -40,12 +40,12 @@ class Contract:
         log = []
         def first(e):
             log.append(1)
-            v.add_on_change(lambda e: log.append(3))
-        v.add_on_update(first)
-        v.add_on_update(lambda e: log.append(2))
-        v.set(True)
+            v.on_transition(lambda e: log.append(3))
+        v.on_sample(first)
+        v.on_sample(lambda e: log.append(2))
+        v.observe(True)
         assert log == [1, 2]
-        v.set(False)
+        v.observe(False)
         assert log == [1, 2, 1, 2, 3]
 
 
@@ -53,71 +53,71 @@ class Contract:
         v = self.v
         def fail(e):
             raise ValueError("capteur")
-        v.add_on_update(fail)
-        v.add_on_change(lambda e: self.fail("appel tardif"))
+        v.on_sample(fail)
+        v.on_transition(lambda e: self.fail("appel tardif"))
         with self.assertRaisesRegex(ValueError, "capteur"):
-            v.set(True)
-        assert v.get() and v.version == 1
+            v.observe(True)
+        assert v.in_shadow() and v.version == 1
         v.clear()
-        v.set(False)
-        assert not v.get()
+        v.observe(False)
+        assert not v.in_shadow()
 
 
     def test_recursive(self):
         v = self.v
-        v.add_on_change(lambda e: v.set(False))
+        v.on_transition(lambda e: v.observe(False))
         with self.assertRaises(RuntimeError):
-            v.set(True)
-        assert v.get()
+            v.observe(True)
+        assert v.in_shadow()
 
 
     def test_bad_callback(self):
         v = self.v
         with self.assertRaises(TypeError):
-            v.add_on_rise(1)
+            v.on_ingress(1)
 
 
     def test_snapshot(self):
         v = self.v
         log = []
-        v.add_on_update(lambda e: v.clear())
-        v.add_on_change(log.append)
-        v.set(True)
-        v.set(False)
+        v.on_sample(lambda e: v.clear())
+        v.on_transition(log.append)
+        v.observe(True)
+        v.observe(False)
         assert len(log) == 1
-        assert log[0].new_value and log[0].version == 1
+        assert log[0].in_shadow and log[0].version == 1
 
 
 class Pure(Contract, unittest.TestCase):
     pass
 
 if os.getenv("REFERENCE_ONLY") != "1":
-    from smartvalue_native import SmartBool
+    from orbitlab_native import EclipseTracker
     class Native(Contract, unittest.TestCase):
-        factory = SmartBool
+        factory = EclipseTracker
 
 
 def trace(factory, initial, requests):
     value = factory(initial)
     events = []
-    states = [(value.get(), value.version, ())]
+    states = [(value.in_shadow(), value.version, ())]
     def record(kind):
         def receive(e):
-            if (e.timestamp_ns, e.new_value, e.version) != (
-                value.timestamp_ns, value.get(), value.version
+            if (e.timestamp_ns, e.in_shadow, e.version) != (
+                value.timestamp_ns, value.in_shadow(), value.version
             ):
                 raise AssertionError("event and committed state differ")
-            events.append((kind, e.old_value, e.new_value, e.version))
+            events.append((kind, e.was_in_shadow, e.in_shadow, e.version))
         return receive
 
     try:
-        value.add_on_update(record("u"))
-        value.add_on_change(record("c"))
-        value.add_on_rise(record("r"))
-        value.add_on_fall(record("f"))
+        value.on_sample(record("u"))
+        value.on_transition(record("c"))
+        value.on_ingress(record("r"))
+        value.on_egress(record("f"))
         for request in requests:
-            value.set(request)
-            states.append((value.get(), value.version, tuple(events)))
+            value.observe(request)
+            states.append((value.in_shadow(), value.version, tuple(events)))
         return states
     finally:
         value.clear()
@@ -144,7 +144,7 @@ class ShortSequences(unittest.TestCase):
                             self.assertEqual(expected[i], (
                                 current, version, past + extra))
                         if os.getenv("REFERENCE_ONLY") != "1":
-                            actual = trace(SmartBool, initial, requests)
+                            actual = trace(EclipseTracker, initial, requests)
                             self.assertEqual(actual, expected)
                         count += 1
         self.assertEqual(count, 62)

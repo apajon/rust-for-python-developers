@@ -13,7 +13,7 @@ Ouvre http://127.0.0.1:8000/ ou directement _site/index.html. Le script construi
 
 Pour un nouveau dépôt, crée le dépôt vide sur GitHub puis pousse la branche main. Dans Settings > Pages > Build and deployment, choisis GitHub Actions comme source. Dans Actions > Livre et site, lance Run workflow sur main si nécessaire. L’étape deployment affiche l’adresse du site.
 
-Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI compile les exemples Rust, vérifie les erreurs attendues et teste les deux roues Python sous Linux. Les commandes de test natives figurent dans projects/smartvalue/README.md.
+Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI compile les exemples Rust, vérifie les erreurs attendues et teste les deux roues Python sous Linux. Les commandes de test natives figurent dans projects/orbitlab/README.md.
 
 ## Éditions autonomes
 
@@ -48,7 +48,7 @@ Après chaque modification, cette commande suffit hors ligne.
 
 modules.txt contient les noms des modules dans l’ordre. reperes.md et references.md sont communs aux deux volumes. Les annexes reprennent directement les fichiers des projets dans projects/. Pour inclure un nouveau fichier de projet, ajoute son chemin dans render() de tools/book.py. Les polices du PDF et leur licence sont fournies. Ne modifie pas directement les fichiers de editions/, remplacés à chaque génération.
 
-Le livre se reconstruit indépendamment de la compilation des exemples. Voir projects/smartvalue/README.md pour les tests et le paquet natif.
+Le livre se reconstruit indépendamment de la compilation des exemples. Voir projects/orbitlab/README.md pour les tests et le paquet natif.
 
 ## Exemples partagés
 

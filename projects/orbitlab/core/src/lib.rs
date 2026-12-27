@@ -1,7 +1,7 @@
 #[derive(Clone, Copy, Debug)]
 pub struct Change {
-    pub old_value: bool,
-    pub new_value: bool,
+    pub was_in_shadow: bool,
+    pub in_shadow: bool,
     pub version: u64,
     pub timestamp_ns: u128,
 }
@@ -19,11 +19,11 @@ impl State {
     pub fn new(value: bool) -> Self {
         Self { value, version: 0, timestamp_ns: 0 }
     }
-    pub fn get(&self) -> bool { self.value }
+    pub fn in_shadow(&self) -> bool { self.value }
     pub fn version(&self) -> u64 { self.version }
     pub fn timestamp_ns(&self) -> u128 { self.timestamp_ns }
 
-    pub fn set(&mut self, next: bool, t: u128)
+    pub fn observe(&mut self, next: bool, t: u128)
         -> Result<Change, Exhausted> {
         let old = self.value;
         if old != next {
@@ -33,7 +33,7 @@ impl State {
         self.value = next;
         self.timestamp_ns = t;
         Ok(Change {
-            old_value: old, new_value: next,
+            was_in_shadow: old, in_shadow: next,
             version: self.version, timestamp_ns: t,
         })
     }
@@ -47,8 +47,8 @@ mod tests {
     fn equal_time_and_repeat() {
         let mut s = State::new(false);
         for (next,t,v) in [(true,5,1),(true,6,1),(false,6,2)] {
-            let e = s.set(next,t).unwrap();
-            assert_eq!((s.get(),e.version,e.timestamp_ns),(next,v,t));
+            let e = s.observe(next,t).unwrap();
+            assert_eq!((s.in_shadow(),e.version,e.timestamp_ns),(next,v,t));
         }
     }
 
@@ -56,9 +56,9 @@ mod tests {
     fn overflow_preserves_state() {
         let mut s = State::new(false);
         s.version = u64::MAX;
-        assert!(s.set(true,1).is_err());
-        assert!(!s.get());
+        assert!(s.observe(true,1).is_err());
+        assert!(!s.in_shadow());
         assert_eq!(s.timestamp_ns(),0);
-        assert!(s.set(false,2).is_ok());
+        assert!(s.observe(false,2).is_ok());
     }
 }

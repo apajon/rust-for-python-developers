@@ -1,4 +1,4 @@
-cd smartvalue
+cd orbitlab
 cargo test --manifest-path core/Cargo.toml
 uv venv --python 3.12 .venv
 source .venv/bin/activate

@@ -7,4 +7,4 @@ Gestion des erreurs
 Bibliothèques, tests et qualité
 Événements et callbacks
 Extensions Python avec PyO3
-Projet final • SmartValue
+Projet final • OrbitLab

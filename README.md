@@ -34,23 +34,23 @@ The course assumes you are comfortable with Python. No prior Rust, C++ or ROS ex
 | Understand the borrow checker | [3.4 · Explain why a reference cannot preserve a past reading](https://apajon.github.io/rust-for-python-developers/en/lessons/3.4.html) |
 | Build a Python extension | [8.2 · Import a Rust function with PyO3 and Maturin](https://apajon.github.io/rust-for-python-developers/en/lessons/8.2.html) |
 
-## Final project · SmartBool
+## Final project · OrbitLab
 
-How many times does the callback run? Which version does the last line print?
+A satellite reports whether it is in shadow. Two consecutive samples show darkness. Does that mean two eclipses? How many times does the callback run? Which version does the last line print?
 
 ```python
-from smartvalue_native import SmartBool
+from orbitlab_native import EclipseTracker
 
-signal = SmartBool(False)
-signal.add_on_change(lambda event: print(event.old_value, event.new_value))
+orbit = EclipseTracker(False)
+orbit.on_transition(lambda event: print(event.was_in_shadow, event.in_shadow))
 
 for value in (True, True, False):
-    signal.set(value)
+    orbit.observe(value)
 
-print(signal.version)
+print(orbit.version)
 ```
 
-In the [final project](https://apajon.github.io/rust-for-python-developers/en/lessons/9.1.html), you define what counts as a revision, then compare a Python implementation and a Rust extension across 62 scenarios. Build the module above [from source](projects/smartvalue/README.md).
+In the [final project](https://apajon.github.io/rust-for-python-developers/en/lessons/9.1.html), you define what counts as a revision, then compare a Python implementation and a Rust extension across 62 scenarios. Build the module above [from source](projects/orbitlab/README.md).
 
 <a id="books"></a>
 

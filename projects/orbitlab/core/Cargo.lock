@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "smart_core"
+name = "orbitlab_core"
 version = "0.1.0"

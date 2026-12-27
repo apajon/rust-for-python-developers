@@ -16,7 +16,7 @@ class Review(unittest.TestCase):
         self.root = Path(temp.name)
         for folder in ("content", "curriculum", "translations"):
             shutil.copytree(ROOT / folder, self.root / folder)
-        guide = Path("projects/smartvalue/README.md")
+        guide = Path("projects/orbitlab/README.md")
         (self.root / guide).parent.mkdir(parents=True)
         shutil.copy(ROOT / guide, self.root / guide)
         self.files = dict(FILES)

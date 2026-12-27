@@ -52,7 +52,7 @@ def snapshot(root, files):
         for lang in (src, "en")
         for name in ("references.md", "reperes.md")
     }
-    for file in ("content/en/smartvalue.md", "projects/smartvalue/README.md"):
+    for file in ("content/en/orbitlab.md", "projects/orbitlab/README.md"):
         result["books"][file] = digest((root / file).read_text(encoding="utf-8"))
     for n in ids:
         row = result[n] = {}
