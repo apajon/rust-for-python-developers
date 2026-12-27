@@ -1,45 +1,73 @@
 # Rust for Python Developers
 
-[Français](README.fr.md) · [Translation guide](TRANSLATING.md)
+**[Read the course](https://apajon.github.io/rust-for-python-developers/en/)** · [Download the books](#books) · [Ownership labs](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip) · [Français](README.fr.md)
 
-A practical course for Python engineers learning Rust. Build a planar robot model, work through ownership and borrowing, and expose an event-driven Rust component to Python with PyO3 and Maturin.
+[![Build](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml)
+[![Rust 2024](https://img.shields.io/badge/Rust-2024-B7461D?logo=rust)](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-356C97?logo=python&logoColor=white)](https://apajon.github.io/rust-for-python-developers/en/lessons/8.1.html)
+[![PyO3 + Maturin](https://img.shields.io/badge/PyO3-Maturin-00685F)](https://apajon.github.io/rust-for-python-developers/en/lessons/8.2.html)
+[![EN / FR](https://img.shields.io/badge/54_lessons-EN_%2F_FR-173747)](https://apajon.github.io/rust-for-python-developers/en/)
+[![CC BY-SA 4.0](https://img.shields.io/badge/CC_BY--SA-4.0-00685F)](LICENSE.md)
+[![MIT](https://img.shields.io/badge/Code-MIT-173747)](LICENSES/MIT.txt)
 
-Both the English and French sites include 54 lessons and 54 separate solutions. Open _site/en/index.html or _site/fr/index.html after building. Both languages include separate printable course and solution volumes.
+<img align="right" src="templates/arm.svg" width="29%" alt="Two-joint planar robot arm">
 
-## Preview with Python 3.12 and uv
+**You can already build the Python version. Which part belongs in Rust, and who should own the data?**
 
-~~~sh
-uv run --no-project --python 3.12 --with reportlab==4.4.10 --with pygments==2.21.0 python publish.py
-python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
-~~~
+Start with the trajectory of a robot arm. Learn to spot an unnecessary copy, read a compiler diagnostic and decide when to borrow a measurement or keep a snapshot. Finish by importing your own Rust class into Python.
 
-Open http://127.0.0.1:8000/ or _site/index.html. Each lesson and solution has a separate page. The language link goes to the matching page in the other language. The four offline books are built as HTML and PDF in editions/. Download _site/en/books.zip or _site/fr/livres.zip for a complete language pair. Print each volume separately at actual size on US Letter paper, duplex, flipping on the long edge. Include the cover as page one for mirrored binding margins.
+The course assumes you are comfortable with Python. No prior Rust, C++ or ROS experience is required.
 
-## GitHub Pages
+<br clear="right">
 
-Select GitHub Actions under Settings > Pages. Run the Livre et site workflow from main. Subsequent pushes to main publish the generated site. Pull requests only build and test.
+## Choose your starting point
 
-The workflow checks lesson pairs, links and Python reference tests. It also compiles the shared examples, verifies expected errors and tests two installed Python wheels on Linux. See [example validation](examples/README.md). See [SmartValue](projects/smartvalue/README.md) for native build commands.
+| Your goal | Start here |
+|---|---|
+| Get started with Rust | [0.1 · Install the toolchain and check your target](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html) |
+| Test a robotics calculation | [1.7 · Check a Jacobian with finite differences](https://apajon.github.io/rust-for-python-developers/en/lessons/1.7.html) |
+| Understand the borrow checker | [3.4 · Explain why a reference cannot preserve a past reading](https://apajon.github.io/rust-for-python-developers/en/lessons/3.4.html) |
+| Build a Python extension | [8.2 · Import a Rust function with PyO3 and Maturin](https://apajon.github.io/rust-for-python-developers/en/lessons/8.2.html) |
 
-## Reader
+## Final project · SmartBool
 
-Press / to search lesson titles, explanations and examples. Solutions are intentionally excluded from search. Use Escape to close the dialog or the mobile menu. Completion is manual. Progress is shared by lesson ID across translations, with a separate last lesson per language. The theme and progress stay in browser storage on the same origin. Clearing site data removes them. Use HTTP for reliable persistence across pages. No third-party scripts or remote fonts are needed.
+How many times does the callback run? Which version does the last line print?
 
-Pygments generates highlighted HTML at build time. Change templates/site.css, templates/reader.js and tools/web.py to customize the reader independently from the print edition.
+```python
+from smartvalue_native import SmartBool
 
-Optional Chromium test after building the site, in a Python environment with Playwright installed:
+signal = SmartBool(False)
+signal.add_on_change(lambda event: print(event.old_value, event.new_value))
 
-~~~sh
-python -m playwright install chromium
-python tools/test_reader.py
-~~~
+for value in (True, True, False):
+    signal.set(value)
 
-Set TEST_CHROME to an existing Chromium executable to skip the installation. These checks run locally and are independent of the Pages workflow.
+print(signal.version)
+```
 
-## Translation checks
+In the [final project](https://apajon.github.io/rust-for-python-developers/en/lessons/9.1.html), you define what counts as a revision, then compare a Python implementation and a Rust extension across 62 scenarios. Build the module above [from source](projects/smartvalue/README.md).
 
-Run `python tools/translations.py` to identify changes since the last bilingual review. Pending reviews block the Pages workflow. See the [translation guide](TRANSLATING.md) for selective approval and local tests.
+<a id="books"></a>
 
-## Offline module 3
+## Books and offline practice
 
-Extract _site/Rust-M8-Labs.zip and open M3/index.html. With stable Rust installed, all programs work offline. Folders starting with l3 contain lesson examples and s3 folders contain solutions. Some snippets need surrounding definitions or a main function. The l3.8-2 harness supplies a working container, so attempt the workshop before opening that file. Diagnostics are excerpts from rustc 1.101.0. Line numbers may differ in your own files.
+Exercises and solutions share lesson numbers across two separate volumes. The PDFs use mirrored margins for double-sided US Letter printing.
+
+| Language | Course | Solutions | Both volumes |
+|---|---|---|---|
+| [English](https://apajon.github.io/rust-for-python-developers/en/) | [Course PDF](https://apajon.github.io/rust-for-python-developers/en/Course.pdf) | [Solutions PDF](https://apajon.github.io/rust-for-python-developers/en/Solutions.pdf) | [HTML + PDF · ZIP](https://apajon.github.io/rust-for-python-developers/en/books.zip) |
+| [Français](https://apajon.github.io/rust-for-python-developers/fr/) | [Cours PDF](https://apajon.github.io/rust-for-python-developers/fr/Cours.pdf) | [Corrigés PDF](https://apajon.github.io/rust-for-python-developers/fr/Corriges.pdf) | [HTML + PDF · ZIP](https://apajon.github.io/rust-for-python-developers/fr/livres.zip) |
+
+**[Module 3 lab kit](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip)** · Unzip and open `M3/index.html`. Of the 47 programs, 14 deliberately fail to compile. Predict the diagnostic before checking the answer key.
+
+## Reuse the material
+
+[Course and illustrations under CC BY-SA 4.0](LICENSE.md) · [Code and examples under MIT](LICENSES/MIT.txt)
+
+## Support the course
+
+If a lesson helped you get unstuck, you can buy Adrien Pajon a coffee or [report a confusing passage](https://github.com/apajon/rust-for-python-developers/issues/new) with the lesson number and language.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=161616)](https://buymeacoffee.com/adrienpajon)
+
+[Contribute](CONTRIBUTING.md) · [Translations](TRANSLATING.md) · [Licensing](LICENSE.md)

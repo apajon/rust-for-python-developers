@@ -12,6 +12,11 @@ from . import book
 from .snippets import expand
 
 
+COFFEE = "https://buymeacoffee.com/adrienpajon"
+REPO = "https://github.com/apajon/rust-for-python-developers"
+EXTERNAL_LINKS = {COFFEE, REPO, REPO + "/blob/main/LICENSE.md"}
+
+
 def article(text, fr):
     types = iter(re.findall(r"^~~~(\w+)", expand(text), re.M))
     body = []
@@ -108,6 +113,14 @@ def build(out, ids, languages, texts):
 <dialog aria-label="{button}"><div class="row"><input type="search" aria-label="{button}" placeholder="{t("Notion, code ou numéro de leçon", "Topic, code or lesson number")}"><button class="icon close" aria-label="{t("Fermer", "Close")}">×</button></div><div id="results"></div></dialog>
 </body></html>"""
 
+        def footer():
+            return f"""<footer class="course-footer">
+<div><strong>Adrien Pajon</strong><br>
+<a href="{REPO}">GitHub</a> · <a href="{REPO}/blob/main/LICENSE.md">{t("Licences","Licensing")}</a></div>
+<a class="coffee" href="{COFFEE}" rel="noopener noreferrer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M8 3v2m5-2v2M3 22h16"/></svg>
+{t("M’offrir un café","Buy me a coffee")}</a></footer>"""
+
         def home(root):
             pre = "fr/" if root else ""
             image = "" if root else "../"
@@ -138,7 +151,7 @@ def build(out, ids, languages, texts):
 <a id="resume" class="btn primary" href="{pre}lessons/{visible[0]}.html">{t("Commencer", "Start reading")} →</a>{secondary}</div></div>
 <img src="{image}arm.svg" alt="{t("Schéma du bras à deux articulations", "Two-link arm diagram")}"></div>
 <div class="end"><h2>{t("Parcours", "Curriculum")}</h2>{progress}</div>
-<nav>{nav(pre)}</nav>{docs}<p class="notice" role="status"></p></main>""",
+<nav>{nav(pre)}</nav>{docs}{footer()}<p class="notice" role="status"></p></main>""",
                 root=root,
             )
 
@@ -178,7 +191,7 @@ def build(out, ids, languages, texts):
                 body = f"""<div class="reader"><aside id="sidebar">{progress}<nav>{nav("../", n)}</nav></aside>
 <main><article><div class="tag">{label} {n} &nbsp; / &nbsp; {section}</div><h1>{esc(titles[n])}</h1>{content}
 <div class="actions">{actions}</div><p role="status" class="notice"></p>
-<div class="pager">{prev}{nxt}</div></article></main>
+<div class="pager">{prev}{nxt}</div>{footer()}</article></main>
 <nav class="toc"><small>{t("Sur cette page", "On this page")}</small>{toc}</nav></div>"""
                 (folder / f"{n}.html").write_text(
                     page(f"{label} {n} · {titles[n]} | {name}", body, kind, n)

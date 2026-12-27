@@ -12,6 +12,8 @@ def export(dest):
     with ZipFile(dest, "w", ZIP_DEFLATED) as z:
         def add(name, value):
             z.writestr("M3/" + name, value)
+        for notice in ("LICENSE.md", "LICENSES/MIT.txt", "LICENSES/CC-BY-SA-4.0.txt"):
+            add(notice, Path(notice).read_text())
         add("index.html", """<!doctype html><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rust · M3</title><style>""" + book.css + """</style>

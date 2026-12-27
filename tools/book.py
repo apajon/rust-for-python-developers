@@ -61,6 +61,13 @@ def render(corr, lang="fr"):
                 blocks=parse(src) if f.endswith('.md') else [('code',src)]
                 entries.append((letter+'.'+str(i),root+' / '+f,blocks))
     refs=(base / "references.md").read_text()
+    notice = tr("Licences et attribution", "Licensing and attribution")
+    credit = tr("Textes et illustrations", "Text and illustrations")
+    mit = Path("LICENSES/MIT.txt").read_text().strip().split("\n\n")
+    refs += (f"\n## {notice}\nRust for Python Developers © 2026 Adrien Pajon et al.\n"
+             "https://apajon.github.io/rust-for-python-developers/\n"
+             f"{credit} · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\n"
+             "## Code · MIT License\n" + "\n".join(" ".join(x.splitlines()) for x in mit[1:]))
     entries.append(('R',tr('Pour aller plus loin','Further reading'),parse(refs)))
     intro=parse((base / "reperes.md").read_text())
     def group(n):

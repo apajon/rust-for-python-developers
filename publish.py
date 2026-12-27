@@ -54,6 +54,8 @@ for lang in languages:
                 shutil.copyfile(f, out / lang / f"{name}.{ext}")
 for f in out.rglob("*.html"):
     for href in re.findall(r'(?:href|src)="([^"]+)"', f.read_text()):
+        if href in web.EXTERNAL_LINKS:
+            continue
         path, _, anchor = href.partition("#")
         target = f.parent / path if path else f
         if not target.is_file() or (

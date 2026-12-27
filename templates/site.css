@@ -79,3 +79,10 @@ input{width:100%;min-width:0;padding:8px;color:inherit}
 @media print{.bar,aside,.toc,.pager,.actions,.tool button,dialog{display:none}.reader{display:block}figure,pre,pre span{color:black!important;background:white}pre{white-space:pre-wrap}}
 #books{scroll-margin-top:84px}
 @media(max-width:850px){pre{white-space:pre-wrap;overflow-wrap:anywhere}body:has(aside.open){overflow:hidden}}
+
+.course-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;padding:1.4rem 0;border-top:1px solid var(--line);color:var(--muted);font:14px/1.7 system-ui,sans-serif}
+.course-footer strong{color:var(--fg);font-weight:650}
+.course-footer a:not(.coffee){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.course-footer a.coffee{display:inline-flex;align-items:center;gap:.6rem;padding:11px 16px;border-radius:9px;background:#ffdd53;color:#23200e;font-weight:700;text-decoration:none}
+.course-footer a.coffee:hover{background:#ffcd26;color:#141608}
+@media print{.course-footer{display:none}}

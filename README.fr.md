@@ -1,81 +1,73 @@
 # Rust pour développeurs Python
 
-Un parcours en français et en anglais de 54 leçons, de la première compilation à une extension Python avec PyO3 et Maturin. Deux projets relient les chapitres, un robot planaire 2R et un conteneur événementiel SmartBool.
+**[Lire le cours](https://apajon.github.io/rust-for-python-developers/fr/)** · [Télécharger les livres](#books) · [TP sur les emprunts](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip) · [English](README.md)
 
-## Prévisualisation
+[![Build](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml)
+[![Rust 2024](https://img.shields.io/badge/Rust-2024-B7461D?logo=rust)](https://apajon.github.io/rust-for-python-developers/fr/lessons/0.1.html)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-356C97?logo=python&logoColor=white)](https://apajon.github.io/rust-for-python-developers/fr/lessons/8.1.html)
+[![PyO3 + Maturin](https://img.shields.io/badge/PyO3-Maturin-00685F)](https://apajon.github.io/rust-for-python-developers/fr/lessons/8.2.html)
+[![EN / FR](https://img.shields.io/badge/54_le%C3%A7ons-EN_%2F_FR-173747)](https://apajon.github.io/rust-for-python-developers/fr/)
+[![CC BY-SA 4.0](https://img.shields.io/badge/CC_BY--SA-4.0-00685F)](LICENSE.md)
+[![MIT](https://img.shields.io/badge/Code-MIT-173747)](LICENSES/MIT.txt)
 
-~~~sh
-uv run --no-project --python 3.12 --with reportlab==4.4.10 --with pygments==2.21.0 python publish.py
-python3 -m http.server 8000 --directory _site --bind 127.0.0.1
-~~~
+<img align="right" src="templates/arm.svg" width="29%" alt="Bras robotique planaire à deux articulations">
 
-Ouvre http://127.0.0.1:8000/ ou directement _site/index.html. Le script construit les livres autonomes dans editions/ et les pages reliées dans _site/. Les corrections sont accessibles uniquement en suivant un lien explicite. Les fichiers générés sont ignorés par Git.
+**Tu sais écrire le modèle en Python. Quelle partie gagnerait à passer en Rust, et qui devrait posséder les données ?**
 
-## GitHub Pages
+Commence par calculer la trajectoire d’un bras robotique. Apprends à repérer une copie inutile, à lire un diagnostic du compilateur et à choisir entre emprunter une mesure et en garder un instantané. Termine en important ta propre classe Rust depuis Python.
 
-Pour un nouveau dépôt, crée le dépôt vide sur GitHub puis pousse la branche main. Dans Settings > Pages > Build and deployment, choisis GitHub Actions comme source. Dans Actions > Livre et site, lance Run workflow sur main si nécessaire. L’étape deployment affiche l’adresse du site.
+Le cours s’adresse aux développeurs à l’aise en Python. Tu peux commencer sans connaître Rust, C++ ou ROS.
 
-Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI compile les exemples Rust, vérifie les erreurs attendues et teste les deux roues Python sous Linux. Les commandes de test natives figurent dans projects/smartvalue/README.md.
+<br clear="right">
 
-## Éditions autonomes
+## Choisis ton point de départ
 
-Ouvre editions/Rust-V2-Cours.html ou editions/Rust-V2-Course.html après la génération. Les archives _site/fr/livres.zip et _site/en/books.zip contiennent chacune les deux volumes en HTML autonome et PDF. Les exercices et les solutions ont le même numéro.
+| Ton objectif | Premier exercice |
+|---|---|
+| Découvrir Rust | [0.1 · Installer les outils et vérifier la cible](https://apajon.github.io/rust-for-python-developers/fr/lessons/0.1.html) |
+| Tester une fonction de robotique | [1.7 · Vérifier une jacobienne par différences finies](https://apajon.github.io/rust-for-python-developers/fr/lessons/1.7.html) |
+| Comprendre le borrow checker | [3.4 · Expliquer pourquoi une référence ne conserve pas l’ancienne mesure](https://apajon.github.io/rust-for-python-developers/fr/lessons/3.4.html) |
+| Créer une extension Python | [8.2 · Importer une fonction Rust avec PyO3 et Maturin](https://apajon.github.io/rust-for-python-developers/fr/lessons/8.2.html) |
 
-Pour la reliure, imprime les PDF séparément sur papier Lettre US (8,5 × 11 pouces), taille réelle, recto verso, retournement sur le bord long. Garde la couverture en page 1 de chaque volume pour respecter les marges intérieures alternées. Vérifie une première feuille avant le tirage complet.
+## Projet final · SmartBool
 
-## Reconstruction sous macOS ou Linux
+Combien de fois ce programme appelle-t-il le callback ? Quelle version affiche-t-il ?
 
-Depuis le dossier livre, avec uv et un accès réseau pour le premier téléchargement, exécute cette commande.
+```python
+from smartvalue_native import SmartBool
 
-~~~sh
-uv run --no-project --python 3.12 --with reportlab==4.4.10 python tools/book.py
-~~~
+signal = SmartBool(False)
+signal.add_on_change(lambda event: print(event.old_value, event.new_value))
 
-Pour reconstruire sans réseau, prépare une fois un environnement persistant en ligne.
+for value in (True, True, False):
+    signal.set(value)
 
-~~~sh
-uv venv --python 3.12 .venv-livre
-uv pip install --python .venv-livre/bin/python reportlab==4.4.10 pygments==2.21.0
-~~~
+print(signal.version)
+```
 
-Après chaque modification, cette commande suffit hors ligne.
+Dans le [projet final](https://apajon.github.io/rust-for-python-developers/fr/lessons/9.1.html), tu décides ce que signifie une révision, puis tu compares une implémentation Python et une extension Rust sur 62 scénarios. Le module ci-dessus se construit [depuis les sources](projects/smartvalue/README.md).
 
-~~~sh
-.venv-livre/bin/python tools/book.py
-~~~
+<a id="books"></a>
 
-## Modifier une leçon
+## Livres et exercices hors ligne
 
-Édite par exemple content/fr/lessons/M2/2.1.md et relance la génération. La première ligne commence par « # » suivi d’une espace et du titre, repris automatiquement dans le volume II. Le fichier content/fr/solutions/M2/2.1.md contient la réponse. Conserve les mêmes chemins relatifs. Le générateur lit un sous-ensemble de Markdown en UTF-8. Utilise une ligne par paragraphe, « ## » puis une espace pour un intertitre et des références {{example l2.1-1}} pour le code partagé. Évite les lignes de code longues et contrôle le PDF après modification.
+Les exercices et les corrigés portent le même numéro dans deux volumes séparés. Les PDF sont prévus pour la reliure recto verso au format Lettre US.
 
-modules.txt contient les noms des modules dans l’ordre. reperes.md et references.md sont communs aux deux volumes. Les annexes reprennent directement les fichiers des projets dans projects/. Pour inclure un nouveau fichier de projet, ajoute son chemin dans render() de tools/book.py. Les polices du PDF et leur licence sont fournies. Ne modifie pas directement les fichiers de editions/, remplacés à chaque génération.
+| Langue | Cours | Corrigés | Les deux volumes |
+|---|---|---|---|
+| [English](https://apajon.github.io/rust-for-python-developers/en/) | [Course PDF](https://apajon.github.io/rust-for-python-developers/en/Course.pdf) | [Solutions PDF](https://apajon.github.io/rust-for-python-developers/en/Solutions.pdf) | [HTML + PDF · ZIP](https://apajon.github.io/rust-for-python-developers/en/books.zip) |
+| [Français](https://apajon.github.io/rust-for-python-developers/fr/) | [Cours PDF](https://apajon.github.io/rust-for-python-developers/fr/Cours.pdf) | [Corrigés PDF](https://apajon.github.io/rust-for-python-developers/fr/Corriges.pdf) | [HTML + PDF · ZIP](https://apajon.github.io/rust-for-python-developers/fr/livres.zip) |
 
-Le livre se reconstruit indépendamment de la compilation des exemples. Voir projects/smartvalue/README.md pour les tests et le paquet natif.
+**[Laboratoire du module 3](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip)** · Décompresse le ZIP et ouvre `M3/index.html`. Sur 47 programmes, 14 provoquent volontairement une erreur de compilation. Prédis le diagnostic avant de consulter le corrigé.
 
-## Exemples partagés
+## Réutiliser le contenu
 
-La balise {{example l2.1-1}} insère le fichier examples/M2/l2.1-1.rs. Chaque fichier porte un identifiant stable. Une traduction conserve les mêmes références dans le même ordre. Les programmes volontairement incorrects sont acceptés uniquement si le compilateur émet le diagnostic prévu. Les commandes de validation sont dans [examples/README.md](examples/README.md).
+[Cours et illustrations sous CC BY-SA 4.0](LICENSE.md) · [Code et exemples sous MIT](LICENSES/MIT.txt)
 
-## Lecture interactive
+## Soutenir le cours
 
-Appuie sur / pour chercher un titre, une notion ou un extrait. Les corrigés restent hors de l’index. Échap ferme la recherche ou le menu mobile. Le bouton de fin de leçon permet de marquer une leçon comme terminée ou de revenir sur ce choix. Le bouton Reprendre ouvre la dernière leçon consultée ou la suivante à faire.
+Une explication t’a débloqué ? Tu peux offrir un café à Adrien Pajon ou [signaler un passage à améliorer](https://github.com/apajon/rust-for-python-developers/issues/new) en précisant la leçon et la langue.
 
-La progression repose sur les identifiants des leçons, communs aux deux langues. Le thème et les préférences restent dans le stockage local du navigateur. Les données ne sont pas synchronisées entre appareils et disparaissent si tu effaces les données du site. Utilise le serveur local indiqué plus haut pour que toutes les pages partagent leur progression. La lecture directe du dossier _site reste possible hors ligne.
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=161616)](https://buymeacoffee.com/adrienpajon)
 
-Le test facultatif tools/test_reader.py vérifie le site après génération avec Playwright et Chromium. Voir README.md pour les commandes.
-
-## Suivi des traductions
-
-Lance `python tools/translations.py` pour identifier les leçons, corrigés, exemples et titres modifiés. Le contrôle fonctionne hors ligne. Après relecture de la leçon 2.1 et de son corrigé dans les deux langues, lance `python tools/translations.py --approve 2.1`. Pour le seul titre du module, utilise `--approve M2`. Versionne aussi `translations/en.json`. Les autres alertes restent actives et bloquent la publication Pages. La prévisualisation locale reste possible. Consulte le [guide de traduction](TRANSLATING.md).
-
-## Module 3 hors ligne
-
-Après génération, extrais _site/Rust-M8-Labs.zip puis ouvre M3/index.html. Les textes, corrigés et fichiers Rust fonctionnent sans réseau avec la chaîne stable déjà installée. Les dossiers l3.* suivent les exemples du cours et s3.* ceux du corrigé. Les fragments sont complétés par le contexte de compilation, parfois une fonction main vide pour une simple définition. Le scénario l3.8-2 inclut un conteneur de démonstration. Écris ta propre version avant d’ouvrir son fichier si tu veux réaliser l’atelier sans indice. Les sorties de rustc 1.101.0 sont des extraits. Les numéros de ligne peuvent varier en recopiant les exemples.
-
-Références de relecture pour ce module
-
-- [Ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)
-- [Découpage des slices](https://doc.rust-lang.org/std/primitive.slice.html#method.split_at_mut)
-- [Durées de vie](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
-- [Destructeurs](https://doc.rust-lang.org/reference/destructors.html)
-- [Remplacement](https://doc.rust-lang.org/std/mem/fn.replace.html)
+[Contribuer](CONTRIBUTING.fr.md) · [Traductions](TRANSLATING.md) · [Licences](LICENSE.md)
