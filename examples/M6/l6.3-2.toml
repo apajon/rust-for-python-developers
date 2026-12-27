@@ -1,0 +1,6 @@
+
+## Cargo.toml
+[features]
+default = []
+trace = []
+diagnostics = ["trace"]

@@ -1,4 +1,8 @@
 """Édition locale. Python 3.12 et reportlab 4.4.10."""
+if __package__:
+    from .snippets import expand
+else:
+    from snippets import expand
 from pathlib import Path
 import os,re,html
 from reportlab.pdfgen import canvas
@@ -17,6 +21,7 @@ css="""
 body{color:#172f40;background:#f9f8f3;font:19px/1.65 Georgia,serif;margin:auto;max-width:780px;padding:4vw}a{color:#00655e;text-decoration:none}a:hover{text-decoration:underline}header,section{padding:2em 0;border-top:2px solid #193849}h1,h2,h3,nav,small{font-family:system-ui,sans-serif;line-height:1.22}h1{font-size:clamp(2em,7vw,4em);letter-spacing:-.05em}h3,small{color:#a23f20}nav{font-size:16px}nav a{display:block;padding:.3em}pre{font:15px/1.5 Menlo,monospace;padding:1em;overflow:auto;background:#e5eeed;border-left:4px solid #00655e}section{margin-top:3em}small{font-weight:bold}footer{font:15px system-ui}section h2{font-size:1.7em}section h3{margin-top:1.8em}pre{tab-size:4}nav a:hover{background:#e5eeed} @media print{section{break-before:page}pre{white-space:pre-wrap}}
 """
 def parse(src):
+    src = expand(src)
     blocks=[]; lang=None
     for line in src.splitlines():
         if line.startswith('~~~'):

@@ -1,0 +1,30 @@
+"""Resolve numbered examples once for both the web and book renderers."""
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LANG = {".rs": "rust", ".py": "python", ".sh": "sh", ".toml": "toml"}
+MARK = re.compile(r"^\{\{example ([ls]\d+\.\d+-\d+)\}\}$", re.M)
+FILES = {}
+for path in sorted((ROOT / "examples").glob("M*/*")):
+    if path.suffix not in LANG:
+        continue
+    if path.stem in FILES:
+        raise ValueError(f"Duplicate ID {path.stem}")
+    FILES[path.stem] = path
+
+
+def code(key):
+    return FILES[key].read_text(encoding="utf-8").rstrip("\n")
+
+
+def expand(text):
+    def insert(match):
+        key = match[1]
+        return f"~~~{LANG[FILES[key].suffix]}\n{code(key)}\n~~~"
+
+    result = MARK.sub(insert, text)
+    if "{{example" in result:
+        raise ValueError("Malformed example reference")
+    return result
