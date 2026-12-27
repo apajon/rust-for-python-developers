@@ -15,7 +15,7 @@ Ouvre http://127.0.0.1:8000/ ou directement _site/index.html. Le script construi
 
 Pour un nouveau dépôt, crée le dépôt vide sur GitHub puis pousse la branche main. Dans Settings > Pages > Build and deployment, choisis GitHub Actions comme source. Dans Actions > Livre et site, lance Run workflow sur main si nécessaire. L’étape deployment affiche l’adresse du site.
 
-Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI ne compile pas les exemples Rust. Les commandes de test natives figurent dans projects/smartvalue/README.md.
+Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI compile les exemples Rust, vérifie les erreurs attendues et teste les deux roues Python sous Linux. Les commandes de test natives figurent dans projects/smartvalue/README.md.
 
 ## Éditions autonomes
 
@@ -46,8 +46,12 @@ Après chaque modification, cette commande suffit hors ligne.
 
 ## Modifier une leçon
 
-Édite par exemple content/fr/lessons/M2/2.1.md et relance la génération. La première ligne commence par « # » suivi d’une espace et du titre, repris automatiquement dans le volume II. Le fichier content/fr/solutions/M2/2.1.md contient la réponse. Conserve les mêmes chemins relatifs. Le générateur lit un sous-ensemble de Markdown en UTF-8. Utilise une ligne par paragraphe, « ## » puis une espace pour un intertitre et trois tildes pour ouvrir et fermer un bloc de code. Évite les lignes de code longues et contrôle le PDF après modification.
+Édite par exemple content/fr/lessons/M2/2.1.md et relance la génération. La première ligne commence par « # » suivi d’une espace et du titre, repris automatiquement dans le volume II. Le fichier content/fr/solutions/M2/2.1.md contient la réponse. Conserve les mêmes chemins relatifs. Le générateur lit un sous-ensemble de Markdown en UTF-8. Utilise une ligne par paragraphe, « ## » puis une espace pour un intertitre et des références {{example l2.1-1}} pour le code partagé. Évite les lignes de code longues et contrôle le PDF après modification.
 
 modules.txt contient les noms des modules dans l’ordre. reperes.md et references.md sont communs aux deux volumes. Les annexes reprennent directement les fichiers des projets dans projects/. Pour inclure un nouveau fichier de projet, ajoute son chemin dans render() de tools/book.py. Les polices du PDF et leur licence sont fournies. Ne modifie pas directement les fichiers de editions/, remplacés à chaque génération.
 
 Le livre se reconstruit indépendamment de la compilation des exemples. Voir projects/smartvalue/README.md pour les tests et le paquet natif.
+
+## Exemples partagés
+
+La balise {{example l2.1-1}} insère le fichier examples/M2/l2.1-1.rs. Chaque fichier porte un identifiant stable. Une traduction conserve les mêmes références dans le même ordre. Les programmes volontairement incorrects sont acceptés uniquement si le compilateur émet le diagnostic prévu. Les commandes de validation sont dans [examples/README.md](examples/README.md).

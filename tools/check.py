@@ -1,14 +1,15 @@
 """Compile and execute the book's examples. Run from the repository root."""
 
-from collections import Counter
 import json
-from pathlib import Path
 import re
 import subprocess as sp
 import sys
 import tempfile
 import tomllib
-from snippets import ROOT, MARK, FILES, code, expand
+from collections import Counter
+from pathlib import Path
+
+from snippets import FILES, MARK, ROOT, code, expand
 
 FAIL = {
     "l1.1-3": "E0308",
@@ -80,7 +81,7 @@ def inventory():
         expand(text)
         refs = MARK.findall(text)
         used.update(refs)
-        if re.search(r"^~~~(rust|python|toml|sh)", text, re.M):
+        if re.search(r"^~~~(rust|python|toml|sh)", text, re.MULTILINE):
             raise ValueError(f"Inline code in {path}")
         src = ROOT / "content/fr" / Path(*path.parts[-3:])
         if refs != MARK.findall(src.read_text()):
@@ -158,7 +159,7 @@ def assemble(key):
     src = prefix + "\n" + text
     if "#[test]" in src:
         return src, ["--test"]
-    if not re.search(r"^fn main\(", src, re.M):
+    if not re.search(r"^fn main\(", src, re.MULTILINE):
         src = prefix + "\nfn main(){\n" + text + "\n}"
     return src, ["--cfg", 'feature="diagnostics"', "--cfg", 'feature="trace"']
 
@@ -170,6 +171,7 @@ def check(key, folder):
     exe = folder / "program"
     result = sp.run(
         ["rustc", "--edition=2024", "--error-format=json", *flags, path, "-o", exe],
+        check=False,
         capture_output=True,
         text=True,
         timeout=45,
@@ -181,7 +183,7 @@ def check(key, folder):
         if result.returncode == 1 and codes == {FAIL[key]}:
             return
     elif result.returncode == 0:
-        run = sp.run([exe], capture_output=True, text=True, timeout=10)
+        run = sp.run([exe], check=False, capture_output=True, text=True, timeout=10)
         if key == "l0.4-2":
             if run.returncode == 101 and "one_meter ... FAILED" in run.stdout:
                 return
@@ -203,7 +205,7 @@ if __name__ == "__main__":
         for key in ids:
             try:
                 check(key, Path(t))
-            except Exception as e:
+            except (RuntimeError, sp.TimeoutExpired) as e:
                 print(key, e, flush=True)
                 failed.append(key)
     print(f"{len(ids) - len(failed)}/{len(ids)} non-PyO3 examples")

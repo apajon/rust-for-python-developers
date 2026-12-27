@@ -1,11 +1,12 @@
 """Build both wheels and test installed packages in a disposable virtualenv."""
 
-from pathlib import Path
 import os
 import subprocess as sp
 import sys
 import tempfile
-from snippets import ROOT, FILES, code
+from pathlib import Path
+
+from snippets import FILES, ROOT, code
 
 
 def atelier():
@@ -40,7 +41,19 @@ def atelier():
         "#[pyfunction]" + answer.split("#[pyfunction]")[1].split("#[pymodule]")[0],
         checked,
     ]
-    for key in "l8.3-1 l8.3-2 l8.5-1 l8.5-2 l8.6-1 l8.6-2 l8.7-1 l8.7-3 s8.3-1 s8.6-2 s8.7-1".split():
+    for key in [
+        "l8.3-1",
+        "l8.3-2",
+        "l8.5-1",
+        "l8.5-2",
+        "l8.6-1",
+        "l8.6-2",
+        "l8.7-1",
+        "l8.7-3",
+        "s8.3-1",
+        "s8.6-2",
+        "s8.7-1",
+    ]:
         units.append(get(key))
     units.append("""
 #[pyfunction]
@@ -53,7 +66,18 @@ fn has_handler(py: Python<'_>, s: Py<Signal>) -> PyResult<bool> {
 }
 """)
     registrations = ["m.add_class::<Meter>()?;", "m.add_class::<Signal>()?;"]
-    for name in "fail_for_test has_handler ping byte_count total scale energy attached energy_attached notify".split():
+    for name in [
+        "fail_for_test",
+        "has_handler",
+        "ping",
+        "byte_count",
+        "total",
+        "scale",
+        "energy",
+        "attached",
+        "energy_attached",
+        "notify",
+    ]:
         registrations.append(f"m.add_function(wrap_pyfunction!({name}, m)?)?;")
     units.append(
         "#[pymodule]"

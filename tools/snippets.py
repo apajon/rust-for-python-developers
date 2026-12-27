@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LANG = {".rs": "rust", ".py": "python", ".sh": "sh", ".toml": "toml"}
-MARK = re.compile(r"^\{\{example ([ls]\d+\.\d+-\d+)\}\}$", re.M)
+MARK = re.compile(r"^\{\{example ([ls]\d+\.\d+-\d+)\}\}$", re.MULTILINE)
 FILES = {}
 for path in sorted((ROOT / "examples").glob("M*/*")):
     if path.suffix not in LANG:
