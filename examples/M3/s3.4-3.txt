@@ -1,0 +1,9 @@
+error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
+ --> main.rs:5:1
+  |
+4 | let first = &v[0];
+  |              - immutable borrow occurs here
+5 | v.push(3);
+  | ^^^^^^^^^ mutable borrow occurs here
+6 | println!("{first}"); // Erreur volontaire
+  |            ----- immutable borrow later used here

@@ -1,0 +1,10 @@
+error[E0204]: the trait `Copy` cannot be implemented for this type
+ --> main.rs:3:8
+  |
+2 | #[derive(Clone, Copy)]
+  |                 ---- in this derive macro expansion
+3 | struct Channel {
+  |        ^^^^^^^
+4 |     id: u32,
+5 |     name: String,
+  |     ------------ this field does not implement `Copy`

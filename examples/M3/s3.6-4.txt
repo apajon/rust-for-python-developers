@@ -1,0 +1,11 @@
+error[E0597]: `short` does not live long enough
+  --> main.rs:9:28
+   |
+ 8 |     let short = String::from("outil");
+   |         ----- binding `short` declared here
+ 9 |     chosen = select(&long, &short, true);
+   |                            ^^^^^^ borrowed value does not live long enough
+10 | }
+   | - `short` dropped here while still borrowed
+11 | println!("{chosen}");
+   |            ------ borrow later used here

@@ -28,7 +28,13 @@ def analyze(text, expected, path):
         raise ValueError(f"{path}: unclosed fence")
     sections = re.split(r"^## (.+)$", text, flags=re.M)
     names = sections[1::2]
-    if names[-4:] != expected or any(names.count(h) != 1 for h in expected):
+    # Solutions may expand the analysis with titled diagnostic walkthroughs.
+    if "solutions" in path.parts:
+        valid = (names[:2] == expected[:2] and names[-2:] == expected[-2:]
+                 and [h for h in names if h in expected] == expected)
+    else:
+        valid = names[-4:] == expected and all(names.count(h) == 1 for h in expected)
+    if not valid:
         raise ValueError(f"{path}: check sections {names}")
     if any(not body.strip() for body in sections[2::2]):
         raise ValueError(f"{path}: empty section")

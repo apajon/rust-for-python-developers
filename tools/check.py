@@ -9,9 +9,17 @@ import tomllib
 from collections import Counter
 from pathlib import Path
 
-from snippets import FILES, MARK, ROOT, code, expand
+if __package__:
+    from .snippets import FILES, MARK, ROOT, code, expand
+else:
+    from snippets import FILES, MARK, ROOT, code, expand
 
 FAIL = {
+    "l3.2-4": "E0382",
+    "l3.3-4": "E0204",
+    "l3.4-4": "E0506",
+    "l3.6-6": "E0515",
+    "l3.7-3": "E0040",
     "l1.1-3": "E0308",
     "l1.6-2": "E0004",
     "l3.2-1": "E0382",

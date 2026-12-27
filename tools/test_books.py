@@ -29,3 +29,20 @@ for lang, archive, names in [
                     assert page.count(f'<section id="l{n}"') == 1
                 assert ('id="lB.9"' in page) == bool(i)
 print("All four books and both offline archives passed")
+
+with ZipFile("_site/Rust-M8-Labs.zip") as z:
+    assert z.testzip() is None
+    programs = {s for s in z.namelist() if s.endswith("/main.rs")}
+    assert len(programs) == len(list(Path("examples/M3").glob("*.rs")))
+    for lang in ("fr", "en"):
+        lessons, answers = [
+            z.read(f"M3/{lang}-{kind}.html").decode()
+            for kind in ("lessons", "solutions")
+        ]
+        assert lessons.count("<section ") == answers.count("<section ") == 8
+        for program in programs:
+            link = 'href="' + program[3:] + '"'
+            assert link in (lessons if program.startswith("M3/l") else answers)
+            if program.startswith("M3/s"):
+                assert link not in lessons
+print("Offline module verified")

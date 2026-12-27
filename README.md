@@ -39,3 +39,7 @@ Set TEST_CHROME to an existing Chromium executable to skip the installation. The
 ## Translation checks
 
 Run `python tools/translations.py` to identify changes since the last bilingual review. Pending reviews block the Pages workflow. See the [translation guide](TRANSLATING.md) for selective approval and local tests.
+
+## Offline module 3
+
+Extract _site/Rust-M8-Labs.zip and open M3/index.html. With stable Rust installed, all programs work offline. Folders starting with l3 contain lesson examples and s3 folders contain solutions. Some snippets need surrounding definitions or a main function. The l3.8-2 harness supplies a working container, so attempt the workshop before opening that file. Diagnostics are excerpts from rustc 1.101.0. Line numbers may differ in your own files.

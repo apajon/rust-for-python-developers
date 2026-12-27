@@ -1,0 +1,8 @@
+error[E0382]: borrow of moved value: `frame`
+  --> main.rs:12:27
+   |
+10 |     let frame = String::from("imu");
+11 |     let result = send(frame, false);
+   |                       ----- value moved here
+12 |     println!("{result} / {frame}");
+   |                           ^^^^^ value borrowed here after move

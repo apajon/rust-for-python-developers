@@ -126,6 +126,9 @@ def build(out, ids, languages, texts):
                 else """<section id="books"><h2>Books and appendices</h2><p>Two US Letter volumes with mirrored margins for double-sided printing and binding.</p>
 <div class="actions"><a class="btn" href="Course.pdf">Course · PDF ↓</a><a class="btn" href="Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="Solutions.html#toc">Appendices and solutions →</a></div></section>"""
             )
+            lab_url = ("" if root else "../") + "Rust-M8-Labs.zip"
+            lab_text = t("Module 3 · TP hors ligne", "Module 3 · Offline labs")
+            docs += f'<p><a class="btn" href="{lab_url}">{lab_text} · ZIP ↓</a></p>'
             secondary = f'<a class="btn" href="#books">{t("Livres hors ligne", "Offline books")} ↓</a>'
             return page(
                 name,

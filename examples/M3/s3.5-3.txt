@@ -1,0 +1,11 @@
+error[E0499]: cannot borrow `q[_]` as mutable more than once at a time
+ --> main.rs:6:13
+  |
+5 |     let a = &mut q[i];
+  |             --------- first mutable borrow occurs here
+6 |     let b = &mut q[j]; // E0499 attendu
+  |             ^^^^^^^^^ second mutable borrow occurs here
+7 |     *a += 1.0;
+  |     --------- first borrow later used here
+  |
+  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices

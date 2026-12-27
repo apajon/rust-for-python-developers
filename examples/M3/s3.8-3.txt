@@ -1,0 +1,4 @@
+error[E0507]: cannot move out of `*slot` which is behind a mutable reference
+ --> main.rs:4:5
+  |
+4 |     *slot // déplacement hors d’un emprunt

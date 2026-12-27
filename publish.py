@@ -5,7 +5,7 @@ import shutil
 import tomllib
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
-from tools import book, web
+from tools import book, web, labs
 
 config = tomllib.loads(Path("curriculum/lessons.toml").read_text())
 ids = config["lessons"]
@@ -36,6 +36,7 @@ for lang in languages:
         book.render(corr, lang)
 out.mkdir(exist_ok=True)
 web.build(out, ids, languages, texts)
+labs.export(out / "Rust-M8-Labs.zip")
 for lang, other in (("en", "fr"), ("fr", "en")):
     for kind in kinds:
         for n in ids:

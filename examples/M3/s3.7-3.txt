@@ -1,0 +1,11 @@
+error[E0040]: explicit use of destructor method
+ --> main.rs:8:11
+  |
+8 |     guard.drop();
+  |           ^^^^ explicit destructor calls not allowed
+  |
+help: consider using `drop` function
+  |
+8 -     guard.drop();
+8 +     drop(guard);
+  |

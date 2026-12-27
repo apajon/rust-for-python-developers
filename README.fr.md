@@ -67,3 +67,15 @@ Le test facultatif tools/test_reader.py vérifie le site après génération ave
 ## Suivi des traductions
 
 Lance `python tools/translations.py` pour identifier les leçons, corrigés, exemples et titres modifiés. Le contrôle fonctionne hors ligne. Après relecture de la leçon 2.1 et de son corrigé dans les deux langues, lance `python tools/translations.py --approve 2.1`. Pour le seul titre du module, utilise `--approve M2`. Versionne aussi `translations/en.json`. Les autres alertes restent actives et bloquent la publication Pages. La prévisualisation locale reste possible. Consulte le [guide de traduction](TRANSLATING.md).
+
+## Module 3 hors ligne
+
+Après génération, extrais _site/Rust-M8-Labs.zip puis ouvre M3/index.html. Les textes, corrigés et fichiers Rust fonctionnent sans réseau avec la chaîne stable déjà installée. Les dossiers l3.* suivent les exemples du cours et s3.* ceux du corrigé. Les fragments sont complétés par le contexte de compilation, parfois une fonction main vide pour une simple définition. Le scénario l3.8-2 inclut un conteneur de démonstration. Écris ta propre version avant d’ouvrir son fichier si tu veux réaliser l’atelier sans indice. Les sorties de rustc 1.101.0 sont des extraits. Les numéros de ligne peuvent varier en recopiant les exemples.
+
+Références de relecture pour ce module
+
+- [Ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)
+- [Découpage des slices](https://doc.rust-lang.org/std/primitive.slice.html#method.split_at_mut)
+- [Durées de vie](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
+- [Destructeurs](https://doc.rust-lang.org/reference/destructors.html)
+- [Remplacement](https://doc.rust-lang.org/std/mem/fn.replace.html)
