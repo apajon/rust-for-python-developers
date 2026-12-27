@@ -20,6 +20,17 @@ def code(key):
 
 
 def expand(text):
+    def project(match):
+        key, n = match.groups()
+        path = {
+            "starter": ROOT / "exercises" / n / "src/lib.rs",
+            "validation": ROOT / "exercises" / n / "tests/validation.rs",
+            "answer": ROOT / "answers" / (n + ".rs"),
+        }[key]
+        return f"~~~rust\n{path.read_text().rstrip()}\n~~~"
+
+    text = re.sub(r"^\{\{(starter|validation|answer) ([01]\.\d)\}\}$",
+                  project, text, flags=re.M)
     def insert(match):
         key = match[1]
         return f"~~~{LANG[FILES[key].suffix]}\n{code(key)}\n~~~"

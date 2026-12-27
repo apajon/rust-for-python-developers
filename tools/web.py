@@ -143,6 +143,10 @@ def build(out, ids, languages, texts):
             lab_url = ("" if root else "../") + "Rust-M8-Labs.zip"
             lab_text = t("Module 3 · TP hors ligne", "Module 3 · Offline labs")
             docs += f'<p><a class="btn" href="{lab_url}">{lab_text} · ZIP ↓</a></p>'
+            base = "" if root else "../"
+            labels = ("Exercices", "Corrigés") if fr else ("Exercises", "Solutions")
+            for title, label in zip(("Exercises", "Solutions"), labels):
+                docs += f'<p><a class="btn" href="{base}Rust-M10-{title}.zip">Cargo · 0 + 1 · {label} ↓</a></p>'
             secondary = f'<a class="btn" href="#books">{t("Livres hors ligne", "Offline books")} ↓</a>'
             return page(
                 name,
@@ -178,6 +182,9 @@ def build(out, ids, languages, texts):
                         f'<button id="complete" class="btn primary" aria-pressed="false">{t("Marquer comme terminée", "Mark complete")}</button>'
                         + actions
                     )
+                if n[0] in "01":
+                    kit = "Exercises" if course else "Solutions"
+                    actions += f'<a class="btn" href="../../Rust-M10-{kit}.zip">Cargo · ZIP ↓</a>'
                 prev = (
                     f'<a href="{visible[pos - 1]}.html">← {visible[pos - 1]} · {esc(titles[visible[pos - 1]])}</a>'
                     if pos

@@ -5,6 +5,8 @@
 [![HTML book](https://img.shields.io/badge/HTML-Course-173747?style=for-the-badge&logo=html5&logoColor=white)](https://apajon.github.io/rust-for-python-developers/en/Course.html)
 [![Offline kit](https://img.shields.io/badge/ZIP-Ownership_labs-356C97?style=for-the-badge)](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip)
 
+[![Guided Rust labs](https://img.shields.io/badge/Cargo-11_guided_labs-00685F?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M10-Exercises.zip)
+
 **Available languages** · [English](https://apajon.github.io/rust-for-python-developers/en/) · [French](https://apajon.github.io/rust-for-python-developers/fr/)  |  [All books and solutions](#books) · [Contribute a translation](TRANSLATING.md)
 
 [![Build](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml)
@@ -80,3 +82,15 @@ If a lesson helped you get unstuck, you can buy Adrien Pajon a coffee or [report
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=161616)](https://buymeacoffee.com/adrienpajon)
 
 [Contribute](CONTRIBUTING.md) · [Translations](TRANSLATING.md) · [Licensing](LICENSE.md)
+
+## From a failing test to a moving robot
+
+[Download the starter projects](https://apajon.github.io/rust-for-python-developers/Rust-M10-Exercises.zip) or open [exercises](exercises). Each folder is an independent Rust 2024 package. No external crates are needed. The archive includes English and French lesson notes.
+
+```sh
+cd 1.3
+cargo check --tests
+cargo test --test validation distance -- --exact
+```
+
+Expect the first run to fail at a deliberate `todo!()`. Build up from `square` to the distance between two points. By lesson 1.7 you will check a robot Jacobian against numerical derivatives. Compare your work with the [separate solution kit](https://apajon.github.io/rust-for-python-developers/Rust-M10-Solutions.zip) in a different directory.
