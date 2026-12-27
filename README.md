@@ -1,6 +1,11 @@
 # Rust for Python Developers
 
-**[Read the course](https://apajon.github.io/rust-for-python-developers/en/)** · [Download the books](#books) · [Ownership labs](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip) · [Français](README.fr.md)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Read_online-00685F?style=for-the-badge&logo=github)](https://apajon.github.io/rust-for-python-developers/)
+[![Course PDF](https://img.shields.io/badge/PDF-Course-B7461D?style=for-the-badge)](https://apajon.github.io/rust-for-python-developers/en/Course.pdf)
+[![HTML book](https://img.shields.io/badge/HTML-Course-173747?style=for-the-badge&logo=html5&logoColor=white)](https://apajon.github.io/rust-for-python-developers/en/Course.html)
+[![Offline kit](https://img.shields.io/badge/ZIP-Ownership_labs-356C97?style=for-the-badge)](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip)
+
+**Available languages** · [English](https://apajon.github.io/rust-for-python-developers/en/) · [French](https://apajon.github.io/rust-for-python-developers/fr/)  |  [All books and solutions](#books) · [Contribute a translation](TRANSLATING.md)
 
 [![Build](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml)
 [![Rust 2024](https://img.shields.io/badge/Rust-2024-B7461D?logo=rust)](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html)
@@ -55,10 +60,14 @@ Exercises and solutions share lesson numbers across two separate volumes. The PD
 
 | Language | Course | Solutions | Both volumes |
 |---|---|---|---|
-| [English](https://apajon.github.io/rust-for-python-developers/en/) | [Course PDF](https://apajon.github.io/rust-for-python-developers/en/Course.pdf) | [Solutions PDF](https://apajon.github.io/rust-for-python-developers/en/Solutions.pdf) | [HTML + PDF · ZIP](https://apajon.github.io/rust-for-python-developers/en/books.zip) |
-| [Français](https://apajon.github.io/rust-for-python-developers/fr/) | [Cours PDF](https://apajon.github.io/rust-for-python-developers/fr/Cours.pdf) | [Corrigés PDF](https://apajon.github.io/rust-for-python-developers/fr/Corriges.pdf) | [HTML + PDF · ZIP](https://apajon.github.io/rust-for-python-developers/fr/livres.zip) |
+| [English](https://apajon.github.io/rust-for-python-developers/en/) | [PDF](https://apajon.github.io/rust-for-python-developers/en/Course.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/en/Course.html) | [PDF](https://apajon.github.io/rust-for-python-developers/en/Solutions.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/en/Solutions.html) | [Download ZIP](https://apajon.github.io/rust-for-python-developers/en/books.zip) |
+| [French](https://apajon.github.io/rust-for-python-developers/fr/) | [PDF](https://apajon.github.io/rust-for-python-developers/fr/Cours.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/fr/Cours.html) | [PDF](https://apajon.github.io/rust-for-python-developers/fr/Corriges.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/fr/Corriges.html) | [Download ZIP](https://apajon.github.io/rust-for-python-developers/fr/livres.zip) |
 
 **[Module 3 lab kit](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip)** · Unzip and open `M3/index.html`. Of the 47 programs, 14 deliberately fail to compile. Predict the diagnostic before checking the answer key.
+
+## Help translate the course
+
+Pull requests are welcome, from a small correction to the first lesson in a new language. [Start with one lesson](TRANSLATING.md) and tell us which language you’re working on.
 
 ## Reuse the material
 

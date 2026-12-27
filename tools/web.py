@@ -39,7 +39,7 @@ def article(text, fr):
 
 
 def build(out, ids, languages, texts):
-    for file in ("site.css", "reader.js", "arm.svg"):
+    for file in ("site.css", "reader.js", "language.js", "arm.svg"):
         shutil.copyfile(Path("templates") / file, out / file)
     for lang in languages:
         fr = lang == "fr"
@@ -89,7 +89,7 @@ def build(out, ids, languages, texts):
 
         def page(title, body, kind="", n="", root=False):
             base = "" if root else "../../" if n else "../"
-            local = "fr/" if root else "../" if n else ""
+            local = "en/" if root else "../" if n else ""
             target = (
                 f"{kind}/{n}.html" if n and (alt, n, kind) in texts else "index.html"
             )
@@ -100,9 +100,10 @@ def build(out, ids, languages, texts):
                 if n
                 else ""
             )
+            preference = '<script src="language.js"></script>' if root else ""
             return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>
-<link rel="stylesheet" href="{base}site.css">
+{preference}<link rel="stylesheet" href="{base}site.css">
 <script src="{local}search.js" defer></script><script src="{base}reader.js" defer></script></head>
 <body data-id="{n}" data-prefix="{local}" data-kind="{kind}">
 <header class="bar"><div class="top">{menu}<a class="brand" aria-label="{name}" href="{local}index.html"><b>{{r}}</b><span>Rust for Python Developers</span></a>
@@ -122,7 +123,7 @@ def build(out, ids, languages, texts):
 {t("M’offrir un café","Buy me a coffee")}</a></footer>"""
 
         def home(root):
-            pre = "fr/" if root else ""
+            pre = "en/" if root else ""
             image = "" if root else "../"
             headline = t(
                 "Rust pour<br><em>développeurs Python</em>",
@@ -136,8 +137,8 @@ def build(out, ids, languages, texts):
                 f"""<section id="books"><h2>Livres et annexes</h2><p>Deux volumes au format Lettre, avec marges pour reliure recto verso.</p>
 <div class="actions"><a class="btn" href="{pre}Cours.pdf">Cours · PDF ↓</a><a class="btn" href="{pre}Corriges.pdf">Corrigés · PDF ↓</a><a class="btn" href="{pre}livres.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Corriges.html#toc">Annexes et solutions →</a></div></section>"""
                 if fr
-                else """<section id="books"><h2>Books and appendices</h2><p>Two US Letter volumes with mirrored margins for double-sided printing and binding.</p>
-<div class="actions"><a class="btn" href="Course.pdf">Course · PDF ↓</a><a class="btn" href="Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="Solutions.html#toc">Appendices and solutions →</a></div></section>"""
+                else f"""<section id="books"><h2>Books and appendices</h2><p>Two US Letter volumes with mirrored margins for double-sided printing and binding.</p>
+<div class="actions"><a class="btn" href="{pre}Course.pdf">Course · PDF ↓</a><a class="btn" href="{pre}Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="{pre}books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Solutions.html#toc">Appendices and solutions →</a></div></section>"""
             )
             lab_url = ("" if root else "../") + "Rust-M8-Labs.zip"
             lab_text = t("Module 3 · TP hors ligne", "Module 3 · Offline labs")
@@ -156,7 +157,7 @@ def build(out, ids, languages, texts):
             )
 
         (dest / "index.html").write_text(home(False))
-        if fr:
+        if lang == "en":
             (out / "index.html").write_text(home(True))
         for kind in ("lessons", "solutions"):
             folder = dest / kind

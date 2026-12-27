@@ -33,6 +33,18 @@ class Review(unittest.TestCase):
             self.assertEqual(run(self.root, self.files, ids), status)
         return out.getvalue()
 
+    def test_draft_without_solution(self):
+        before = self.lock.read_bytes()
+        p = self.root / "translations/drafts/pt-BR/lessons/M2/2.1.md"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        text = (self.root / "content/en/lessons/M2/2.1.md").read_text()
+        p.write_text(text)
+        self.check(0)
+        self.assertEqual(before, self.lock.read_bytes())
+        p.write_text(text.replace("{{example l2.1-1}}", ""))
+        with self.assertRaises(ValueError):
+            self.check(0)
+
     def test_selective_review(self):
         before = self.lock.read_bytes()
         for rel in ("fr/lessons/M2/2.1.md", "en/solutions/M3/3.6.md"):
