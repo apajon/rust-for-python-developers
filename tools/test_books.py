@@ -12,7 +12,17 @@ for lang, archive, names in [
     home = (base / "index.html").read_text()
     assert f'href="{archive}"' in home
     with ZipFile(base / archive) as z:
-        assert len(z.namelist()) == 4 and z.testzip() is None
+        assert z.testzip() is None
+        for d in Path("exercises").glob("*.*"):
+            n = d.name
+            for rel in ("Cargo.toml", "src/lib.rs", "tests/validation.rs"):
+                assert z.read(f"exercises/{n}/{rel}") == (d / rel).read_bytes()
+            milestone = {"0":"M10", "1":"M10", "2":"M11", "3":"M12"}[n[0]]
+            kit = f"Rust-{milestone}-Exercises.zip"
+            lesson = (base / "lessons" / (n+".html")).read_text()
+            assert lesson.index(f'href="../../{kit}"') < lesson.index(f'exercises/{n}')
+            with ZipFile(base.parent / kit) as source:
+                assert f"{n}/Cargo.toml" in source.namelist()
         for i, name in enumerate(names):
             assert f'href="{name}.pdf"' in home
             for ext in ("html", "pdf"):

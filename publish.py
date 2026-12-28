@@ -48,6 +48,12 @@ for lang, other in (("en", "fr"), ("fr", "en")):
 for lang in languages:
     course, solutions, archive = book.BOOKS[lang]
     with ZipFile(out / lang / archive, "w", ZIP_DEFLATED) as z:
+        for kit in sorted(out.glob("Rust-M*-Exercises.zip")):
+            with ZipFile(kit) as labs_zip:
+                for item in labs_zip.namelist():
+                    if item.startswith(("LICENSE", "LICENSES/")) and "exercises/" + item in z.namelist():
+                        continue
+                    z.writestr("exercises/" + item, labs_zip.read(item))
         for name in (course, solutions):
             for ext in ("html", "pdf"):
                 f = Path("editions") / f"Rust-V2-{name}.{ext}"

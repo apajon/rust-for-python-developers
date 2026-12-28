@@ -9,12 +9,15 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from . import book
-from .snippets import expand
+from .snippets import expand, LAB_BASE, LAB_KITS, lab_url
 
 
 COFFEE = "https://buymeacoffee.com/adrienpajon"
 REPO = "https://github.com/apajon/rust-for-python-developers"
 EXTERNAL_LINKS = {COFFEE, REPO, REPO + "/blob/main/LICENSE.md"}
+
+
+EXTERNAL_LINKS.update(lab_url(n) for n in LAB_KITS)
 
 
 def article(text, fr):
@@ -26,6 +29,10 @@ def article(text, fr):
             anchor = f"s{len(toc) + 1}"
             toc.append(f'<a href="#{anchor}">{esc(v)}</a>')
             body.append(f'<h3 id="{anchor}">{esc(v)}</h3>')
+        elif typ == "body" and v.startswith(LAB_BASE + 'Rust-M'):
+            file = v.removeprefix(LAB_BASE)
+            label = "Télécharger les exercices" if fr else "Download exercises"
+            body.append(f'<p><a class="btn" download href="../../{esc(file)}">{label} · {esc(file)} ↓</a></p>')
         elif typ == "body":
             body.append(f"<p>{esc(v)}</p>")
         else:
@@ -184,8 +191,8 @@ def build(out, ids, languages, texts):
                         f'<button id="complete" class="btn primary" aria-pressed="false">{t("Marquer comme terminée", "Mark complete")}</button>'
                         + actions
                     )
-                if n[0] in "0123":
-                    milestone = {"2": "M11", "3": "M12"}.get(n[0], "M10")
+                if n[0] in LAB_KITS and not course:
+                    milestone = LAB_KITS[n[0]]
                     kit = "Exercises" if course else "Solutions"
                     actions += f'<a class="btn" href="../../Rust-{milestone}-{kit}.zip">Cargo · ZIP ↓</a>'
                 prev = (

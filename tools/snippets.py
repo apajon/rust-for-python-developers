@@ -19,7 +19,16 @@ def code(key):
     return FILES[key].read_text(encoding="utf-8").rstrip("\n")
 
 
+LAB_BASE = "https://apajon.github.io/rust-for-python-developers/"
+LAB_KITS = {"0": "M10", "1": "M10", "2": "M11", "3": "M12"}
+
+
+def lab_url(n):
+    return LAB_BASE + f"Rust-{LAB_KITS[n[0]]}-Exercises.zip"
+
+
 def expand(text):
+    text = re.sub(r"^\{\{download (\d+\.\d+)\}\}$", lambda m: lab_url(m[1]), text, flags=re.M)
     def project(match):
         key, n = match.groups()
         path = {

@@ -5,7 +5,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from . import book
 from .check import assemble
-from .snippets import FILES
+from .snippets import FILES, LAB_BASE
 import re
 
 
@@ -71,6 +71,10 @@ def export(dest):
                     if "~~~" in raw:
                         raise ValueError(f"Expected shared blocks in {p}")
                     for typ, text in book.parse(raw):
+                        if text.startswith(LAB_BASE + 'Rust-M'):
+                            pages.append(f'<p><a href="Exercises/{p.stem}/Cargo.toml">Exercises/{p.stem}/Cargo.toml</a></p>')
+                            continue
+                        text = text.replace(f"exercises/{p.stem}", f"Exercises/{p.stem}")
                         tag = {"head":"h3", "body":"p", "code":"pre"}[typ]
                         pages.append(f"<{tag}>{escape(text)}</{tag}>")
                         if typ == "code":
