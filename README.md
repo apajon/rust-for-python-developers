@@ -112,3 +112,9 @@ Turn a robot trajectory tuple into a named report, then build a registry that ke
 Predict a compiler diagnostic, reproduce it in isolation and repair it without changing the contract. Trace who owns a buffer, split a mutable slice safely and measure when a guard is dropped. Finish with a text container that lends views and hands back its allocation. In `3.8`, start with `cargo test --test validation view`.
 
 The combined offline Module 3 kit also includes these projects under separate Exercises and Solutions directories alongside the standalone rustc experiments.
+
+## Design a generic API and protect its state
+
+[Modules 4 and 5 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M13-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M13-Solutions.zip)
+
+Which operations really need equality? Can one interface serve different sensor types? What remains in a registry after an update fails? Explore these questions in nine Cargo projects. Start in `4.1` with `cargo test --test validation boolean`. In `5.4`, try to break a registry that reports the right error while quietly changing its contents.
