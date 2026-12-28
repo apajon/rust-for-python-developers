@@ -118,3 +118,11 @@ The combined offline Module 3 kit also includes these projects under separate Ex
 [Modules 4 and 5 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M13-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M13-Solutions.zip)
 
 Which operations really need equality? Can one interface serve different sensor types? What remains in a registry after an update fails? Explore these questions in nine Cargo projects. Start in `4.1` with `cargo test --test validation boolean`. In `5.4`, try to break a registry that reports the right error while quietly changing its contents.
+
+## Publish an API and deliver synchronous events
+
+[Modules 6 and 7 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M14-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M14-Solutions.zip)
+
+Split a registry into modules and test it as an external client. Check an optional Cargo feature and run a local audit. Then connect stateful callbacks to a boolean signal. Predict the full event log before running the seven-event trace in `7.4`.
+
+Each numbered folder is an independent library. Run commands beside its own Cargo.toml. In `6.1`, start with `cargo test --test validation create`. The local audit in `6.4` uses rustfmt and Clippy.

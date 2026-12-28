@@ -1,0 +1,9 @@
+use state_core::{Data, Failure, insert, update};
+#[test]
+fn contract() {
+    let mut d = Data::new();
+    insert(&mut d, 7, 2.).unwrap();
+    assert_eq!(insert(&mut d, 7, 3.), Err(Failure::Duplicate(7)));
+    assert_eq!(d[&7], 2.);
+    assert_eq!(update(&mut d, 5, 1.), Err(Failure::Missing(5)));
+}
