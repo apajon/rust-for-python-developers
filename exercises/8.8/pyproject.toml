@@ -1,0 +1,14 @@
+# pyproject.toml
+[build-system]
+requires = ["maturin==1.17.1"]
+build-backend = "maturin"
+[project]
+name = "atelier-native"
+version = "0.8.8"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["maturin==1.17.1", "pytest>=8,<10"]
+
+[tool.maturin]
+features = ["python"]
