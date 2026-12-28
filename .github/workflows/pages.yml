@@ -22,6 +22,7 @@ jobs:
       - run: rustup default stable
       - run: rustup component add clippy rustfmt
       - run: python tools/check.py
+      - run: python tools/test_first_steps.py
       - run: cargo run --locked --manifest-path projects/robot/Cargo.toml
       - run: cargo test --locked --manifest-path projects/orbitlab/core/Cargo.toml
       - run: python tools/native.py
@@ -30,6 +31,7 @@ jobs:
       - run: python tools/test_interop.py
       - run: python tools/test_orbitlab.py
       - run: python tools/test_books.py
+      - run: python tools/test_release.py
       - run: REFERENCE_ONLY=1 python -m unittest discover -s tests
         working-directory: projects/orbitlab
       - run: python tools/test_pages_analytics.py

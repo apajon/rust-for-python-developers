@@ -1,7 +1,8 @@
+cd ~/rust_training/sonde
 cargo build
 cargo build --release
 
-## Remplace A par B dans le fichier source.
+# Pause: A -> B (src/main.rs)
 cargo check
 ./target/debug/sonde
 cargo run

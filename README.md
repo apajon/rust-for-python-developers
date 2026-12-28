@@ -3,13 +3,7 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Read_online-00685F?style=for-the-badge&logo=github)](https://apajon.github.io/rust-for-python-developers/)
 [![Course PDF](https://img.shields.io/badge/PDF-Course-B7461D?style=for-the-badge)](https://apajon.github.io/rust-for-python-developers/en/Course.pdf)
 [![HTML book](https://img.shields.io/badge/HTML-Course-173747?style=for-the-badge&logo=html5&logoColor=white)](https://apajon.github.io/rust-for-python-developers/en/Course.html)
-[![Offline kit](https://img.shields.io/badge/ZIP-Ownership_labs-356C97?style=for-the-badge)](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip)
-
-[![Guided Rust labs](https://img.shields.io/badge/Cargo-11_starter_labs-00685F?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M10-Exercises.zip)
-
-[![Sensor labs](https://img.shields.io/badge/Cargo-8_data_structure_labs-173747?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M11-Exercises.zip)
-
-[![Ownership](https://img.shields.io/badge/Cargo-8_ownership_labs-00685F?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M12-Exercises.zip)
+[![Offline books](https://img.shields.io/badge/Offline-Books_%2B_labs-356C97?style=for-the-badge)](#books)
 
 **Available languages** · [English](https://apajon.github.io/rust-for-python-developers/en/) · [French](https://apajon.github.io/rust-for-python-developers/fr/)  |  [All books and solutions](#books) · [Contribute a translation](TRANSLATING.md)
 
@@ -64,6 +58,10 @@ In the [final project](https://apajon.github.io/rust-for-python-developers/en/le
 
 ## Books and offline practice
 
+Extract the entire ZIP and open `index.html`. Follow 54 lessons through 52 independent labs and one two-part capstone. Keep your work in `exercises/` and compare it with the runnable projects in `solutions/` when ready. The optional `M3.zip` contains 47 ownership experiments.
+
+Read offline without installing anything. Install stable Rust for the labs. Prepare uv, CPython 3.12 and the native dependencies online before attempting the Python modules offline.
+
 Exercises and solutions share lesson numbers across two separate volumes. The PDFs use mirrored margins for double-sided US Letter printing.
 
 | Language | Course | Solutions | Both volumes |
@@ -113,7 +111,7 @@ Turn a robot trajectory tuple into a named report, then build a registry that ke
 
 Predict a compiler diagnostic, reproduce it in isolation and repair it without changing the contract. Trace who owns a buffer, split a mutable slice safely and measure when a guard is dropped. Finish with a text container that lends views and hands back its allocation. In `3.8`, start with `cargo test --test validation view`.
 
-The combined offline Module 3 kit also includes these projects under separate Exercises and Solutions directories alongside the standalone rustc experiments.
+The combined offline Module 3 kit (M3.zip) also includes these projects under separate Exercises and Solutions directories alongside the standalone rustc experiments.
 
 ## Design a generic API and protect its state
 
