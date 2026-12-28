@@ -5,7 +5,9 @@
 [![HTML book](https://img.shields.io/badge/HTML-Course-173747?style=for-the-badge&logo=html5&logoColor=white)](https://apajon.github.io/rust-for-python-developers/en/Course.html)
 [![Offline kit](https://img.shields.io/badge/ZIP-Ownership_labs-356C97?style=for-the-badge)](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip)
 
-[![Guided Rust labs](https://img.shields.io/badge/Cargo-11_guided_labs-00685F?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M10-Exercises.zip)
+[![Guided Rust labs](https://img.shields.io/badge/Cargo-11_starter_labs-00685F?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M10-Exercises.zip)
+
+[![Sensor labs](https://img.shields.io/badge/Cargo-8_data_structure_labs-173747?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M11-Exercises.zip)
 
 **Available languages** · [English](https://apajon.github.io/rust-for-python-developers/en/) · [French](https://apajon.github.io/rust-for-python-developers/fr/)  |  [All books and solutions](#books) · [Contribute a translation](TRANSLATING.md)
 
@@ -94,3 +96,9 @@ cargo test --test validation distance -- --exact
 ```
 
 Expect the first run to fail at a deliberate `todo!()`. Build up from `square` to the distance between two points. By lesson 1.7 you will check a robot Jacobian against numerical derivatives. Compare your work with the [separate solution kit](https://apajon.github.io/rust-for-python-developers/Rust-M10-Solutions.zip) in a different directory.
+
+## Build a sensor registry
+
+[Module 2 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M11-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M11-Solutions.zip)
+
+Turn a robot trajectory tuple into a named report, then build a registry that keeps the latest valid sample for each sensor. Work through eight independent Cargo projects, each with a compiler experiment. Start in `2.1` with `cargo test --test validation fields`. By `2.8`, you decide how to organize validation, updates and batch processing.
