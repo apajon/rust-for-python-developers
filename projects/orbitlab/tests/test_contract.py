@@ -88,6 +88,59 @@ class Contract:
         assert log[0].in_shadow and log[0].version == 1
 
 
+    def test_initial(self):
+        self.assertEqual((self.v.in_shadow(), self.v.version, self.v.timestamp_ns),
+                         (False, 0, 0))
+
+    def test_boundary(self):
+        for bad in (1, 0, None, "False"):
+            with self.assertRaises(TypeError):
+                self.factory(bad)
+            with self.assertRaises(TypeError):
+                self.v.observe(bad)
+        self.test_initial()
+
+    def test_frozen_history(self):
+        history = []
+        self.v.on_sample(history.append)
+        self.v.observe(True)
+        self.v.observe(False)
+        self.v.clear()
+        first = history[0]
+        with self.assertRaises(AttributeError):
+            first.version = 7
+        self.assertEqual((first.was_in_shadow, first.in_shadow, first.version),
+                         (False, True, 1))
+
+    def test_original_error_and_recovery(self):
+        error = LookupError("lost")
+        def broken(e):
+            raise error
+        self.v.on_sample(broken)
+        with self.assertRaises(LookupError) as caught:
+            self.v.observe(True)
+        self.assertIs(caught.exception, error)
+        self.v.clear()
+        self.v.observe(False)
+        self.assertEqual(self.v.version, 2)
+
+    def test_release(self):
+        import weakref
+        import gc
+        class Listener:
+            def __call__(self, event):
+                pass
+        listener = Listener()
+        ref = weakref.ref(listener)
+        self.v.on_sample(listener)
+        del listener
+        gc.collect()
+        self.assertIsNotNone(ref())
+        self.v.clear()
+        gc.collect()
+        self.assertIsNone(ref())
+
+
 class Pure(Contract, unittest.TestCase):
     pass
 

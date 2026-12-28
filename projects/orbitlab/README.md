@@ -7,12 +7,13 @@ Python 3.12 classique, Rust stable édition 2024, uv. Depuis ce dossier sous mac
 ~~~sh
 uv venv --python 3.12 .venv
 source .venv/bin/activate
-uv pip install "maturin>=1.9.4,<2"
+uv pip install "maturin==1.17.1"
 REFERENCE_ONLY=1 python -m unittest discover -s tests
 cargo test --manifest-path core/Cargo.toml
 (cd native && maturin develop --release)
 python -m unittest discover -s tests
 python demo.py
+python bench.py
 (cd native && maturin build --release -i python)
 uv venv --python 3.12 .wheel
 uv pip install --python .wheel/bin/python native/target/wheels/*.whl
