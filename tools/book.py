@@ -33,7 +33,9 @@ def parse(src):
         elif line and not line.startswith('# '): blocks.append(('body',line))
     assert lang is None
     return blocks
-def render(corr, lang="fr"):
+def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
+    def download(original):
+        return exercise_url or original
     base = Path("content") / lang
     modules = (base / "modules.txt").read_text().splitlines()
     def tr(fr, en):
@@ -41,6 +43,8 @@ def render(corr, lang="fr"):
     what = BOOKS[lang][int(corr)]
     label = (tr("II   /   Corrigés et annexes", "II   /   Solutions and appendices") if corr
              else tr("I   /   Cours et exercices", "I   /   Course and exercises"))
+    if version:
+        label += "   /   " + version
     contents = tr("Sommaire", "Contents")
     heading = tr("Rust pour développeurs Python", "Rust for Python Developers")
     accent='#9b4024' if corr else '#00685f'
@@ -142,7 +146,9 @@ def render(corr, lang="fr"):
                     if y+len(ls)*lead+reserve>729: x,y=cont()
                     for line in ls:
                         if typ=='link':
-                            c.linkURL(line,(x,792-y-lead,x+476,792-y),relative=0)
+                            c.linkURL(download(line),(x,792-y-lead,x+476,792-y),relative=0)
+                        if typ == "link" and version:
+                            line = tr("Télécharger les exercices", "Download exercises") + " · " + version
                         txt(x,y+size,line,font,size,accent if typ in ('head','link') else navy)
                         y+=lead
                     y+=gap
@@ -179,7 +185,7 @@ def render(corr, lang="fr"):
             sheet(n,title,blocks,group(n))
         c.save()
     def htmlblocks(b):
-        return ''.join(f'<p><a href="{esc(v)}">{tr("Télécharger les exercices","Download exercises")} · {esc(v.split("/")[-1])}</a></p>' if k=='body' and v.startswith(LAB_BASE + 'Rust-M') else '<'+tag+'>'+esc(v)+'</'+tag+'>' for k,v in b for tag in [{'code':'pre','body':'p','head':'h3'}[k]])
+        return ''.join(f'<p><a href="{esc(download(v))}">{tr("Télécharger les exercices","Download exercises")} · {esc(download(v).split("/")[-1])}</a></p>' if k=='body' and v.startswith(LAB_BASE + 'Rust-M') else '<'+tag+'>'+esc(v)+'</'+tag+'>' for k,v in b for tag in [{'code':'pre','body':'p','head':'h3'}[k]])
     h=['<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust • '+label+'</title><style>'+css+'</style><header><small>'+label+'</small><h1>'+heading+'</h1></header>',htmlblocks(intro),'<nav id="toc"><h2>'+contents+'</h2>']
     last=''
     for i,(n,t,b) in enumerate(entries):

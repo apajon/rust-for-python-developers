@@ -2,22 +2,41 @@ name: Livre et site
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Optional release rehearsal tag (no deployment or publication)'
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   build:
+    if: github.ref_type != 'tag' || (github.event_name == 'push' && github.event.created)
+    outputs:
+      bundle: ${{ steps.assets.outputs.artifact-id }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Select release or rehearsal
+        env:
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          tag="${PREVIEW:-v0.0.0-rc.0}"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then tag="$GITHUB_REF_NAME"; fi
+          python tools/package_release.py --check-tag "$tag"
+          echo "BOOK_TAG=$tag" >> "$GITHUB_ENV"
       - run: python tools/test_translations.py
       - run: python tools/translations.py
       - run: python tools/editorial.py
-      - run: python -m pip install reportlab==4.4.10 pygments==2.21.0 uv maturin==1.17.1
+      - run: python -m pip install reportlab==4.4.10 pygments==2.21.0 uv maturin==1.17.1 pymupdf==1.26.6
       - run: rustup toolchain install stable --profile minimal
       - run: rustup default stable
       - run: rustup component add clippy rustfmt
@@ -35,17 +54,28 @@ jobs:
       - run: REFERENCE_ONLY=1 python -m unittest discover -s tests
         working-directory: projects/orbitlab
       - run: python tools/test_pages_analytics.py
+      - run: python tools/test_print.py
+      - run: python tools/package_release.py "$BOOK_TAG" --repo "$GITHUB_REPOSITORY" --out dist/release
+      - run: python tools/test_package.py dist/release
+      - uses: actions/upload-artifact@v7
+        id: assets
+        if: github.ref_type == 'tag' || inputs.preview != ''
+        with:
+          name: books-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 7
       - name: Add Cloudflare Web Analytics to the published reader
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.preview
         env:
           CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
         run: python tools/pages_analytics.py
       - uses: actions/upload-pages-artifact@v4
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.preview
         with:
           path: _site
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.preview
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -60,3 +90,43 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.bundle }}
+          merge-multiple: true
+          path: assets
+      - name: Verify tag and publish once
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          repo="$GITHUB_REPOSITORY"
+          sha256sum --strict --check SHA256SUMS
+          object=$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object)
+          while [[ $(jq -r .type <<< "$object") == tag ]]; do
+            id=$(jq -r .sha <<< "$object")
+            object=$(gh api "repos/$repo/git/tags/$id" --jq .object)
+          done
+          commit=$(jq -er 'select(.type == "commit") | .sha' <<< "$object")
+          jq -e --arg tag "$tag" --arg repo "$repo" --arg sha "$commit" '
+            .version == $tag and .repository == $repo and .commit == $sha
+            and (.assets | length == 9)' manifest.json >/dev/null
+          flags=()
+          if [[ "$tag" == *-* ]]; then flags+=(--prerelease --latest=false); fi
+          base="https://github.com/$repo/releases/download/$tag"
+          notes="Download the complete edition in [English]($base/Rust-$tag-Books-EN.zip) or [French]($base/Rust-$tag-Books-FR.zip). Extract the ZIP and open index.html. Both include the matching exercises and solutions. See SHA256SUMS for integrity checks."
+          gh release create "$tag" --repo "$repo" --verify-tag --generate-notes \
+            --title "Rust for Python Developers $tag" --notes "$notes" \
+            "${flags[@]}" Rust-*.zip Rust-*.pdf manifest.json SHA256SUMS

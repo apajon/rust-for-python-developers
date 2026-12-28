@@ -14,7 +14,8 @@ from .snippets import expand, LAB_BASE, LAB_KITS, lab_url
 
 COFFEE = "https://buymeacoffee.com/adrienpajon"
 REPO = "https://github.com/apajon/rust-for-python-developers"
-EXTERNAL_LINKS = {COFFEE, REPO, REPO + "/blob/main/LICENSE.md"}
+RELEASES = REPO + "/releases"
+EXTERNAL_LINKS = {RELEASES, COFFEE, REPO, REPO + "/blob/main/LICENSE.md"}
 
 
 EXTERNAL_LINKS.update(lab_url(n) for n in LAB_KITS)
@@ -147,6 +148,8 @@ def build(out, ids, languages, texts):
                 else f"""<section id="books"><h2>Books and appendices</h2><p>Two US Letter volumes with mirrored margins for double-sided printing and binding.</p>
 <div class="actions"><a class="btn" href="{pre}Course.pdf">Course · PDF ↓</a><a class="btn" href="{pre}Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="{pre}books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Solutions.html#toc">Appendices and solutions →</a></div></section>"""
             )
+            history = t("Toutes les éditions sur GitHub", "All editions on GitHub")
+            docs += f'<p><a class="btn" href="{RELEASES}">{history} →</a></p>'
             lab_url = ("" if root else "../") + "Rust-M8-Labs.zip"
             lab_text = t("Module 3 · 47 expériences rustc", "Module 3 · 47 rustc experiments")
             docs += f'<p><a class="btn" href="{lab_url}">{lab_text} · ZIP ↓</a></p>'

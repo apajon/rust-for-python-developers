@@ -7,6 +7,7 @@
 
 **Available languages** · [English](https://apajon.github.io/rust-for-python-developers/en/) · [French](https://apajon.github.io/rust-for-python-developers/fr/)  |  [All books and solutions](#books) · [Contribute a translation](TRANSLATING.md)
 
+[![Latest release including previews](https://img.shields.io/github/v/release/apajon/rust-for-python-developers?include_prereleases&label=release)](https://github.com/apajon/rust-for-python-developers/releases)
 [![Build](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml)
 [![Rust 2024](https://img.shields.io/badge/Rust-2024-B7461D?logo=rust)](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-356C97?logo=python&logoColor=white)](https://apajon.github.io/rust-for-python-developers/en/lessons/8.1.html)
@@ -57,6 +58,8 @@ In the [final project](https://apajon.github.io/rust-for-python-developers/en/le
 <a id="books"></a>
 
 ## Books and offline practice
+
+Use [GitHub Releases](https://github.com/apajon/rust-for-python-developers/releases) for a fixed edition with matching labs and SHA-256 checksums. The links below follow the latest changes on main.
 
 Extract the entire ZIP and open `index.html`. Follow 54 lessons through 52 independent labs and one two-part capstone. Keep your work in `exercises/` and compare it with the runnable projects in `solutions/` when ready. The optional `M3.zip` contains 47 ownership experiments.
 
