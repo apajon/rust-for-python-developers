@@ -56,6 +56,10 @@ def snapshot(root, files):
         result["books"][file] = digest((root / file).read_text(encoding="utf-8"))
     for n in ids:
         row = result[n] = {}
+        lab = root / "exercises" / n
+        if lab.is_dir():
+            for f in (lab / "src/lib.rs", lab / "tests/validation.rs", root / "answers" / (n + ".rs")):
+                row[str(f.relative_to(root))] = digest(f.read_text(encoding="utf-8"))
         for kind in ("lessons", "solutions"):
             rel = Path(kind) / ("M" + n.split(".")[0]) / (n + ".md")
             refs = None
