@@ -17,7 +17,7 @@ for lang, archive, names in [
             n = d.name
             for rel in ("Cargo.toml", "src/lib.rs", "tests/validation.rs"):
                 assert z.read(f"exercises/{n}/{rel}") == (d / rel).read_bytes()
-            milestone = {"0":"M10", "1":"M10", "2":"M11", "3":"M12"}[n[0]]
+            milestone = {"0":"M10", "1":"M10", "2":"M11", "3":"M12", "4":"M13", "5":"M13"}[n[0]]
             kit = f"Rust-{milestone}-Exercises.zip"
             lesson = (base / "lessons" / (n+".html")).read_text()
             assert lesson.index(f'href="../../{kit}"') < lesson.index(f'exercises/{n}')

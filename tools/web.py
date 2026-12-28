@@ -156,6 +156,7 @@ def build(out, ids, languages, texts):
                 docs += f'<p><a class="btn" href="{base}Rust-M10-{title}.zip">Cargo · 0 + 1 · {label} ↓</a></p>'
                 docs += f'<p><a class="btn" href="{base}Rust-M11-{title}.zip">Cargo · 2 · {label} ↓</a></p>'
                 docs += f'<p><a class="btn" href="{base}Rust-M12-{title}.zip">Cargo · 3 · {label} ↓</a></p>'
+                docs += f'<p><a class="btn" href="{base}Rust-M13-{title}.zip">Cargo · 4 + 5 · {label} ↓</a></p>'
             secondary = f'<a class="btn" href="#books">{t("Livres hors ligne", "Offline books")} ↓</a>'
             return page(
                 name,

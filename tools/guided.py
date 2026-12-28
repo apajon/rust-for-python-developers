@@ -5,7 +5,7 @@ from .snippets import ROOT, expand
 
 
 def export(out, texts):
-    for milestone, pattern in [("M10", "[01].?"), ("M11", "2.?"), ("M12", "3.?")]:
+    for milestone, pattern in [("M10", "[01].?"), ("M11", "2.?"), ("M12", "3.?"), ("M13", "[45].?")]:
         export_module(out, texts, milestone, pattern)
 
 

@@ -60,7 +60,7 @@ def snapshot(root, files):
         if lab.is_dir():
             sources = [lab / "src/lib.rs", lab / "tests/validation.rs",
                        root / "answers" / (n + ".rs")]
-            if n.startswith("3."):
+            if n.startswith(("3.", "4.", "5.")):
                 sources.append(lab / "diagnostics/experiment.rs")
             for f in sources:
                 row[str(f.relative_to(root))] = digest(f.read_text(encoding="utf-8"))

@@ -20,7 +20,7 @@ def code(key):
 
 
 LAB_BASE = "https://apajon.github.io/rust-for-python-developers/"
-LAB_KITS = {"0": "M10", "1": "M10", "2": "M11", "3": "M12"}
+LAB_KITS = {"0": "M10", "1": "M10", "2": "M11", "3": "M12", "4": "M13", "5": "M13"}
 
 
 def lab_url(n):
@@ -38,7 +38,7 @@ def expand(text):
         }[key]
         return f"~~~rust\n{path.read_text().rstrip()}\n~~~"
 
-    text = re.sub(r"^\{\{(starter|validation|answer) ([0123]\.\d)\}\}$",
+    text = re.sub(r"^\{\{(starter|validation|answer) ([0-5]\.\d)\}\}$",
                   project, text, flags=re.M)
     def insert(match):
         key = match[1]
