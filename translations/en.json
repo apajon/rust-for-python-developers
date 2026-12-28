@@ -912,122 +912,253 @@
     "solutions/fr": "f32dfc2e6779ab14733aa60c41ab57529d112123cd00b14c60e6fa56abe100bb"
   },
   "8.1": {
-    "lessons/en": "e30fe4cdc69603ad82a4ea02c45cad86a83557bca7ca457e65440df2bd1af247",
+    "answers/8.1/src/bindings.rs": "d7ac2b0be2efedc868ecfb1c0aef6ef2f97e759a1c593b1539e8c688674a51e9",
+    "answers/8.1/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "answers/8.1/src/logic.rs": "4089b8830b0b99fb311f9e1333c9fc44deb650bbd1871f0ca89875fb311622d1",
+    "exercises/8.1/Cargo.lock": "221e109f8e5c8c6ecec3b0a5d3f243c7b8ed06eff44fb358bfea655bf57d691a",
+    "exercises/8.1/Cargo.toml": "82e29ca7347a9a5793118b15f6cbd17156ae049ce4e5b71be5923b3112cfdf19",
+    "exercises/8.1/diagnostics/experiment.rs": "25899f1a0be27ae29dffb054f12aa5ee5241f9a2daaa2de28ced318687b47484",
+    "exercises/8.1/pyproject.toml": "2c508be46ca8b06cbf0691280b36bff9aab53bd811c1d959c1f17eafb289792d",
+    "exercises/8.1/src/bindings.rs": "d7ac2b0be2efedc868ecfb1c0aef6ef2f97e759a1c593b1539e8c688674a51e9",
+    "exercises/8.1/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "exercises/8.1/src/logic.rs": "df976052780a49a84f889e0205cc88f565f91b3c489e5ef75786d59549fba7d6",
+    "exercises/8.1/tests/test_api.py": "9b1d9299431b4420fc876ee0ac6c102aed0c674d76842252610a913bcb58f65f",
+    "exercises/8.1/tests/validation.rs": "137e3ab1d02a9aae174c93400e719969e5fa939367024058302b9046c45d9129",
+    "exercises/8.1/uv.lock": "7ff866ec6693e8af0a5e2154d3a18b856465ebe5d50a90eaa8e0245c74a97bb3",
+    "lessons/en": "41f72675b5ad7564b2224ca2724139f46f3c2d1201bf049888643efad6b1c188",
     "lessons/examples": {
       "l8.1-1.sh": "c676df6ef76cca7f700b359eadad8bdad442272a30a235e4417f502a4b7142a1",
-      "l8.1-2.py": "1039cb905f29e46a0e910f0b3fd85d01db6832f3fa9c094aed4950c3e6ab3cc5"
+      "l8.1-2.py": "1039cb905f29e46a0e910f0b3fd85d01db6832f3fa9c094aed4950c3e6ab3cc5",
+      "l8.1-91.sh": "0e6606c263342dc6a5ab11b901a769539f22dbe5f8dfd593676de8d69f26a3ba",
+      "l8.1-92.sh": "75f9d6462a6b108e8bb3a4af9b4bfee04eee15324c310002007d05bd316d7185",
+      "l8.1-93.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e",
+      "l8.1-94.sh": "c8f6012a6c31db188c16b032ae9ef59ff8bdd431d23cce9c2929bff88578c1cb"
     },
-    "lessons/fr": "f07808ae50b8ad40d8052e501854426fad7e97c2d9f3226d10850eaf26bf54ae",
-    "solutions/en": "b8abf7688234f43b9b540f8a96a9dfa21461d1f708781837f113628015b0308d",
+    "lessons/fr": "af720412966019172c6be09d58caa50f68f037db6b285715fac0e07250f34c88",
+    "solutions/en": "549166fad4eb54c9bce24c5e7c7f23d595a7c91d117331d51f66311fbc2e89c3",
     "solutions/examples": {
       "s8.1-1.sh": "38652dcf4d177720c60c42225c5d05f9ac18a82fee9990f27a90e955684d0f43"
     },
-    "solutions/fr": "c61c2de939ffe7ae73fc05e8d0c2e2085d2692b84a12e2ca17b19cbb9c3c4092"
+    "solutions/fr": "73944ee60f70ca232b1a4e29403856f6454aa9ee043ed93b0d3dbe94acc9713c"
   },
   "8.2": {
-    "lessons/en": "4fa0f2af7597cf2b260f22bb7f68a507657b7de3cd40769ee9486c2a37fa6508",
+    "answers/8.2/src/bindings.rs": "47a770ade7574f8e2b2bc35a3013ab6873ff310362b1671e5d3f7a1cb515894d",
+    "answers/8.2/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "answers/8.2/src/logic.rs": "0d22dae08b1ccb6e8743b5e3fa8d075148f1e84c73efe51c0a3df087642fcec3",
+    "exercises/8.2/Cargo.lock": "173c68d05c750b93fb3bdea3b65eb2713f8cf2f21d55ed11df93515070d58483",
+    "exercises/8.2/Cargo.toml": "124922201731d5ef02a0b72310d4644e1411411f0754c6bd215392af17c46777",
+    "exercises/8.2/diagnostics/experiment.rs": "585ba0787ed012fdab8245d141558be9a07ce1f831c49083394dbafcde3bf508",
+    "exercises/8.2/pyproject.toml": "370bb11ed8199895137759a8ca61ca2d6270298d4d34bf9cf68de169db86ba3f",
+    "exercises/8.2/src/bindings.rs": "7c2643b0cef7a41a00694d33e04dac804e74f1acbdcb6bbb32adf4b0b013d01c",
+    "exercises/8.2/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "exercises/8.2/src/logic.rs": "742bbb188db6589894ace602917f64be400808ec260ac42951b4b92b860cb4e5",
+    "exercises/8.2/tests/test_api.py": "b5acb014d06ae01b2c455e42083b9ba353e2dcbb9029e02953e49c69af842b66",
+    "exercises/8.2/tests/validation.rs": "f7717917799dbc145a22f658980bf56d05212d98197386f63028130ae95a9f0c",
+    "exercises/8.2/uv.lock": "8654c303e681855381aafc555a6781562f3b2c596b7b4ec047cc0b15706757de",
+    "lessons/en": "2ae77a41d0bb9344fa39aa5c64e6717371792204c4390a67559fac4bb9bbbf4a",
     "lessons/examples": {
       "l8.2-1.toml": "29c1e9034c244c3fe4d7e1691e5619013172d634761850707c3ee3fa6a942ff6",
       "l8.2-2.toml": "399f3164275c9631bdbad6ac084feef62ef8f2bb7ac107dc341d9cb3f8f1242f",
       "l8.2-3.rs": "b7ef3c4841ad75ca76847a59c122db0e5b672e19faaa19fe3f4bd3f4474ad680",
-      "l8.2-4.sh": "898449af35ee5eb83bf9557998d6f30a67eecc4eb6b18fe582f66ab53c65a745"
+      "l8.2-4.sh": "898449af35ee5eb83bf9557998d6f30a67eecc4eb6b18fe582f66ab53c65a745",
+      "l8.2-91.sh": "0e6606c263342dc6a5ab11b901a769539f22dbe5f8dfd593676de8d69f26a3ba",
+      "l8.2-92.sh": "75f9d6462a6b108e8bb3a4af9b4bfee04eee15324c310002007d05bd316d7185",
+      "l8.2-93.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e"
     },
-    "lessons/fr": "cdc61f316733d596caf4162004b340ddace3e5dd4fac5c1129450c7d42893ce6",
-    "solutions/en": "24a4612ab4b0f1544d96c5543d91aae78258ae83d8fc1530afb4ddb39ead5366",
+    "lessons/fr": "c7d4e6add7dd9e5beba6199d87ce101b8d4cc52839015fbaa347852709f671d6",
+    "solutions/en": "1393c701376f76c5ea0c9fb9c4e4e120bfdc3599d8b0fae46289adbd41807e89",
     "solutions/examples": {
       "s8.2-1.rs": "1f1bf6e010922a993602506122497f9d8d7e24f3cc43e9b3f38d32d08b8d9924",
       "s8.2-2.sh": "37c9f822b84000343fc27b9f5d0c5b4d944d47ef7c0d51df7340d5205f21f706"
     },
-    "solutions/fr": "10c13ca70fed90f947297518461361fc407db617885cf4b983b403788505f7bb"
+    "solutions/fr": "41e38846c8892622b09817dfe152c02f1e5d95937523c2374cf46fe445389d2e"
   },
   "8.3": {
-    "lessons/en": "9b14018c9c0331751b74525607dd415a592a7d365f8778a5ec03a860e17de965",
+    "answers/8.3/src/bindings.rs": "568ba081164cabb72fc45ea9a59dc14dd2805ea7a283ce49342e9bd945b29516",
+    "answers/8.3/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "answers/8.3/src/logic.rs": "0c360d255c49a0f10299588509e1f197b90a99d8ad7c50d7b0764ddd8d4541b8",
+    "exercises/8.3/Cargo.lock": "206d452c0d37ad79179bbfe61065e77ab6c485a208371c4c7e704e8817e44674",
+    "exercises/8.3/Cargo.toml": "edc6e464d4f14def4ea103f63ac1d4be2d39630033ced67c18b79f04fa7ad64d",
+    "exercises/8.3/diagnostics/experiment.rs": "84e26b19c04b266b28a84945d96f063cccda084120be42c42577fc924bdb5560",
+    "exercises/8.3/pyproject.toml": "c839a384fef36ada68e9551f9c6a455699788905e5b5a8568d79f85967fb4233",
+    "exercises/8.3/src/bindings.rs": "568ba081164cabb72fc45ea9a59dc14dd2805ea7a283ce49342e9bd945b29516",
+    "exercises/8.3/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "exercises/8.3/src/logic.rs": "8b6e1b99764c16ed563f18e736dcc3c17ad3f8338fb9e61bc3701b420a64caf9",
+    "exercises/8.3/tests/test_api.py": "1659bfda8f6ab839e5f94678c5a020f359c0b60bb3538847d1f89a72a6f5734c",
+    "exercises/8.3/tests/validation.rs": "76249f99e25eefa0857fdd0bde47f65724d25ed41540cda9ed60ef571e22d030",
+    "exercises/8.3/uv.lock": "e34a8d821bcae90c485ed9171b9fb9178d00244977105d5f2b023c41fc9b7c0d",
+    "lessons/en": "c009bb5235f609599aa425847c5e4f73b62fa4eece4f06fbb25ec200fab5c25e",
     "lessons/examples": {
       "l8.3-1.rs": "0f40d181bb893d8208e5fe0f0a9e1ca01cbbfdf8b988611486cc949ee20f1a6b",
       "l8.3-2.rs": "9dd5bd035cee975632515e9bc340b1d008e4dbeb983122dc4d8891a67760509e",
-      "l8.3-3.py": "4b3ba09621981fb0869a3fa3a97912be3dc6ffcc4fd7828d14040e45911066dc"
+      "l8.3-3.py": "4b3ba09621981fb0869a3fa3a97912be3dc6ffcc4fd7828d14040e45911066dc",
+      "l8.3-91.sh": "0e6606c263342dc6a5ab11b901a769539f22dbe5f8dfd593676de8d69f26a3ba",
+      "l8.3-92.sh": "75f9d6462a6b108e8bb3a4af9b4bfee04eee15324c310002007d05bd316d7185",
+      "l8.3-93.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e"
     },
-    "lessons/fr": "0f619f9d47702cc980f1270a6bf236e7d0279ca71dd1856e7a3494bc71fa8609",
-    "solutions/en": "1620b0431a53aba2b169beb9e6d05a37d7f5fd09e3099ad6a59a9bbb47f9788e",
+    "lessons/fr": "865651a51647fd87df6f0e4495b6791667f19c07ac5a9b76bd0e103ef3cef1c2",
+    "solutions/en": "609b61d2447ffb65d07ec44c0e5fb438a60fabb353680297757a37e6489856e7",
     "solutions/examples": {
       "s8.3-1.rs": "e72903e274c1cdfdf03f02af0f181b9275dabd91e385391d6cd3fd4c93d8e4d7",
       "s8.3-2.py": "f695ff3f9e8ac457d8a1c9d22a3a83fde56e1bd0bfcce1c72da512c437b2ef56"
     },
-    "solutions/fr": "8ae839a5760f2735c88c6f2ed498a72fcda2428f1eb0a64f6a79fc6281491fd8"
+    "solutions/fr": "7a01a42ef38e708840276c20ff4fa61ba883303f0e704dc6e60b0aa34b7b6adf"
   },
   "8.4": {
-    "lessons/en": "a9bc3957f992fb2574dd6b4178fb70b296a995d35c6d06c0e38fc70585556190",
+    "answers/8.4/src/bindings.rs": "ff327ef9b87e47a04f1987cf553868812c6a642600b53c03dfedcc114443a995",
+    "answers/8.4/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "answers/8.4/src/logic.rs": "404165e94ff43e53bd149f13ad75419e912705c9671531d31c00eb3313f3d171",
+    "exercises/8.4/Cargo.lock": "8c89b2d2c479af81afe0b40200da490c67437fa384a9c2d5c6eff8cd7e456006",
+    "exercises/8.4/Cargo.toml": "3232d065b9c5e901404e31e6b65dfbd81b039fd597288dd99f49ed8a391cfa52",
+    "exercises/8.4/diagnostics/experiment.rs": "1669f12afeee7fba430c60647230d7dee693560afb24a70818bb5254c8e09ae2",
+    "exercises/8.4/pyproject.toml": "cee90df0ca26e744c71783f763cb324e1b0e807b76769cd6e2f15a07493eb02d",
+    "exercises/8.4/src/bindings.rs": "11904e47b2131f6cdeea089e4b9fcd3bb98d1afd36a438d268a2f5ec18d32cea",
+    "exercises/8.4/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "exercises/8.4/src/logic.rs": "47c114c9c7aa7a5d00dbd30d2cc6c6458f828f5d3706327209abd793931836fb",
+    "exercises/8.4/tests/test_api.py": "beca7183cae10152ecf14ecaa4254b03627607ee434c16f1c04241565b69c05a",
+    "exercises/8.4/tests/validation.rs": "85f1296ecb206a37d13c5f28c2b4248732931a6bf88394aa5970262669c9dfe6",
+    "exercises/8.4/uv.lock": "c4011a2bb279d9fb4c1aa2edcdef0039dd9ecec3f8b48385f94fce238b31fc6f",
+    "lessons/en": "9ee3f42e30ed8fb2374bac532e3ccadae5d6c8f4cd9981bb1b385d8e56b7e202",
     "lessons/examples": {
       "l8.4-1.rs": "9187d30570737f9f64d2a3a3c018db386ad7970ca98d0e6a99c9aa9e7df24465",
       "l8.4-2.py": "7507e047dea7fb9ab85fd6bcf59ed3e4f7377417188fd2037ec0c6a3c131409b",
-      "l8.4-3.rs": "3c0259fa7b677a7f0882eaedf98c6a1d0792dd8f84c837df2d31719585ec9e97"
+      "l8.4-3.rs": "3c0259fa7b677a7f0882eaedf98c6a1d0792dd8f84c837df2d31719585ec9e97",
+      "l8.4-91.sh": "0e6606c263342dc6a5ab11b901a769539f22dbe5f8dfd593676de8d69f26a3ba",
+      "l8.4-92.sh": "75f9d6462a6b108e8bb3a4af9b4bfee04eee15324c310002007d05bd316d7185",
+      "l8.4-93.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e"
     },
-    "lessons/fr": "0d3c472d67804b2cb631b5dab0aae8bf447dd24593a77bc28e4c340232567d9e",
-    "solutions/en": "6c22cfe084030f3cb24529545d4084a12d50959bd62b0f7a5110fe7a1b6ef0b5",
+    "lessons/fr": "21614dd07980622c9887ea8fb5aa1f7765004264996e29c3031a03035b1b9b9e",
+    "solutions/en": "729ff0f24cc1c7cf325fe7d4fd7fee197d54ef75cbfc2e2fad202c5bc1a502c1",
     "solutions/examples": {
       "s8.4-1.rs": "50c121294203bbf9465516a26121894d6d7dd98b591c3fcda2e5facde5a0dcff",
       "s8.4-2.py": "d654159ece3707d659de6a60bea3344f3d9a36214f0f0a9d8fdd0d397dedc573"
     },
-    "solutions/fr": "0213465108fb30882b751fca90c338e42737bf847d590bb3ecd1c707ba5d299d"
+    "solutions/fr": "3dd2c81b32e33c7b3a8f7a60fe460bb9de10f2932a8a5c6adbd803f48021702d"
   },
   "8.5": {
-    "lessons/en": "3abce4b69601ca348f4a6b6ca23d58007ff022b3bb724d4230d3c0438b0587df",
+    "answers/8.5/src/bindings.rs": "1e5f4fe3e0180d9699ad4ef9925197d5cdf54c2a6f0ba61465be0f73039e3d73",
+    "answers/8.5/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "answers/8.5/src/logic.rs": "1f74263e1fcf666a18bd62960b5cf8c29226cfbaab3dc83b33c47075e69e2daf",
+    "exercises/8.5/Cargo.lock": "b7869b9103ffe07f204c9502fd8cccc39463f1cd75abd07f00c2b4b385a6a1ed",
+    "exercises/8.5/Cargo.toml": "37be26435d18bd73d9950d8e6665199400bb61094cb2bedb268a44fbffd01a68",
+    "exercises/8.5/diagnostics/experiment.rs": "8c4af49efbad94f3227c71c248bb45f033795474ece3768659d775917008439f",
+    "exercises/8.5/pyproject.toml": "5f5cfd757c47af90dac79f8c5af95edfe022a341204c1c02eaddae6cafd27c3a",
+    "exercises/8.5/src/bindings.rs": "446cbf655aa5925e4d133050eaa47b48555e72eb6a40b2c3ca692ae9353a9b64",
+    "exercises/8.5/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "exercises/8.5/src/logic.rs": "89bdc3d1ba90a3191865792487a638a26c2e3318f962f05d7de0f1af55010b64",
+    "exercises/8.5/tests/test_api.py": "6b3c9a830e840f5f332e3372b767e017f2c58edbcc158b139d917ae09b35b684",
+    "exercises/8.5/tests/validation.rs": "8917d98807b185018871faad5747c9f09153141d5d107a9e854b36872c21ccf5",
+    "exercises/8.5/uv.lock": "40bc130551e755043ffa1a0451c7bfb751d66cf6d1928b7a3879bffa049ca208",
+    "lessons/en": "bc61be3f44761c403a1828260998ed5c9c73e4b5d5bbb97d2b92b98600de8db1",
     "lessons/examples": {
       "l8.5-1.rs": "0255d78a4b534345dba129fb09e21104fe92e61d3d995d31407a760301ab6692",
       "l8.5-2.rs": "5c6de778b259ae71ec0f821ba8dc46c69923c530f4ef810a638a513c52a370e2",
-      "l8.5-3.py": "aa6b0f3e1b79fec618f0cb4f3a2d6989f2044d0ceb2d54d4e74d62d2184f8081"
+      "l8.5-3.py": "aa6b0f3e1b79fec618f0cb4f3a2d6989f2044d0ceb2d54d4e74d62d2184f8081",
+      "l8.5-91.sh": "0e6606c263342dc6a5ab11b901a769539f22dbe5f8dfd593676de8d69f26a3ba",
+      "l8.5-92.sh": "75f9d6462a6b108e8bb3a4af9b4bfee04eee15324c310002007d05bd316d7185",
+      "l8.5-93.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e"
     },
-    "lessons/fr": "77f642c8c1fd29fc9157bd2d82d5f450d8e0fe708c985c27185e6cbb81eef946",
-    "solutions/en": "caa686defe234cd4e33222ed44a05c39411a55171c28d89a8a86ec626a44154a",
+    "lessons/fr": "f7ee23c9cef41995ee55e07c4a5ec6dcee21dd63c5c24050f1cacc56007c66fb",
+    "solutions/en": "8a181a8cafe01d791ba99d24b0c7c72464f74126caf9e76075a102c04c6205c0",
     "solutions/examples": {
       "s8.5-1.rs": "9ffa43bbf3614d690b1b68c8f36689d548177f92da631e4cd6c9f4538d5e51ef",
       "s8.5-2.py": "342608ac143dcd39f06e939170a9d0f09da5d5d1385edeffb193c482e8bd8131"
     },
-    "solutions/fr": "bdabf5224746807c6d212dadc2245152d96fcfb92e5ba196bf468a06a75bc4da"
+    "solutions/fr": "9f4db07a0df904b546a0b8b93b26852818d1676f2bb139dcfb01a004b6275c82"
   },
   "8.6": {
-    "lessons/en": "1fa39d3434737d0538439ee33bcfe61680d60c1dc3215c0977a34a8f93b97f99",
+    "answers/8.6/src/bindings.rs": "49083442bb5353b14e0c6d357222cd5f6b1220560203247c1f1b1f7a9deb8a5c",
+    "answers/8.6/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "answers/8.6/src/logic.rs": "1fa0495bbe85d0f892c048ab807fa8b7c85773f20b3206546528def4240deb24",
+    "exercises/8.6/Cargo.lock": "a359d4eade48d1f015e42a164d225afb70ca63c1c6b1d78eef9fb9c871dc053f",
+    "exercises/8.6/Cargo.toml": "e09f5206d512c3ebb12749145288644574c06bf802928e941611487e8572de02",
+    "exercises/8.6/bench.py": "2e19b0c028d219a3e3ebd22b267c8b3442873cc1e2fd3513bb8c1efe4e36cd9d",
+    "exercises/8.6/diagnostics/experiment.rs": "26748a83cdd8845703c26edcea3e31af82dcc0fa906dde4769c9b6a64f8f9647",
+    "exercises/8.6/pyproject.toml": "7d13ed82a63ee537248e64dca3e429e1820d564c9e2595a28b8d774e9b90e849",
+    "exercises/8.6/src/bindings.rs": "a3e3a01a0593dacf76511e97990b514da84bd9cc0a609295e7b54fb33be1426d",
+    "exercises/8.6/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "exercises/8.6/src/logic.rs": "9e2c91483effc9200ab08b7b67cfc11e981b78c4a5ecd83c732a05eaa950debe",
+    "exercises/8.6/tests/test_api.py": "c594cf672822c8af30efa8d4f8cbfb4d325eb57e60ef700e4206a905d2c3381d",
+    "exercises/8.6/tests/validation.rs": "6393c4e7b4136c5f00b260ebd00429cb9d06de45df5878b1a0b96f00fb7d751a",
+    "exercises/8.6/uv.lock": "36634e9b86b97a200f8a1060c4e4222b38febd132b7eb915eb0ff9bd9cb58802",
+    "lessons/en": "84ac0b6c5509b11be5353ac71b530c444c77f1c61d5cebfe2321cd7e720e1692",
     "lessons/examples": {
       "l8.6-1.rs": "6f7dac53aeb1fe90ad9f66a69a5269053ce5ef297d8eeea6ef5fc7d05c17870d",
       "l8.6-2.rs": "21956370221c786d5cb5c47ddd4a2b11564053200ce11a3905d4a7805eb62ec9",
-      "l8.6-3.py": "a26217dfc5478f3ccbfaa624c30da44a7122360a11d054df785fcd6077634979"
+      "l8.6-3.py": "a26217dfc5478f3ccbfaa624c30da44a7122360a11d054df785fcd6077634979",
+      "l8.6-91.sh": "0e6606c263342dc6a5ab11b901a769539f22dbe5f8dfd593676de8d69f26a3ba",
+      "l8.6-92.sh": "75f9d6462a6b108e8bb3a4af9b4bfee04eee15324c310002007d05bd316d7185",
+      "l8.6-93.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e"
     },
-    "lessons/fr": "3a0c983d067f8fb65ec3a3d0636742c7eb9726e5ef758ae324785d9cbfbd3c75",
-    "solutions/en": "8d744344c667c3e4b08282adc04d3cba9ef337dea2a4850df357201e7cfb2223",
+    "lessons/fr": "0e2dacf4d3ffdd563114e683b1f31b2ee54fa32c091bad3a13b296b60307200a",
+    "solutions/en": "17aaf033d890babb2599f8353bf7ce2356ecfefddf6636e40d2555e6ae7f78fb",
     "solutions/examples": {
       "s8.6-1.py": "7313592e8d06f94a8b5915cbee5e49249eb15e2c9b9dc05c7c145fd9070e3489",
       "s8.6-2.rs": "8a7db2ed199eb627003d9614996d66fcf9094b9c2e3ed4cc4aac777ec697b0ea"
     },
-    "solutions/fr": "410a16313990a07ac33afa11ed2ac0806b7bb51a2565a83879b78f060ef34146"
+    "solutions/fr": "bfdf3bc93b4be64bc7ac3e3bb58a06ef5f22c9aa4957fa4747aa18c243f4dd6c"
   },
   "8.7": {
-    "lessons/en": "4ce68ae71db8459c115f299b9ca595aacdca65a62b7a4fce531597507fce7a3f",
+    "answers/8.7/src/bindings.rs": "39625f65b8c67f25370b09ad926295faf2cf1f4423f0fe864aca346cc637d0a1",
+    "answers/8.7/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "answers/8.7/src/logic.rs": "670a4e8768515181314a0d984dbab10105f83b08fdd3456c73609d7de68c4255",
+    "exercises/8.7/Cargo.lock": "93067d9c9e4a7d9cdea2b89bc67f51fc8815b1446d8f227cd559bf798fda0611",
+    "exercises/8.7/Cargo.toml": "6dfd5df23a3a92079cb027c412f1e1c9eec454aeac5ffd642830b17b8df86342",
+    "exercises/8.7/diagnostics/experiment.rs": "aa519718cca7fcea528bcca511a08094a67f6855924657f067e0a2cdfa2e73e7",
+    "exercises/8.7/pyproject.toml": "9e5e4f4f2e2dcc18ae6bcadcb4d5a82d14fd9ff96e3d47ca00ae99c23ca98e2f",
+    "exercises/8.7/src/bindings.rs": "febc89f40f89b3a71714a91433f6d13b0ce75ecd9af8f33e3696cf48462f4a42",
+    "exercises/8.7/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "exercises/8.7/src/logic.rs": "4614c7f74266f709c6f0e363af0c18510d6a123bedf6d0bbc5e9a2e9c2db8e61",
+    "exercises/8.7/tests/test_api.py": "6ad84a45737fdab1f7bd7fef580b7f8b289fc0b6d2ac58a025a98de9edfc97c8",
+    "exercises/8.7/tests/validation.rs": "9ede571ee7ed54506213b3c09455181b852178da0214c334ff37563124caa383",
+    "exercises/8.7/uv.lock": "a4bcc7f02bc254425e658da326200dc0250c09e151ebb1f7d64fb61a5dd52903",
+    "lessons/en": "cc14e325a9992b02d33f8b789107bcf06b51fac6832d41263e76ef383feb513a",
     "lessons/examples": {
       "l8.7-1.rs": "e62b1c3eac317036123962370e03b053c05b23944a43b8330999cc759bfab184",
       "l8.7-2.py": "ac4bc36678d60acc315b9e007e637b0eee443446c42dc951d66ea57c4e1279ef",
-      "l8.7-3.rs": "e23bf3387907ed8aac5cc3b93db85937e270f3d9d4e410dd47269268d9ad251e"
+      "l8.7-3.rs": "e23bf3387907ed8aac5cc3b93db85937e270f3d9d4e410dd47269268d9ad251e",
+      "l8.7-91.sh": "0e6606c263342dc6a5ab11b901a769539f22dbe5f8dfd593676de8d69f26a3ba",
+      "l8.7-92.sh": "75f9d6462a6b108e8bb3a4af9b4bfee04eee15324c310002007d05bd316d7185",
+      "l8.7-93.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e"
     },
-    "lessons/fr": "aff85972cd9d48ae9438a934b4b20aa0df3ca660267972b087477eea2973ca1d",
-    "solutions/en": "04628d5b6db798c24133c68e051074432bcfdd4865591b1ca7f37501f133cbd4",
+    "lessons/fr": "91c359ba8348e3c11205f2fdbfaf8685a1839e2ed9aff22b505b0cf7bfdd8a17",
+    "solutions/en": "6018c867128c0ab7d33c5c41f38702b7ff233d424c0e4e3b1631100a8aeeebdb",
     "solutions/examples": {
       "s8.7-1.rs": "1bc9baaf70d95d3368ee474cde5dda48c0ace088ff855c99d9256ba374d4ad52"
     },
-    "solutions/fr": "447aef1a91c6035ae9318dcac8bd55a71084a2e43060238d381ceec56372b9c3"
+    "solutions/fr": "b00be0a943650f126db837f90296ae7ee990b05dd1a080db1474c26a693a4917"
   },
   "8.8": {
-    "lessons/en": "e1aa7138194c99d69a0bf665b29ce02b8af95d410b18aacd231eac32b8b3fa76",
+    "answers/8.8/src/bindings.rs": "c7a458a80f6c0edc0b68022d4a43b3d24ee507fd4b3816a769307a4eca0e06b0",
+    "answers/8.8/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "answers/8.8/src/logic.rs": "fec81ab6a2131ca8a1d666f0753fca04add5bb980dcce624da1994924815a15b",
+    "exercises/8.8/Cargo.lock": "5bddee409de7bf84833c7ed9bde6c975cdd11245f593fad650a194736c2e7a13",
+    "exercises/8.8/Cargo.toml": "9e2a59f06d5d2a715b71354229c6d89cad1f354ed8005ae28ae0650d9cd390cb",
+    "exercises/8.8/diagnostics/experiment.rs": "d9add360291474548ac1dfc45ecea56e4473ad96fe434cee03dc97a54011e73e",
+    "exercises/8.8/pyproject.toml": "aee91bee9b84caeea55f825fd05e6b5fbde78512191b08401f6d06d194631243",
+    "exercises/8.8/src/bindings.rs": "5c582f9bf02dddd9f8954417e786e156acac448ebc2861742a46d4f9cf2dce59",
+    "exercises/8.8/src/lib.rs": "30bd947119b801a4815d460ccf281fbb600de56c100cd462f617b6b316079b95",
+    "exercises/8.8/src/logic.rs": "c99ae1db76b9b80cf2fefdcc15251336069d7ce743af124785f6119255cd7d3f",
+    "exercises/8.8/tests/test_api.py": "5460a8609d80fbdffc101218c3d7dc775ca50c2e5e166c82517206c4e2e164d8",
+    "exercises/8.8/tests/validation.rs": "a868afcf653f35481923261dc8e3d94e80a038374eeec869f42adda0b4f58452",
+    "exercises/8.8/uv.lock": "95886d261366054d11ef65c525892c540fd8daba833fa57bc7e0e1b4ee047a64",
+    "lessons/en": "dc86188c02d3ad725d8cd1b4cf7733954f280dc52202408fa11dbf365bc86d09",
     "lessons/examples": {
       "l8.8-1.sh": "3be70b3186046bbc49429c35a2098731f282230528a12846cb90a148eeb594a7",
       "l8.8-2.py": "922fc0e75acf02f88dd079d50ea44d4685485fc9cead2f4725743dea600174e0",
-      "l8.8-3.sh": "e0fc03b864ce62f19a294b1072a3a8e09ebfa16f949455f5ac16926a0c33ad69"
+      "l8.8-3.sh": "e0fc03b864ce62f19a294b1072a3a8e09ebfa16f949455f5ac16926a0c33ad69",
+      "l8.8-91.sh": "0e6606c263342dc6a5ab11b901a769539f22dbe5f8dfd593676de8d69f26a3ba",
+      "l8.8-92.sh": "75f9d6462a6b108e8bb3a4af9b4bfee04eee15324c310002007d05bd316d7185",
+      "l8.8-93.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e",
+      "l8.8-94.sh": "3696049c819328e5797c7490fd9316bc57d31175729a69a822753d54ae4fb776"
     },
-    "lessons/fr": "e477be51905068865d9da2e93e833ccbdcd122f0649fec82439736645624972c",
-    "solutions/en": "be0d54a6214d32430e5b3f06e0956be9f319b81ea158fe9bb49fe00765aa5f2c",
+    "lessons/fr": "87071c26cde032621fe0bfcc93c38977ecc13ab16a17e0603df6eb8d35f5275a",
+    "solutions/en": "aa159216620b9e6c2e9397b97bca01c7af5c943ff9fdb64018c0a1c1e6e17529",
     "solutions/examples": {
       "s8.8-1.sh": "6cea65f8b420475a1a74e2237dea8251d195eaa204ca1d18453598b5da6f88d9",
       "s8.8-2.py": "909e40d385a25926ddd528cca26a4caf64a3277f1393c382c9cb66416d088391"
     },
-    "solutions/fr": "582eae6912ef4722de422bf670a51e0bc326474b53f7638e894a0d8f83aaea95"
+    "solutions/fr": "1257f0304323210a46f2b7bb868c8a060db5cb27767c0a90909a57558bf5d5fb"
   },
   "9.1": {
     "lessons/en": "30445fd03be2de5d39517e8560341dd336698b626898f17ef5067efa782a1575",
