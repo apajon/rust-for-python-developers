@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.0-rc.1 (candidate, unpublished)
+## v1.0.0-rc.1 (release candidate)
 
 The first release candidate covers 54 lessons in English and French, from the first Cargo project to a tested native Python wheel. The language editions share code examples and keep answers in a separate volume.
 
@@ -14,6 +14,7 @@ The first release candidate covers 54 lessons in English and French, from the fi
 ### Distribution
 
 - Open index.html inside either extracted book archive. Both volumes, starter projects, worked projects, the planar robot and the extra ownership kit are included.
-- Verify the first build, local download targets, exercise filters and offline archive contents during CI. A separate local print check validates the four PDFs.
+- Verify the first build, local download targets, exercise filters and offline archive contents during CI. CI validates the four print PDFs.
+- [Release automation](docs/Releasing.md) builds versioned books, standalone kits and SHA-256 checksums. A manual preview can be checked before publishing.
 
 See [candidate notes](docs/RELEASE-v1.0.0-rc.1.md) and the [audit](docs/Audit-M17.md) for test coverage and limits.
