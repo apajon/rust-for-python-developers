@@ -1,11 +1,11 @@
 """Build standalone Cargo kits from the same sources as the books."""
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from .snippets import ROOT, expand
+from .snippets import ROOT, expand, lab_files, lab_source
 
 
 def export(out, texts):
-    for milestone, pattern in [("M10", "[01].?"), ("M11", "2.?"), ("M12", "3.?"), ("M13", "[45].?")]:
+    for milestone, pattern in [("M10", "[01].?"), ("M11", "2.?"), ("M12", "3.?"), ("M13", "[45].?"), ("M14", "[67].?")]:
         export_module(out, texts, milestone, pattern)
 
 
@@ -16,13 +16,9 @@ def export_module(out, texts, milestone, pattern):
                 z.write(f, str(f.relative_to(ROOT)))
             for d in sorted((ROOT / 'exercises').glob(pattern)):
                 n = d.name
-                for rel in ('Cargo.toml', 'Cargo.lock', 'src/lib.rs', 'tests/validation.rs'):
-                    src = d / rel
-                    if kind == 'solutions' and rel == 'src/lib.rs':
-                        src = ROOT / 'answers' / (n + '.rs')
-                    z.write(src, n + '/' + rel)
-                if not n.startswith('0.'):
-                    z.write(d / 'diagnostics/experiment.rs', n + '/diagnostics/experiment.rs')
+                for path in lab_files(d):
+                    src = lab_source(d, path, kind == "solutions")
+                    z.write(src, n + '/' + str(path.relative_to(d)))
                 for lang, filename in [('fr', 'README.fr.md'), ('en', 'README.md')]:
                     text = texts[lang, n, kind]
                     if kind == 'lessons':

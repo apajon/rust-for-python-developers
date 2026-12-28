@@ -22,11 +22,15 @@ def check(milestone, expected, kit):
                     "3": ["E0597","E0382","E0204","E0502","E0499","E0515","E0040","E0502"],
                     "4": ["E0308","E0369","E0271","E0308","E0616"],
                     "5": ["E0308","E0277","E0277","E0502"],
+                    "6": ["E0603","E0425","E0425","E0616"],
+                    "7": ["E0308","E0382","E0373","E0004"],
                 }[d.name[0]][int(d.name[-1])-1]
                 result = subprocess.run(['rustc','--edition=2024','--emit=metadata',
                                          'diagnostics/experiment.rs'], cwd=d, capture_output=True, text=True)
                 assert result.returncode and diagnostic in result.stderr, result.stderr
             for args in (['check','--tests'], ['test'], ['test','--release']):
+                if kit == 'Exercises' and args[0] == 'test':
+                    args = args + ['--test', 'validation']
                 p = subprocess.run(['cargo', *args, '--offline', '--locked'], cwd=d,
                                    capture_output=True, text=True, timeout=60)
                 log = p.stdout + p.stderr
@@ -37,10 +41,26 @@ def check(milestone, expected, kit):
                     assert not p.returncode, log
                     if args[0] == 'test':
                         assert f'{count} passed;' in log, log
+            if milestone == "M14":
+                def cargo(*args):
+                    subprocess.run(["cargo", *args], cwd=d, check=True, timeout=60)
+                cargo("check","--offline","--locked","--all-targets","--all-features")
+                if kit == "Solutions":
+                    cargo("fmt","--check")
+                    cargo("clippy","--offline","--locked","--all-targets","--all-features","--","-D","warnings")
+                    if d.name == "6.3":
+                        cargo("test","--offline","--locked","--no-default-features")
+                        cargo("test","--offline","--locked","--all-features")
+                    if (d / "examples/read.rs").exists():
+                        output = subprocess.check_output(["cargo","run","--offline","--locked",
+                            "--example","read","--all-features"], cwd=d, text=True)
+                        assert output.splitlines() == (["Some(2.0)", "count=1"] if d.name == "6.3" else ["Some(2.0)"])
+                    if d.name == "6.4":
+                        subprocess.run(["sh","audit.sh"],cwd=d,check=True,timeout=90)
             print(kit, d.name, count)
 
 
 if __name__ == "__main__":
-    for milestone, count in [("M10", 11), ("M11", 8), ("M12", 8), ("M13", 9)]:
+    for milestone, count in [("M10", 11), ("M11", 8), ("M12", 8), ("M13", 9), ("M14", 8)]:
         for kit in ("Exercises", "Solutions"):
             check(milestone, count, kit)

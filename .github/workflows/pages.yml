@@ -20,6 +20,7 @@ jobs:
       - run: python -m pip install reportlab==4.4.10 pygments==2.21.0 uv maturin==1.17.1
       - run: rustup toolchain install stable --profile minimal
       - run: rustup default stable
+      - run: rustup component add clippy rustfmt
       - run: python tools/check.py
       - run: cargo run --locked --manifest-path projects/robot/Cargo.toml
       - run: cargo test --locked --manifest-path projects/orbitlab/core/Cargo.toml

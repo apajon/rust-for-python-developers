@@ -6,7 +6,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-from snippets import MARK, FILES, ROOT
+from snippets import MARK, FILES, ROOT, lab_files
 
 
 def digest(text):
@@ -62,6 +62,8 @@ def snapshot(root, files):
                        root / "answers" / (n + ".rs")]
             if n.startswith(("3.", "4.", "5.")):
                 sources.append(lab / "diagnostics/experiment.rs")
+            if (root / "answers" / n).is_dir():
+                sources = lab_files(lab) + sorted((root / "answers" / n).rglob("*.rs"))
             for f in sources:
                 row[str(f.relative_to(root))] = digest(f.read_text(encoding="utf-8"))
         for kind in ("lessons", "solutions"):
