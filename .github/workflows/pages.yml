@@ -28,6 +28,7 @@ jobs:
       - run: python publish.py
       - run: python tools/test_guided.py
       - run: python tools/test_interop.py
+      - run: python tools/test_orbitlab.py
       - run: python tools/test_books.py
       - run: REFERENCE_ONLY=1 python -m unittest discover -s tests
         working-directory: projects/orbitlab

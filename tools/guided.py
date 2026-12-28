@@ -5,6 +5,7 @@ from .snippets import ROOT, expand, lab_files, lab_source
 
 
 def export(out, texts):
+    orbitlab(out, texts)
     for milestone, pattern in [("M10", "[01].?"), ("M11", "2.?"), ("M12", "3.?"), ("M13", "[45].?"), ("M14", "[67].?"), ("M15", "8.?")]:
         export_module(out, texts, milestone, pattern)
 
@@ -28,3 +29,39 @@ def export_module(out, texts, milestone, pattern):
                                 if lang == 'fr' else 'You already have the project. Open a terminal here beside Cargo.toml.')
                         text = text[:start] + here + text[end:]
                     z.writestr(n + '/' + filename, expand(text) + '\n')
+
+
+def orbitlab(out, texts):
+    import re
+    base = ROOT / "projects/orbitlab"
+    files = ("core/Cargo.toml", "core/Cargo.lock", "core/src/lib.rs",
+             "native/Cargo.toml", "native/Cargo.lock", "native/pyproject.toml",
+             "native/src/lib.rs", "reference.py", "demo.py", "bench.py",
+             "tests/test_contract.py", "tests/test_prediction.py")
+    for kind, title in (("lessons", "Exercises"), ("solutions", "Solutions")):
+        with ZipFile(out / f"Rust-M16-{title}.zip", "w", ZIP_DEFLATED) as z:
+            for f in [ROOT / "LICENSE.md", *(ROOT / "LICENSES").glob("*.txt")]:
+                z.write(f, str(f.relative_to(ROOT)))
+            seen = []
+            def block(m):
+                indent, n, body = m.groups()
+                seen.append(n)
+                if kind == "solutions":
+                    return body
+                stub = {
+                    "1": "expected = []  # TODO 1",
+                    "6": 'let e: Change = todo!("6");',
+                    "7": 'todo!("7");',
+                    "8": 'todo!("8");',
+                }.get(n, f'todo!("{n}")')
+                return indent + stub + "\n"
+            for name in files:
+                src = (base / name).read_text()
+                src = re.sub(r"^( *)(?://|#) BEGIN (\d)\n(.*?)^ *(?://|#) END\n",
+                             block, src, flags=re.M | re.S)
+                z.writestr("orbitlab/" + name, src)
+            assert sorted(seen) == list("123456789")
+            for lang, filename in (("en", "README.md"), ("fr", "README.fr.md")):
+                body = "\n\n".join(texts[lang, n, kind] for n in ("9.1", "9.2"))
+                body = re.sub(r"\{\{download 9\.\d\}\}\n\n.*?\n\n", "", body)
+                z.writestr("orbitlab/" + filename, expand(body) + "\n")

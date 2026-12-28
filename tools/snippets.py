@@ -20,7 +20,7 @@ def code(key):
 
 
 LAB_BASE = "https://apajon.github.io/rust-for-python-developers/"
-LAB_KITS = {"0": "M10", "1": "M10", "2": "M11", "3": "M12", "4": "M13", "5": "M13", "6": "M14", "7": "M14", "8": "M15"}
+LAB_KITS = {"0": "M10", "1": "M10", "2": "M11", "3": "M12", "4": "M13", "5": "M13", "6": "M14", "7": "M14", "8": "M15", "9": "M16"}
 
 
 def lab_url(n):

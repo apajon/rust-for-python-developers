@@ -51,7 +51,7 @@ def render(corr, lang="fr"):
         src=((base / "solutions")/p.parent.name/p.name if corr else p).read_text()
         entries.append((n,title,parse(src)))
     if corr:
-        for root,letter,files in [('robot','A',['Cargo.toml','src/main.rs']),('orbitlab','B',['README.md','core/Cargo.toml','core/src/lib.rs','native/Cargo.toml','native/pyproject.toml','native/src/lib.rs','reference.py','tests/test_contract.py','demo.py'])]:
+        for root,letter,files in [('robot','A',['Cargo.toml','src/main.rs']),('orbitlab','B',['README.md','core/Cargo.toml','core/src/lib.rs','native/Cargo.toml','native/pyproject.toml','native/src/lib.rs','reference.py','tests/test_contract.py','demo.py','tests/test_prediction.py','bench.py'])]:
             for i,f in enumerate(files,1):
                 src=(Path("projects")/root/f).read_text()
                 if lang == "en" and f == "README.md":
@@ -171,7 +171,7 @@ def render(corr, lang="fr"):
                 txt(x,y,n,'b',9);txt(x+38,y,t,'s',10)
                 txt(x+478,y,str(pages.get(n,'')),'b',9,accent,True)
                 if turn:c.linkRect('',n,(x,792-y-3,x+478,792-y+10),relative=0,thickness=0)
-                y+=13.3 if len(part)>32 else 18
+                y+=12.9 if len(part)>32 else 18
             if y>747:print('TOC',y)
             c.showPage()
         for n,title,blocks in entries:

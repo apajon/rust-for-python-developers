@@ -42,6 +42,8 @@ The course assumes you are comfortable with Python. No prior Rust, C++ or ROS ex
 
 ## Final project · OrbitLab
 
+[Start OrbitLab](https://apajon.github.io/rust-for-python-developers/Rust-M16-Exercises.zip) · [Worked solution](https://apajon.github.io/rust-for-python-developers/Rust-M16-Solutions.zip)
+
 A satellite reports whether it is in shadow. Two consecutive samples show darkness. Does that mean two eclipses? How many times does the callback run? Which version does the last line print?
 
 ```python
