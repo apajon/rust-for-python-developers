@@ -29,7 +29,7 @@ def expand(text):
         }[key]
         return f"~~~rust\n{path.read_text().rstrip()}\n~~~"
 
-    text = re.sub(r"^\{\{(starter|validation|answer) ([012]\.\d)\}\}$",
+    text = re.sub(r"^\{\{(starter|validation|answer) ([0123]\.\d)\}\}$",
                   project, text, flags=re.M)
     def insert(match):
         key = match[1]

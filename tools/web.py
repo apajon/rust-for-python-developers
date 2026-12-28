@@ -141,13 +141,14 @@ def build(out, ids, languages, texts):
 <div class="actions"><a class="btn" href="{pre}Course.pdf">Course · PDF ↓</a><a class="btn" href="{pre}Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="{pre}books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Solutions.html#toc">Appendices and solutions →</a></div></section>"""
             )
             lab_url = ("" if root else "../") + "Rust-M8-Labs.zip"
-            lab_text = t("Module 3 · TP hors ligne", "Module 3 · Offline labs")
+            lab_text = t("Module 3 · 47 expériences rustc", "Module 3 · 47 rustc experiments")
             docs += f'<p><a class="btn" href="{lab_url}">{lab_text} · ZIP ↓</a></p>'
             base = "" if root else "../"
             labels = ("Exercices", "Corrigés") if fr else ("Exercises", "Solutions")
             for title, label in zip(("Exercises", "Solutions"), labels):
                 docs += f'<p><a class="btn" href="{base}Rust-M10-{title}.zip">Cargo · 0 + 1 · {label} ↓</a></p>'
                 docs += f'<p><a class="btn" href="{base}Rust-M11-{title}.zip">Cargo · 2 · {label} ↓</a></p>'
+                docs += f'<p><a class="btn" href="{base}Rust-M12-{title}.zip">Cargo · 3 · {label} ↓</a></p>'
             secondary = f'<a class="btn" href="#books">{t("Livres hors ligne", "Offline books")} ↓</a>'
             return page(
                 name,
@@ -183,8 +184,8 @@ def build(out, ids, languages, texts):
                         f'<button id="complete" class="btn primary" aria-pressed="false">{t("Marquer comme terminée", "Mark complete")}</button>'
                         + actions
                     )
-                if n[0] in "012":
-                    milestone = "M11" if n[0] == "2" else "M10"
+                if n[0] in "0123":
+                    milestone = {"2": "M11", "3": "M12"}.get(n[0], "M10")
                     kit = "Exercises" if course else "Solutions"
                     actions += f'<a class="btn" href="../../Rust-{milestone}-{kit}.zip">Cargo · ZIP ↓</a>'
                 prev = (

@@ -58,7 +58,11 @@ def snapshot(root, files):
         row = result[n] = {}
         lab = root / "exercises" / n
         if lab.is_dir():
-            for f in (lab / "src/lib.rs", lab / "tests/validation.rs", root / "answers" / (n + ".rs")):
+            sources = [lab / "src/lib.rs", lab / "tests/validation.rs",
+                       root / "answers" / (n + ".rs")]
+            if n.startswith("3."):
+                sources.append(lab / "diagnostics/experiment.rs")
+            for f in sources:
                 row[str(f.relative_to(root))] = digest(f.read_text(encoding="utf-8"))
         for kind in ("lessons", "solutions"):
             rel = Path(kind) / ("M" + n.split(".")[0]) / (n + ".md")

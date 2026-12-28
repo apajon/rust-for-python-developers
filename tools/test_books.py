@@ -32,6 +32,12 @@ print("All four books and both offline archives passed")
 
 with ZipFile("_site/Rust-M8-Labs.zip") as z:
     assert z.testzip() is None
+    for kit in ("Exercises", "Solutions"):
+        with ZipFile(f"_site/Rust-M12-{kit}.zip") as source:
+            items = [name for name in source.namelist() if name.startswith("3.")]
+            assert sum(name.endswith("/Cargo.toml") for name in items) == 8
+            for name in items:
+                assert z.read(f"M3/{kit}/{name}") == source.read(name)
     programs = {s for s in z.namelist() if s.endswith("/main.rs")}
     assert len(programs) == len(list(Path("examples/M3").glob("*.rs")))
     for lang in ("fr", "en"):
