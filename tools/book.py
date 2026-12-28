@@ -1,8 +1,8 @@
 """Édition locale. Python 3.12 et reportlab 4.4.10."""
 if __package__:
-    from .snippets import expand
+    from .snippets import expand, LAB_BASE
 else:
-    from snippets import expand
+    from snippets import expand, LAB_BASE
 from pathlib import Path
 import os,re,html
 from reportlab.pdfgen import canvas
@@ -101,7 +101,9 @@ def render(corr, lang="fr"):
             def layout(scale):
                 rows=[]
                 for typ,v in blocks:
-                    if typ=='code':
+                    if typ=='body' and v.startswith(LAB_BASE + 'Rust-M'):
+                        rows.append(('link',[v],'s',9.5,15,9))
+                    elif typ=='code':
                         lines=v.rstrip().splitlines()
                         size=min(10.2*scale,449/max(1,max(pm.stringWidth(l,'m',1) for l in lines)))
                         rows.append((typ,lines,'m',size,size*1.36,20))
@@ -139,7 +141,9 @@ def render(corr, lang="fr"):
                             reserve=min(490,gap+sum(len(r[1])*r[4]+r[5] for r in rows[idx+1:])-rows[-1][5])
                     if y+len(ls)*lead+reserve>729: x,y=cont()
                     for line in ls:
-                        txt(x,y+size,line,font,size,accent if typ=='head' else navy)
+                        if typ=='link':
+                            c.linkURL(line,(x,792-y-lead,x+476,792-y),relative=0)
+                        txt(x,y+size,line,font,size,accent if typ in ('head','link') else navy)
                         y+=lead
                     y+=gap
             c.showPage()
@@ -175,7 +179,7 @@ def render(corr, lang="fr"):
             sheet(n,title,blocks,group(n))
         c.save()
     def htmlblocks(b):
-        return ''.join('<'+tag+'>'+esc(v)+'</'+tag+'>' for k,v in b for tag in [{'code':'pre','body':'p','head':'h3'}[k]])
+        return ''.join(f'<p><a href="{esc(v)}">{tr("Télécharger les exercices","Download exercises")} · {esc(v.split("/")[-1])}</a></p>' if k=='body' and v.startswith(LAB_BASE + 'Rust-M') else '<'+tag+'>'+esc(v)+'</'+tag+'>' for k,v in b for tag in [{'code':'pre','body':'p','head':'h3'}[k]])
     h=['<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust • '+label+'</title><style>'+css+'</style><header><small>'+label+'</small><h1>'+heading+'</h1></header>',htmlblocks(intro),'<nav id="toc"><h2>'+contents+'</h2>']
     last=''
     for i,(n,t,b) in enumerate(entries):

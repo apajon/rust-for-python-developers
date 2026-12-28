@@ -5,7 +5,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from . import book
 from .check import assemble
-from .snippets import MARK, FILES
+from .snippets import FILES, LAB_BASE
+import re
 
 
 def export(dest):
@@ -27,6 +28,11 @@ def export(dest):
                 continue
             src, _ = assemble(key)
             add(f"{key}/main.rs", src + "\n")
+        for kit in ("Exercises", "Solutions"):
+            with ZipFile(dest.with_name(f"Rust-M12-{kit}.zip")) as archive:
+                for item in archive.namelist():
+                    if item.startswith("3."):
+                        add(f"{kit}/{item}", archive.read(item))
         for lang in ("fr", "en"):
             fr = lang == "fr"
             base = Path("content") / lang
@@ -50,6 +56,8 @@ def export(dest):
                         "Predict the outcome, compile and run only on success. Each file stands alone. "
                         "Some are meant to fail. The l3.8-2 file includes a sample implementation. Try writing your own first. Run the first example as follows."
                     ) + "</p><pre>rustc --edition=2024 l3.1-1/main.rs -o lab &amp;&amp; ./lab</pre>")
+                kit = "Exercises" if course else "Solutions"
+                parts.append(f'<p>Cargo · {kit}/3.1 … {kit}/3.8</p>')
                 pages = []
                 for p in sorted((base / kind / "M3").glob("*.md")):
                     name = (base / "lessons/M3" / p.name).read_text().splitlines()[0][2:]
@@ -57,15 +65,21 @@ def export(dest):
                     parts.append(f'<p><a href="#n{p.stem}">{title}</a></p>')
                     pages.append(f'<section id="n{p.stem}"><h2>{title}</h2>')
                     raw = p.read_text()
-                    refs = iter(MARK.findall(raw))
+                    refs = iter(re.findall(
+                        r"^\{\{(?:example (\S+)|(?:starter|validation|answer) \d+\.\d+)\}\}$",
+                        raw, re.MULTILINE))
                     if "~~~" in raw:
                         raise ValueError(f"Expected shared blocks in {p}")
                     for typ, text in book.parse(raw):
+                        if text.startswith(LAB_BASE + 'Rust-M'):
+                            pages.append(f'<p><a href="Exercises/{p.stem}/Cargo.toml">Exercises/{p.stem}/Cargo.toml</a></p>')
+                            continue
+                        text = text.replace(f"exercises/{p.stem}", f"Exercises/{p.stem}")
                         tag = {"head":"h3", "body":"p", "code":"pre"}[typ]
                         pages.append(f"<{tag}>{escape(text)}</{tag}>")
                         if typ == "code":
                             k = next(refs)
-                            if FILES[k].suffix == ".rs":
+                            if k and FILES[k].suffix == ".rs":
                                 pages.append(f'<a href="{k}/main.rs">{k}/main.rs</a>')
                     pages.append('<p><a href="#">↑</a></p></section>')
                 add(f"{lang}-{kind}.html", "".join(parts + pages) + "</html>")

@@ -9,6 +9,8 @@
 
 [![Sensor labs](https://img.shields.io/badge/Cargo-8_data_structure_labs-173747?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M11-Exercises.zip)
 
+[![Ownership](https://img.shields.io/badge/Cargo-8_ownership_labs-00685F?style=for-the-badge&logo=rust)](https://apajon.github.io/rust-for-python-developers/Rust-M12-Exercises.zip)
+
 **Available languages** · [English](https://apajon.github.io/rust-for-python-developers/en/) · [French](https://apajon.github.io/rust-for-python-developers/fr/)  |  [All books and solutions](#books) · [Contribute a translation](TRANSLATING.md)
 
 [![Build](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml)
@@ -102,3 +104,11 @@ Expect the first run to fail at a deliberate `todo!()`. Build up from `square` t
 [Module 2 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M11-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M11-Solutions.zip)
 
 Turn a robot trajectory tuple into a named report, then build a registry that keeps the latest valid sample for each sensor. Work through eight independent Cargo projects, each with a compiler experiment. Start in `2.1` with `cargo test --test validation fields`. By `2.8`, you decide how to organize validation, updates and batch processing.
+
+## Follow the owner through each call
+
+[Module 3 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M12-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M12-Solutions.zip)
+
+Predict a compiler diagnostic, reproduce it in isolation and repair it without changing the contract. Trace who owns a buffer, split a mutable slice safely and measure when a guard is dropped. Finish with a text container that lends views and hands back its allocation. In `3.8`, start with `cargo test --test validation view`.
+
+The combined offline Module 3 kit also includes these projects under separate Exercises and Solutions directories alongside the standalone rustc experiments.

@@ -19,6 +19,7 @@ def check(milestone, expected, kit):
                 diagnostic = {
                     "1": ["E0384","E0277","E0308","E0308","E0308","E0004","E0308"],
                     "2": ["E0063","E0596","E0004","E0369","E0277","E0599","E0308","E0004"],
+                    "3": ["E0597","E0382","E0204","E0502","E0499","E0515","E0040","E0502"],
                 }[d.name[0]][int(d.name[-1])-1]
                 result = subprocess.run(['rustc','--edition=2024','--emit=metadata',
                                          'diagnostics/experiment.rs'], cwd=d, capture_output=True, text=True)
@@ -38,6 +39,6 @@ def check(milestone, expected, kit):
 
 
 if __name__ == "__main__":
-    for milestone, count in [("M10", 11), ("M11", 8)]:
+    for milestone, count in [("M10", 11), ("M11", 8), ("M12", 8)]:
         for kit in ("Exercises", "Solutions"):
             check(milestone, count, kit)

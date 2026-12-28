@@ -9,12 +9,15 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from . import book
-from .snippets import expand
+from .snippets import expand, LAB_BASE, LAB_KITS, lab_url
 
 
 COFFEE = "https://buymeacoffee.com/adrienpajon"
 REPO = "https://github.com/apajon/rust-for-python-developers"
 EXTERNAL_LINKS = {COFFEE, REPO, REPO + "/blob/main/LICENSE.md"}
+
+
+EXTERNAL_LINKS.update(lab_url(n) for n in LAB_KITS)
 
 
 def article(text, fr):
@@ -26,6 +29,10 @@ def article(text, fr):
             anchor = f"s{len(toc) + 1}"
             toc.append(f'<a href="#{anchor}">{esc(v)}</a>')
             body.append(f'<h3 id="{anchor}">{esc(v)}</h3>')
+        elif typ == "body" and v.startswith(LAB_BASE + 'Rust-M'):
+            file = v.removeprefix(LAB_BASE)
+            label = "Télécharger les exercices" if fr else "Download exercises"
+            body.append(f'<p><a class="btn" download href="../../{esc(file)}">{label} · {esc(file)} ↓</a></p>')
         elif typ == "body":
             body.append(f"<p>{esc(v)}</p>")
         else:
@@ -141,13 +148,14 @@ def build(out, ids, languages, texts):
 <div class="actions"><a class="btn" href="{pre}Course.pdf">Course · PDF ↓</a><a class="btn" href="{pre}Solutions.pdf">Solutions · PDF ↓</a><a class="btn" href="{pre}books.zip">HTML + PDF · ZIP ↓</a><a class="btn" href="{pre}Solutions.html#toc">Appendices and solutions →</a></div></section>"""
             )
             lab_url = ("" if root else "../") + "Rust-M8-Labs.zip"
-            lab_text = t("Module 3 · TP hors ligne", "Module 3 · Offline labs")
+            lab_text = t("Module 3 · 47 expériences rustc", "Module 3 · 47 rustc experiments")
             docs += f'<p><a class="btn" href="{lab_url}">{lab_text} · ZIP ↓</a></p>'
             base = "" if root else "../"
             labels = ("Exercices", "Corrigés") if fr else ("Exercises", "Solutions")
             for title, label in zip(("Exercises", "Solutions"), labels):
                 docs += f'<p><a class="btn" href="{base}Rust-M10-{title}.zip">Cargo · 0 + 1 · {label} ↓</a></p>'
                 docs += f'<p><a class="btn" href="{base}Rust-M11-{title}.zip">Cargo · 2 · {label} ↓</a></p>'
+                docs += f'<p><a class="btn" href="{base}Rust-M12-{title}.zip">Cargo · 3 · {label} ↓</a></p>'
             secondary = f'<a class="btn" href="#books">{t("Livres hors ligne", "Offline books")} ↓</a>'
             return page(
                 name,
@@ -183,8 +191,8 @@ def build(out, ids, languages, texts):
                         f'<button id="complete" class="btn primary" aria-pressed="false">{t("Marquer comme terminée", "Mark complete")}</button>'
                         + actions
                     )
-                if n[0] in "012":
-                    milestone = "M11" if n[0] == "2" else "M10"
+                if n[0] in LAB_KITS and not course:
+                    milestone = LAB_KITS[n[0]]
                     kit = "Exercises" if course else "Solutions"
                     actions += f'<a class="btn" href="../../Rust-{milestone}-{kit}.zip">Cargo · ZIP ↓</a>'
                 prev = (

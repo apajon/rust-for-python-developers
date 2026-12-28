@@ -5,7 +5,7 @@ from .snippets import ROOT, expand
 
 
 def export(out, texts):
-    for milestone, pattern in [("M10", "[01].?"), ("M11", "2.?")]:
+    for milestone, pattern in [("M10", "[01].?"), ("M11", "2.?"), ("M12", "3.?")]:
         export_module(out, texts, milestone, pattern)
 
 
@@ -24,4 +24,11 @@ def export_module(out, texts, milestone, pattern):
                 if not n.startswith('0.'):
                     z.write(d / 'diagnostics/experiment.rs', n + '/diagnostics/experiment.rs')
                 for lang, filename in [('fr', 'README.fr.md'), ('en', 'README.md')]:
-                    z.writestr(n + '/' + filename, expand(texts[lang, n, kind]) + '\n')
+                    text = texts[lang, n, kind]
+                    if kind == 'lessons':
+                        start = text.index('{{download ')
+                        end = text.index('\n\n', text.index('}}', start) + 4)
+                        here = ('Tu as déjà le projet. Ouvre un terminal dans ce dossier, à côté de Cargo.toml.'
+                                if lang == 'fr' else 'You already have the project. Open a terminal here beside Cargo.toml.')
+                        text = text[:start] + here + text[end:]
+                    z.writestr(n + '/' + filename, expand(text) + '\n')
