@@ -126,3 +126,20 @@ Which operations really need equality? Can one interface serve different sensor 
 Split a registry into modules and test it as an external client. Check an optional Cargo feature and run a local audit. Then connect stateful callbacks to a boolean signal. Predict the full event log before running the seven-event trace in `7.4`.
 
 Each numbered folder is an independent library. Run commands beside its own Cargo.toml. In `6.1`, start with `cargo test --test validation create`. The local audit in `6.4` uses rustfmt and Clippy.
+
+## Build and install a native Python extension
+
+[Module 8 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M15-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M15-Solutions.zip)
+
+Use stable Rust, uv and standard CPython 3.12. Each of the eight folders has its own environment, Rust tests, pytest suite and locked dependencies. The first setup needs network access. The offline books include sources, not a prebuilt toolchain or dependency cache.
+
+From the extracted 8.1 folder on macOS or Linux, run
+
+```sh
+uv sync --locked --no-install-project --python 3.12
+source .venv/bin/activate
+maturin develop --locked
+python -I -c 'import atelier_native as m; print(m.LESSON, m.__file__)'
+```
+
+Complete the Rust stubs. Run `cargo test --locked`, rebuild with `maturin develop --locked` and run `python -I -m pytest -q tests/test_api.py`. Use a fresh environment for every lesson. The final lab builds a release wheel and tests a clean installation.

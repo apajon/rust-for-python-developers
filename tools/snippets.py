@@ -20,7 +20,7 @@ def code(key):
 
 
 LAB_BASE = "https://apajon.github.io/rust-for-python-developers/"
-LAB_KITS = {"0": "M10", "1": "M10", "2": "M11", "3": "M12", "4": "M13", "5": "M13", "6": "M14", "7": "M14"}
+LAB_KITS = {"0": "M10", "1": "M10", "2": "M11", "3": "M12", "4": "M13", "5": "M13", "6": "M14", "7": "M14", "8": "M15"}
 
 
 def lab_url(n):
@@ -31,6 +31,9 @@ def lab_files(d):
     files = [d / "Cargo.toml", d / "Cargo.lock"]
     for folder in ("src", "tests", "diagnostics", "examples"):
         files.extend(sorted((d / folder).rglob("*.rs")))
+    if (d / "pyproject.toml").is_file():
+        files.extend([d / "pyproject.toml", d / "uv.lock", d / "tests/test_api.py"])
+        files.extend(sorted(d.glob("*.py")))
     if (d / "audit.sh").is_file():
         files.append(d / "audit.sh")
     return files
@@ -52,6 +55,9 @@ def expand(text):
     def project(match):
         key, n = match.groups()
         d = ROOT / "exercises" / n
+        if key == "pytest":
+            code = (d / "tests/test_api.py").read_text().rstrip()
+            return f"~~~python\n{code}\n~~~"
         if key != "validation" and (ROOT / "answers" / n).is_dir():
             blocks = []
             for f in sorted((d / "src").glob("*.rs"), key=lambda p: (p.name != "lib.rs", p.name)):
@@ -65,7 +71,7 @@ def expand(text):
         }[key]
         return f"~~~rust\n{path.read_text().rstrip()}\n~~~"
 
-    text = re.sub(r"^\{\{(starter|validation|answer) ([0-7]\.\d)\}\}$",
+    text = re.sub(r"^\{\{(starter|validation|answer|pytest) ([0-8]\.\d)\}\}$",
                   project, text, flags=re.M)
     def insert(match):
         key = match[1]
