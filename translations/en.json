@@ -448,7 +448,7 @@
     "exercises/3.5/diagnostics/experiment.rs": "9d82ebbc448727833f4994bbacd2f5e404813e77e99b26d9df8fc9d3150b4550",
     "exercises/3.5/src/lib.rs": "53a634f2631dc8166798ba62075dec6740af5831cf49183197a0211179d001de",
     "exercises/3.5/tests/validation.rs": "465a9b887704286f4f1b8da7862329ff8608f2d965df5042453d1c3fd195a69e",
-    "lessons/en": "44ee29864479d7e4df05111c2a1b1f7f53cdfb674317ee69e75da7e8e3c9fe27",
+    "lessons/en": "23437ba595e5766cdf53f232c4304d2230e83285341b6edf72c4c7e244865f0c",
     "lessons/examples": {
       "l3.5-1.rs": "51d03bdb2250afff9467a3ac39ab229ea663356f61e8ef886b5b8f2191a7505c",
       "l3.5-2.rs": "707474ec95fa3af6dcee18ecaee1322090aa829f4dfa51d9d3715a003205ca4b",
@@ -456,7 +456,7 @@
       "l3.5-91.sh": "f9f8be4de02b7e9eb4b0c7f16b880b160f0d0f180742a77fed4b33b564228355",
       "l3.5-92.sh": "0a8d164902b6c793e1823310275816fa18f3ab2e936de3007242f37ec3ab545e"
     },
-    "lessons/fr": "ee27cbd063eb8699500ed73e5e57fdb77cb088ba7d9f4d2819a2c296308fc618",
+    "lessons/fr": "5a7367292f4b235912a0cc8e7a9b2217b1eaf1d00af02b295f56c147a4b6cc09",
     "solutions/en": "2263cab2a1d503577f84eeeb3c3f2103791c0613a4e53e8dbadb711fdf46ff47",
     "solutions/examples": {
       "s3.5-1.rs": "096c49c7f022c0cbc8c177756be4412c06eb26a7bb2285ba350fc7219b10f955",
