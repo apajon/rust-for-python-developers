@@ -6,4 +6,8 @@ Predict the result before running each experiment. When a program deliberately f
 ## Running examples
 Unless stated otherwise, experiments are independent. In mixed snippets, put executable statements inside main and define types and functions at module scope. Consecutive snippets may reuse earlier definitions. Compile deliberately incorrect examples separately. Volume II includes the robot and EclipseTracker project files in appendices A and B.
 ## Environment
-The examples target stable Rust, edition 2024, standard CPython 3.12 and PyO3 0.27.2. You can read the entire book offline. Install the toolchain and cache dependencies before trying to build offline. The project tests compare the Python reference with the native implementation. Use the same interpreter for building and testing a Python wheel.
+Use stable Rust, edition 2024, standard CPython 3.12 and PyO3 0.27.2. Reading works offline. Install tools and dependencies before building without a network. Build and test each wheel with the same interpreter.
+## From the ZIP
+Extract everything and open index.html. The first 52 projects live under exercises/ by number. Lessons 9.1 and 9.2 share exercises/orbitlab. Runnable solutions live under solutions/ with matching relative paths. M3.zip adds 47 experiments. The course download links are for online readers.
+## Printing
+Select US Letter, actual size and duplex on the long edge. Start each volume on a right-hand page to preserve the binding margins.
