@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="56" viewBox="0 0 292 56" role="img" aria-labelledby="title">
+  <title id="title">Start the course</title>
+  <rect x=".75" y=".75" width="290.5" height="54.5" rx="10" fill="#00685f" stroke="#32ad9e" stroke-width="1.5"/>
+  <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 18q7-2 13 2 6-4 13-2v19q-7-2-13 2-6-4-13-2zM32 20v19"/>
+    <path d="M249 28h21m-8-8 8 8-8 8"/>
+  </g>
+  <text x="145" y="35" text-anchor="middle" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="20">Start the course</text>
+</svg>

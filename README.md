@@ -5,8 +5,6 @@
 [![HTML book](https://img.shields.io/badge/HTML-Course-173747?style=for-the-badge&logo=html5&logoColor=white)](https://apajon.github.io/rust-for-python-developers/en/Course.html)
 [![Offline books](https://img.shields.io/badge/Offline-Books_%2B_labs-356C97?style=for-the-badge)](#books)
 
-**Available languages** · [English](https://apajon.github.io/rust-for-python-developers/en/) · [French](https://apajon.github.io/rust-for-python-developers/fr/)  |  [All books and solutions](#books) · [Contribute a translation](TRANSLATING.md)
-
 [![Latest release including previews](https://img.shields.io/github/v/release/apajon/rust-for-python-developers?include_prereleases&label=release)](https://github.com/apajon/rust-for-python-developers/releases)
 [![Build](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml)
 [![Rust 2024](https://img.shields.io/badge/Rust-2024-B7461D?logo=rust)](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html)
@@ -16,83 +14,103 @@
 [![CC BY-SA 4.0](https://img.shields.io/badge/CC_BY--SA-4.0-00685F)](LICENSE.md)
 [![MIT](https://img.shields.io/badge/Code-MIT-173747)](LICENSES/MIT.txt)
 
-<img align="right" src="templates/arm.svg" width="29%" alt="Two-joint planar robot arm">
+[![Start the course online](templates/start-course.svg)](https://apajon.github.io/rust-for-python-developers/)
 
-**You can already build the Python version. Which part belongs in Rust, and who should own the data?**
+**Read in [English](https://apajon.github.io/rust-for-python-developers/en/) or [French](https://apajon.github.io/rust-for-python-developers/fr/)** · [Download the books](#books) · [Get the exercises](#exercise-downloads)
 
-Start with the trajectory of a robot arm. Learn to spot an unnecessary copy, read a compiler diagnostic and decide when to borrow a measurement or keep a snapshot. Finish by importing your own Rust class into Python.
+## About the course
 
-The course assumes you are comfortable with Python. No prior Rust, C++ or ROS experience is required.
+<img align="right" src="templates/arm.svg" width="27%" alt="Two-link planar robot arm used in the kinematics workshop">
+
+**Rust for Python Developers is a free, open-source course for experienced Python developers learning Rust, from their first compiled program to a native Python extension.**
+
+The course uses familiar Python concepts to introduce Rust’s type system, ownership model and approach to software design. Each lesson combines explanations and commented examples with exercises, tests and questions. A separate volume contains worked solutions.
+
+You’ll calculate the motion of a robot arm, build a registry of sensor readings and deliver events to Python callbacks. Along the way, you’ll learn how Rust decides which code can compile and how those decisions shape an API.
+
+No previous experience with Rust, C, C++ or robotics is required.
 
 <br clear="right">
 
-## Choose your starting point
+## Course at a glance
 
-| Your goal | Start here |
+| Course feature | Details |
 |---|---|
-| Get started with Rust | [0.1 · Install the toolchain and check your target](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html) |
-| Test a robotics calculation | [1.7 · Check a Jacobian with finite differences](https://apajon.github.io/rust-for-python-developers/en/lessons/1.7.html) |
-| Understand the borrow checker | [3.4 · Explain why a reference cannot preserve a past reading](https://apajon.github.io/rust-for-python-developers/en/lessons/3.4.html) |
-| Build a Python extension | [8.2 · Import a Rust function with PyO3 and Maturin](https://apajon.github.io/rust-for-python-developers/en/lessons/8.2.html) |
+| Curriculum | 54 lessons across 10 modules |
+| Practice | 52 guided projects and a two-part capstone |
+| Ownership lab | 47 additional compiler experiments |
+| Editions | English and French, each with a course book and a solutions volume |
+| Formats | Online reader, offline HTML and printable PDF |
+| Tools | Stable Rust, edition 2024, CPython 3.12, uv, PyO3 and Maturin |
 
-## Final project · OrbitLab
+## Learning objectives
 
-[Start OrbitLab](https://apajon.github.io/rust-for-python-developers/Rust-M16-Exercises.zip) · [Worked solution](https://apajon.github.io/rust-for-python-developers/Rust-M16-Solutions.zip)
+By the end of the course, you should be able to:
 
-A satellite reports whether it is in shadow. Two consecutive samples show darkness. Does that mean two eclipses? How many times does the callback run? Which version does the last line print?
+- Write idiomatic Rust and explain compiler diagnostics about ownership, borrowing and lifetimes.
+- Design reusable APIs with structs, enums, generics and traits.
+- Model missing values and failures explicitly, then test and document a library’s public behavior.
+- Implement synchronous callbacks and reason about the lifetime of each subscription.
+- Expose a Rust library to Python, build a wheel and identify where data is copied.
+- Review handwritten and AI-generated Rust for unnecessary allocations, hidden failure modes and incorrect assumptions about ownership.
 
-```python
-from orbitlab_native import EclipseTracker
+## Prerequisites
 
-orbit = EclipseTracker(False)
-orbit.on_transition(lambda event: print(event.was_in_shadow, event.in_shadow))
+You should be comfortable with Python functions, classes, type annotations, exceptions and collections. Familiarity with unit tests, Git and a terminal will help. Module 0 covers installation and setup on macOS and Linux.
 
-for value in (True, True, False):
-    orbit.observe(value)
+## Curriculum
 
-print(orbit.version)
+### Part I · Rust fundamentals
+
+Start with the compiler and work up to representing a robot’s joints, motion and sensor readings.
+
+| Module | Topics | Practical application |
+|---|---|---|
+| [0 · Environment](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html) | Rustup, Cargo, build profiles and diagnostics | Build and test a first program |
+| [1 · Language fundamentals](https://apajon.github.io/rust-for-python-developers/en/lessons/1.1.html) | Types, functions, control flow and pattern matching | Compute planar robot kinematics |
+| [2 · Data structures](https://apajon.github.io/rust-for-python-developers/en/lessons/2.1.html) | Structs, enums, strings and collections | Store the latest reading per sensor |
+
+### Part II · Memory and software design
+
+Follow a value through a program, then design interfaces that make ownership and failure explicit.
+
+| Module | Topics | Practical application |
+|---|---|---|
+| [3 · Ownership](https://apajon.github.io/rust-for-python-developers/en/lessons/3.1.html) | Moves, borrowing, lifetimes and destruction | Lend a view into a buffer and transfer its contents |
+| [4 · Abstraction](https://apajon.github.io/rust-for-python-developers/en/lessons/4.1.html) | Generics, traits and dispatch | Design a generic versioned container |
+| [5 · Error handling](https://apajon.github.io/rust-for-python-developers/en/lessons/5.1.html) | Option, Result and error propagation | Reject invalid writes while preserving registry state |
+
+### Part III · Libraries and interoperability
+
+Turn individual functions into a tested library and make it available to Python callers.
+
+| Module | Topics | Practical application |
+|---|---|---|
+| [6 · Library design](https://apajon.github.io/rust-for-python-developers/en/lessons/6.1.html) | Modules, visibility, features and tests | Audit a library’s public API |
+| [7 · Events](https://apajon.github.io/rust-for-python-developers/en/lessons/7.1.html) | Closures, captures and synchronous callbacks | Notify subscribers when a signal changes |
+| [8 · Python integration](https://apajon.github.io/rust-for-python-developers/en/lessons/8.1.html) | PyO3, data conversion, the GIL and Maturin | Build and install a native extension |
+
+### Part IV · Capstone project
+
+[9 · OrbitLab](https://apajon.github.io/rust-for-python-developers/en/lessons/9.1.html) brings the earlier modules together. Define a behavioral contract, implement it in Rust and compare the installed extension with a Python reference.
+
+## Teaching approach
+
+Each lesson starts with a concept and a comparison with Python where useful. Read the example, predict the result and test your prediction. Some exercises deliberately trigger a compiler error so you can identify the violated rule before changing the code.
+
+Early labs provide function signatures, expected outputs and progressive hints. Later projects leave more decisions about interfaces, validation and testing to you. Use the matching lesson number in the solutions volume to review your implementation.
+
+### A sample exercise
+
+In [lesson 1.3](https://apajon.github.io/rust-for-python-developers/en/lessons/1.3.html), you implement the distance between two points. The starter project supplies this function in `src/lib.rs`:
+
+```rust
+pub fn distance_2d(x1: f64, y1: f64, x2: f64, y2: f64) -> f64 {
+    todo!()
+}
 ```
 
-In the [final project](https://apajon.github.io/rust-for-python-developers/en/lessons/9.1.html), you define what counts as a revision, then compare a Python implementation and a Rust extension across 62 scenarios. Build the module above [from source](projects/orbitlab/README.md).
-
-<a id="books"></a>
-
-## Books and offline practice
-
-Use [GitHub Releases](https://github.com/apajon/rust-for-python-developers/releases) for a fixed edition with matching labs and SHA-256 checksums. The links below follow the latest changes on main.
-
-Extract the entire ZIP and open `index.html`. Follow 54 lessons through 52 independent labs and one two-part capstone. Keep your work in `exercises/` and compare it with the runnable projects in `solutions/` when ready. The optional `M3.zip` contains 47 ownership experiments.
-
-Read offline without installing anything. Install stable Rust for the labs. Prepare uv, CPython 3.12 and the native dependencies online before attempting the Python modules offline.
-
-Exercises and solutions share lesson numbers across two separate volumes. The PDFs use mirrored margins for double-sided US Letter printing.
-
-| Language | Course | Solutions | Both volumes |
-|---|---|---|---|
-| [English](https://apajon.github.io/rust-for-python-developers/en/) | [PDF](https://apajon.github.io/rust-for-python-developers/en/Course.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/en/Course.html) | [PDF](https://apajon.github.io/rust-for-python-developers/en/Solutions.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/en/Solutions.html) | [Download ZIP](https://apajon.github.io/rust-for-python-developers/en/books.zip) |
-| [French](https://apajon.github.io/rust-for-python-developers/fr/) | [PDF](https://apajon.github.io/rust-for-python-developers/fr/Cours.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/fr/Cours.html) | [PDF](https://apajon.github.io/rust-for-python-developers/fr/Corriges.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/fr/Corriges.html) | [Download ZIP](https://apajon.github.io/rust-for-python-developers/fr/livres.zip) |
-
-**[Module 3 lab kit](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip)** · Unzip and open `M3/index.html`. Of the 47 programs, 14 deliberately fail to compile. Predict the diagnostic before checking the answer key.
-
-## Help translate the course
-
-Pull requests are welcome, from a small correction to the first lesson in a new language. [Start with one lesson](TRANSLATING.md) and tell us which language you’re working on.
-
-## Reuse the material
-
-[Course and illustrations under CC BY-SA 4.0](LICENSE.md) · [Code and examples under MIT](LICENSES/MIT.txt)
-
-## Support the course
-
-If a lesson helped you get unstuck, you can buy Adrien Pajon a coffee or [report a confusing passage](https://github.com/apajon/rust-for-python-developers/issues/new) with the lesson number and language.
-
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=161616)](https://buymeacoffee.com/adrienpajon)
-
-[Contribute](CONTRIBUTING.md) · [Translations](TRANSLATING.md) · [Licensing](LICENSE.md)
-
-## From a failing test to a moving robot
-
-[Download the starter projects](https://apajon.github.io/rust-for-python-developers/Rust-M10-Exercises.zip) or open [exercises](exercises). Each folder is an independent Rust 2024 package. No external crates are needed. The archive includes English and French lesson notes.
+The distance from (1, 2) to (4, 6) should be 5. Two identical points should give 0. From the root of the extracted [starter kit](https://apajon.github.io/rust-for-python-developers/Rust-M10-Exercises.zip), run:
 
 ```sh
 cd 1.3
@@ -100,49 +118,91 @@ cargo check --tests
 cargo test --test validation distance -- --exact
 ```
 
-Expect the first run to fail at a deliberate `todo!()`. Build up from `square` to the distance between two points. By lesson 1.7 you will check a robot Jacobian against numerical derivatives. Compare your work with the [separate solution kit](https://apajon.github.io/rust-for-python-developers/Rust-M10-Solutions.zip) in a different directory.
+The starter compiles. The test fails when it reaches `todo!()`. Implement `square`, `norm_2d` and `distance_2d`, then rerun the same test.
 
-## Build a sensor registry
+## Capstone project · OrbitLab
 
-[Module 2 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M11-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M11-Solutions.zip)
+A satellite reports once per second whether it is in shadow. A monitoring application needs every observation to confirm that the sensor is still reporting. An eclipse counter only needs to know when the satellite enters shadow. Counting every positive reading would count a single eclipse many times.
 
-Turn a robot trajectory tuple into a named report, then build a registry that keeps the latest valid sample for each sensor. Work through eight independent Cargo projects, each with a compiler experiment. Start in `2.1` with `cargo test --test validation fields`. By `2.8`, you decide how to organize validation, updates and batch processing.
+OrbitLab lets both clients use the same stream of simulated observations. The project separates three responsibilities:
 
-## Follow the owner through each call
+- **Rust core** stores the current value, tracks revisions and timestamps, and records transitions.
+- **Python extension** exposes the tracker, translates errors and manages callbacks.
+- **Python reference** provides an independent implementation for comparing behavior.
 
-[Module 3 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M12-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M12-Solutions.zip)
+### Using the completed extension
 
-Predict a compiler diagnostic, reproduce it in isolation and repair it without changing the contract. Trace who owns a buffer, split a mutable slice safely and measure when a guard is dropped. Finish with a text container that lends views and hands back its allocation. In `3.8`, start with `cargo test --test validation view`.
+After building the native package in [lesson 9.2](https://apajon.github.io/rust-for-python-developers/en/lessons/9.2.html), run this example in its Python environment:
 
-The combined offline Module 3 kit (M3.zip) also includes these projects under separate Exercises and Solutions directories alongside the standalone rustc experiments.
+```python
+from orbitlab_native import EclipseTracker
 
-## Design a generic API and protect its state
+tracker = EclipseTracker(False)
+tracker.on_sample(lambda event: print("Sample", event.in_shadow))
+tracker.on_ingress(lambda event: print("Entered shadow"))
+tracker.on_egress(lambda event: print("Returned to sunlight"))
 
-[Modules 4 and 5 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M13-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M13-Solutions.zip)
+for in_shadow in (True, True, False):
+    tracker.observe(in_shadow)
 
-Which operations really need equality? Can one interface serve different sensor types? What remains in a registry after an update fails? Explore these questions in nine Cargo projects. Start in `4.1` with `cargo test --test validation boolean`. In `5.4`, try to break a registry that reports the right error while quietly changing its contents.
-
-## Publish an API and deliver synchronous events
-
-[Modules 6 and 7 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M14-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M14-Solutions.zip)
-
-Split a registry into modules and test it as an external client. Check an optional Cargo feature and run a local audit. Then connect stateful callbacks to a boolean signal. Predict the full event log before running the seven-event trace in `7.4`.
-
-Each numbered folder is an independent library. Run commands beside its own Cargo.toml. In `6.1`, start with `cargo test --test validation create`. The local audit in `6.4` uses rustfmt and Clippy.
-
-## Build and install a native Python extension
-
-[Module 8 exercises](https://apajon.github.io/rust-for-python-developers/Rust-M15-Exercises.zip) · [Worked solutions](https://apajon.github.io/rust-for-python-developers/Rust-M15-Solutions.zip)
-
-Use stable Rust, uv and standard CPython 3.12. Each of the eight folders has its own environment, Rust tests, pytest suite and locked dependencies. The first setup needs network access. The offline books include sources, not a prebuilt toolchain or dependency cache.
-
-From the extracted 8.1 folder on macOS or Linux, run
-
-```sh
-uv sync --locked --no-install-project --python 3.12
-source .venv/bin/activate
-maturin develop --locked
-python -I -c 'import atelier_native as m; print(m.LESSON, m.__file__)'
+print("Revision", tracker.version)
+tracker.clear()
 ```
 
-Complete the Rust stubs. Run `cargo test --locked`, rebuild with `maturin develop --locked` and run `python -I -m pytest -q tests/test_api.py`. Use a fresh environment for every lesson. The final lab builds a release wheel and tests a clean installation.
+The three observations produce three sample notifications, one entry and one exit. The final revision is **2** because the repeated observation leaves the state unchanged.
+
+You build a Rust library, package it as an installable Python wheel and run a demonstration script and benchmarks. Rust and Python tests cover error handling, callback behavior and the agreement between both implementations across 62 scenarios.
+
+[Start OrbitLab](https://apajon.github.io/rust-for-python-developers/en/lessons/9.1.html) · [Starter project](https://apajon.github.io/rust-for-python-developers/Rust-M16-Exercises.zip) · [Worked solution](https://apajon.github.io/rust-for-python-developers/Rust-M16-Solutions.zip)
+
+<a id="books"></a>
+
+## Books and offline access
+
+Extract the ZIP for your language and open `index.html`. Both volumes, the starter projects and the runnable solutions are included. Work in `exercises/` and keep `solutions/` for review.
+
+The links below follow the current course. Find earlier editions on [GitHub Releases](https://github.com/apajon/rust-for-python-developers/releases) with matching projects and SHA-256 checksums.
+
+| Language | Course | Solutions | Both volumes |
+|---|---|---|---|
+| [English](https://apajon.github.io/rust-for-python-developers/en/) | [PDF](https://apajon.github.io/rust-for-python-developers/en/Course.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/en/Course.html) | [PDF](https://apajon.github.io/rust-for-python-developers/en/Solutions.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/en/Solutions.html) | [Download ZIP](https://apajon.github.io/rust-for-python-developers/en/books.zip) |
+| [French](https://apajon.github.io/rust-for-python-developers/fr/) | [PDF](https://apajon.github.io/rust-for-python-developers/fr/Cours.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/fr/Cours.html) | [PDF](https://apajon.github.io/rust-for-python-developers/fr/Corriges.pdf) · [HTML](https://apajon.github.io/rust-for-python-developers/fr/Corriges.html) | [Download ZIP](https://apajon.github.io/rust-for-python-developers/fr/livres.zip) |
+
+Reading works offline. Install the toolchain and fetch dependencies before working without a network connection. For printing, use US Letter at actual size, double-sided with long-edge binding. Start each volume on a separate sheet.
+
+## Exercise downloads
+
+Download a pair of ZIPs to work through individual modules. Extract each into its own directory to keep your work separate from the solutions.
+
+| Modules | Content | Starter projects | Worked solutions |
+|---|---|---|---|
+| 0 and 1 | Environment and fundamentals | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M10-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M10-Solutions.zip) |
+| 2 | Data structures | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M11-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M11-Solutions.zip) |
+| 3 | Ownership and borrowing | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M12-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M12-Solutions.zip) |
+| 4 and 5 | Abstraction and errors | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M13-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M13-Solutions.zip) |
+| 6 and 7 | Libraries and callbacks | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M14-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M14-Solutions.zip) |
+| 8 | Python integration | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M15-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M15-Solutions.zip) |
+| 9 | OrbitLab | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M16-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M16-Solutions.zip) |
+
+The [additional ownership kit](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip) includes 47 standalone Rust programs. Fourteen deliberately fail to compile. Open `M3/index.html` and predict each diagnostic before checking the answer.
+
+## Contributing and translations
+
+Corrections, exercise improvements and technical reviews are welcome. To [report a problem](https://github.com/apajon/rust-for-python-developers/issues/new), include the lesson number, language and the first point where the instructions became unclear.
+
+The course is available in English and French. To contribute another language, start with a pull request for one lesson.
+
+[Contribution guidelines](CONTRIBUTING.md) · [Translation guidelines](TRANSLATING.md)
+
+## License
+
+- Course material and illustrations are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
+- Code examples and software are licensed under [MIT](LICENSES/MIT.txt).
+
+See [licensing and attribution](LICENSE.md) for details.
+
+## Support the course
+
+If you use the course and would like to support its continued development, you can contribute through Buy Me a Coffee.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=161616)](https://buymeacoffee.com/adrienpajon)
