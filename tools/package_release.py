@@ -37,6 +37,10 @@ def archive(path, files):
 
 def build(tag, repo, output):
     import book
+    import tomllib
+    from snippets import NO_KIT
+    ids = tomllib.loads((ROOT / "curriculum/lessons.toml").read_text())["lessons"]
+    download_count = len(set(ids) - NO_KIT)
     import pymupdf
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise ValueError(repo)
@@ -65,12 +69,12 @@ def build(tag, repo, output):
                     key = f"Rust-V2-{volume}.{ext}"
                     data = files[key] = (Path(tmp) / key).read_bytes()
                     if ext == "html":
-                        if data.count(exercise_url.encode()) != (0 if corr else 54):
+                        if data.count(exercise_url.encode()) != (0 if corr else download_count):
                             raise ValueError(key)
                     else:
                         with pymupdf.open(stream=data, filetype="pdf") as pdf:
                             urls = [link["uri"] for page in pdf for link in page.get_links() if "uri" in link]
-                            if urls != ([exercise_url] * (0 if corr else 54)):
+                            if urls != ([exercise_url] * (0 if corr else download_count)):
                                 raise ValueError(key)
                         (output / f"{version}-{volume}-{lang.upper()}.pdf").write_bytes(data)
             archive(output / f"{version}-Books-{lang.upper()}.zip", files)

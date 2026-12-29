@@ -8,6 +8,6 @@ Unless stated otherwise, experiments are independent. In mixed snippets, put exe
 ## Environment
 Use stable Rust, edition 2024, standard CPython 3.12 and PyO3 0.27.2. Reading works offline. Install tools and dependencies before building without a network. Build and test each wheel with the same interpreter.
 ## From the ZIP
-Extract everything and open index.html. The first 52 projects live under exercises/ by number. Lessons 9.1 and 9.2 share exercises/orbitlab. Runnable solutions live under solutions/ with matching relative paths. M3.zip adds 47 experiments. The course download links are for online readers.
+Extract everything and open index.html. Lessons 0.0 and 0.5 need no downloads. Projects 0.1 through 0.4 are optional. The 52 numbered projects live under exercises/ by number. Lessons 9.1 and 9.2 share exercises/orbitlab. Runnable solutions live under solutions/ with matching relative paths. M3.zip adds 47 experiments. The course download links are for online readers.
 ## Printing
 Select US Letter, actual size and duplex on the long edge. Start each volume on a right-hand page to preserve the binding margins.

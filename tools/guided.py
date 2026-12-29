@@ -27,6 +27,9 @@ def export_module(out, texts, milestone, pattern):
                         end = text.index('\n\n', text.index('}}', start) + 4)
                         here = ('Tu as déjà le projet. Ouvre un terminal dans ce dossier, à côté de Cargo.toml.'
                                 if lang == 'fr' else 'You already have the project. Open a terminal here beside Cargo.toml.')
+                        if n.startswith("0."):
+                            here = ("Pour le complément uniquement, ouvre src/lib.rs dans ce dossier extrait."
+                                    if lang == "fr" else "For the optional lab only, open src/lib.rs in this extracted folder.")
                         text = text[:start] + here + text[end:]
                     z.writestr(n + '/' + filename, expand(text) + '\n')
 

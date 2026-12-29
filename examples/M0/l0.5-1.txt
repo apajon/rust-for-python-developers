@@ -1,0 +1,7 @@
+my_project/
+    Cargo.toml
+    Cargo.lock
+    src/
+        main.rs
+        lib.rs
+        sensor.rs

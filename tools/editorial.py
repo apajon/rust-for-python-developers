@@ -34,6 +34,9 @@ def analyze(text, expected, path):
                  and [h for h in names if h in expected] == expected)
     else:
         valid = names[-4:] == expected and all(names.count(h) == 1 for h in expected)
+    if path.parent.name == "M0":
+        # Narrative lessons have their own sequence of experiments and debriefs.
+        valid = len(names) >= 3 and len(set(names)) == len(names)
     if not valid:
         raise ValueError(f"{path}: check sections {names}")
     if any(not body.strip() for body in sections[2::2]):

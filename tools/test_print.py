@@ -2,14 +2,14 @@
 from pathlib import Path
 import tomllib
 import pymupdf
-from snippets import lab_url
+from snippets import lab_url, NO_KIT
 
 ids = tomllib.loads(Path("curriculum/lessons.toml").read_text())["lessons"]
 for name in ("Cours", "Course", "Corriges", "Solutions"):
     with pymupdf.open(f"editions/Rust-V2-{name}.pdf") as doc:
         links = []
         toc = doc.get_toc()
-        assert [row[1].split()[0] for row in toc[2:56]] == ids
+        assert [row[1].split()[0] for row in toc[2:2+len(ids)]] == ids
         assert [(int(x["page"]) if isinstance(x["page"], str) else x["page"]+1) for p in (doc[2], doc[3]) for x in p.get_links()] == [
             r[2] for r in toc[2:]]
         for page in doc:
@@ -30,5 +30,5 @@ for name in ("Cours", "Course", "Corriges", "Solutions"):
             assert len(body) >= 4, (name, num)
             if num > 4:
                 assert "Bold" not in body[-1]["font"], (name,num)
-        assert links == ([lab_url(n) for n in ids] if name in ("Cours", "Course") else [])
+        assert links == ([lab_url(n) for n in ids if n not in NO_KIT] if name in ("Cours", "Course") else [])
         print(name, len(doc), "pages verified")

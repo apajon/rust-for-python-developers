@@ -7,10 +7,10 @@
 
 [![Latest release including previews](https://img.shields.io/github/v/release/apajon/rust-for-python-developers?include_prereleases&label=release)](https://github.com/apajon/rust-for-python-developers/releases)
 [![Build](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml)
-[![Rust 2024](https://img.shields.io/badge/Rust-2024-B7461D?logo=rust)](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html)
+[![Rust 2024](https://img.shields.io/badge/Rust-2024-B7461D?logo=rust)](https://apajon.github.io/rust-for-python-developers/en/lessons/0.0.html)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-356C97?logo=python&logoColor=white)](https://apajon.github.io/rust-for-python-developers/en/lessons/8.1.html)
 [![PyO3 + Maturin](https://img.shields.io/badge/PyO3-Maturin-00685F)](https://apajon.github.io/rust-for-python-developers/en/lessons/8.2.html)
-[![EN / FR](https://img.shields.io/badge/54_lessons-EN_%2F_FR-173747)](https://apajon.github.io/rust-for-python-developers/en/)
+[![EN / FR](https://img.shields.io/badge/56_lessons-EN_%2F_FR-173747)](https://apajon.github.io/rust-for-python-developers/en/)
 [![CC BY-SA 4.0](https://img.shields.io/badge/CC_BY--SA-4.0-00685F)](LICENSE.md)
 [![MIT](https://img.shields.io/badge/Code-MIT-173747)](LICENSES/MIT.txt)
 
@@ -36,7 +36,7 @@ No previous experience with Rust, C, C++ or robotics is required.
 
 | Course feature | Details |
 |---|---|
-| Curriculum | 54 lessons across 10 modules |
+| Curriculum | 56 lessons across 10 modules |
 | Practice | 52 guided projects and a two-part capstone |
 | Ownership lab | 47 additional compiler experiments |
 | Editions | English and French, each with a course book and a solutions volume |
@@ -66,7 +66,7 @@ Start with the compiler and work up to representing a robot’s joints, motion a
 
 | Module | Topics | Practical application |
 |---|---|---|
-| [0 · Environment](https://apajon.github.io/rust-for-python-developers/en/lessons/0.1.html) | Rustup, Cargo, build profiles and diagnostics | Build and test a first program |
+| [0 · Environment](https://apajon.github.io/rust-for-python-developers/en/lessons/0.0.html) | Rustup, Cargo, build profiles and diagnostics | Build and test a first program |
 | [1 · Language fundamentals](https://apajon.github.io/rust-for-python-developers/en/lessons/1.1.html) | Types, functions, control flow and pattern matching | Compute planar robot kinematics |
 | [2 · Data structures](https://apajon.github.io/rust-for-python-developers/en/lessons/2.1.html) | Structs, enums, strings and collections | Store the latest reading per sensor |
 

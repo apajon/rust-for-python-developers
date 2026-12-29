@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from .book import BOOKS, css
-from .snippets import LAB_KITS
+from .snippets import LAB_KITS, NO_KIT
 
 
 def include(z, out, ids, lang):
@@ -31,6 +31,9 @@ def include(z, out, ids, lang):
     for n in ids:
         title = (Path("content") / lang / "lessons" / ("M" + n[0]) / (n + ".md")).read_text().splitlines()[0][2:]
         d = n if n[0] != "9" else "orbitlab"
+        if n in NO_KIT:
+            rows.append(f'<li><a href="Rust-V2-{course}.html#l{n}">{n} · {escape(title)}</a></li>')
+            continue
         rows.append(f'<li><a href="Rust-V2-{course}.html#l{n}">{n} · {escape(title)}</a>'
                     f'<br><code>exercises/{d}/</code></li>')
     start = t("Rust pour développeurs Python", "Rust for Python Developers")

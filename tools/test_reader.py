@@ -25,7 +25,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Site) as server, sync_playwright() as
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(url)
     expect(page.locator("html")).to_have_attribute("lang", "en")
-    expect(page.locator("#resume")).to_have_attribute("href", "en/lessons/0.1.html")
+    expect(page.locator("#resume")).to_have_attribute("href", "en/lessons/0.0.html")
     page.click("a[hreflang=fr]")
     expect(page).to_have_url(url + "fr/index.html")
     page.close()
@@ -60,7 +60,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Site) as server, sync_playwright() as
     page.goto(url)
     expect(page.locator("html")).to_have_attribute("lang", "en")
     expect(page.locator("html")).to_have_attribute("data-theme", theme)
-    expect(page.locator("#count")).to_contain_text("1 / 54")
+    expect(page.locator("#count")).to_contain_text("1 / 56")
     page.click("#resume")
     expect(page).to_have_url(url + "en/lessons/2.2.html")
     for w in [320, 390, 768, 1024, 1440]:
