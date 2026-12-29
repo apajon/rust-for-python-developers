@@ -1,0 +1,10 @@
+src/lib.rs
+    pub mod sensor;
+
+src/sensor.rs
+    pub fn read_mm() -> i32 { 1250 }
+
+src/main.rs
+    fn main() {
+        println!("{} mm", sonde::sensor::read_mm());
+    }

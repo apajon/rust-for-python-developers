@@ -1,9 +1,5 @@
-cd ~/rust_training/sonde
-cargo build
-cargo build --release
-
-# Pause: A -> B (src/main.rs)
-cargo check
-./target/debug/sonde
 cargo run
-./target/release/sonde
+./target/debug/hello_rust
+./target/release/hello_rust
+cargo run --release
+./target/release/hello_rust

@@ -9,7 +9,7 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from . import book
-from .snippets import expand, LAB_BASE, LAB_KITS, lab_url
+from .snippets import expand, LAB_BASE, LAB_KITS, lab_url, NO_KIT
 
 
 COFFEE = "https://buymeacoffee.com/adrienpajon"
@@ -26,7 +26,9 @@ def article(text, fr):
     body = []
     toc = []
     for typ, v in book.parse(text):
-        if typ == "head":
+        if typ == "table":
+            body.append(book.table_html(v))
+        elif typ == "head":
             anchor = f"s{len(toc) + 1}"
             toc.append(f'<a href="#{anchor}">{esc(v)}</a>')
             body.append(f'<h3 id="{anchor}">{esc(v)}</h3>')
@@ -49,6 +51,8 @@ def article(text, fr):
 def build(out, ids, languages, texts):
     for file in ("site.css", "reader.js", "language.js", "arm.svg"):
         shutil.copyfile(Path("templates") / file, out / file)
+    with (out / "site.css").open("a") as style:
+        style.write("\n" + book.table_css)
     for lang in languages:
         fr = lang == "fr"
 
@@ -67,7 +71,7 @@ def build(out, ids, languages, texts):
                 id=n,
                 title=titles[n],
                 module=modules[int(n.split(".")[0])],
-                text=" ".join(v for _, v in book.parse(texts[lang, n, "lessons"])),
+                text=" ".join(" ".join(cell for row in v for cell in row) if k == "table" else v for k, v in book.parse(texts[lang, n, "lessons"])),
             )
             for n in visible
         ]
@@ -198,7 +202,7 @@ def build(out, ids, languages, texts):
                         f'<button id="complete" class="btn primary" aria-pressed="false">{t("Marquer comme terminée", "Mark complete")}</button>'
                         + actions
                     )
-                if n[0] in LAB_KITS and not course:
+                if n[0] in LAB_KITS and n not in NO_KIT and not course:
                     milestone = LAB_KITS[n[0]]
                     kit = "Exercises" if course else "Solutions"
                     actions += f'<a class="btn" href="../../Rust-{milestone}-{kit}.zip">Cargo · ZIP ↓</a>'

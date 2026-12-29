@@ -29,10 +29,39 @@ def parse(src):
             if lang is None: lang=line[3:]; lines=[]
             else: blocks.append(('code','\n'.join(lines))); lang=None
         elif lang is not None: lines.append(line)
+        elif line.startswith("|") and line.endswith("|"):
+            cells = [cell.strip() for cell in line[1:-1].split("|")]
+            if all(re.fullmatch(r"-+", cell) for cell in cells):
+                continue
+            if not blocks or blocks[-1][0] != "table":
+                blocks.append(("table", []))
+            table = blocks[-1][1]
+            if table and len(cells) != len(table[0]):
+                raise ValueError(line)
+            table.append(cells)
         elif line.startswith('## '): blocks.append(('head',line[3:]))
         elif line and not line.startswith('# '): blocks.append(('body',line))
     assert lang is None
     return blocks
+
+
+
+def table_html(rows):
+    def row(items, tag):
+        return "<tr>" + "".join(f"<{tag}>{esc(cell)}</{tag}>" for cell in items) + "</tr>"
+    return ('<div class="course-table"><table><thead>' + row(rows[0], "th")
+            + "</thead><tbody>" + "".join(row(cells, "td") for cells in rows[1:])
+            + "</tbody></table></div>")
+
+
+table_css = """.course-table{overflow:auto;margin:1.25em 0;max-width:100%}
+.course-table table{border-collapse:collapse;width:100%;font:normal .92em/1.5 system-ui}
+.course-table :is(td,th){padding:.52em .8em;text-align:left;vertical-align:top;border:1px solid #80969a70}
+.course-table th{background:#00685f;color:#fff}
+.course-table tr:nth-child(even){background:#78969815}"""
+css += table_css
+
+
 def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
     def download(original):
         return exercise_url or original
@@ -107,6 +136,14 @@ def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
                 for typ,v in blocks:
                     if typ=='body' and v.startswith(LAB_BASE + 'Rust-M'):
                         rows.append(('link',[v],'s',9.5,15,9))
+                    elif typ == "table":
+                        width = 478 / len(v[0])
+                        lines = []
+                        for i, cells in enumerate(v):
+                            split = [simpleSplit(cell, 'b' if i == 0 else 's', 9.5, width-14) for cell in cells]
+                            for j in range(max(map(len, split))):
+                                lines.append((i, [col[j] if j < len(col) else '' for col in split]))
+                        rows.append((typ, lines, 's', 9.5, 17, 12))
                     elif typ=='code':
                         lines=v.rstrip().splitlines()
                         size=min(10.2*scale,449/max(1,max(pm.stringWidth(l,'m',1) for l in lines)))
@@ -124,7 +161,19 @@ def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
                     subtitle = t + tr('   /   suite','   /   continued')
                     txt(xx,78,subtitle,'b',min(13,470/pm.stringWidth(subtitle,'b',1)))
                     return xx,95
-                if typ=='code':
+                if typ == "table":
+                    height = len(ls) * lead
+                    if height > 610:
+                        raise ValueError("Table too long for one page")
+                    if y + height > 729:
+                        x,y = cont()
+                    for i, cells in ls:
+                        box(x,y,478,lead,accent if i == 0 else ('#edf2f3' if i%2 else '#f7f9f9'))
+                        for j, cell in enumerate(cells):
+                            txt(x+7+j*478/len(cells),y+12,cell,'b' if i == 0 else 's',size,'#ffffff' if i == 0 else navy)
+                        y += lead
+                    y += gap
+                elif typ=='code':
                     while ls:
                         cap=int((724-y-20)/lead)
                         if cap<min(14,len(ls)): x,y=cont();continue
@@ -141,7 +190,7 @@ def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
                     if typ=='head' and idx+1<len(rows):
                         follow=rows[idx+1]
                         reserve=gap+min(14,len(follow[1]))*follow[4]+(20 if follow[0]=='code' else 0)
-                        if ls[0] in ('Travail pratique','Étude de cas','Practice','Case study'):
+                        if ls[0].startswith(('Complément ', 'Optional practice ', 'Bilan du module', 'Wrapping up')) or ls[0] in ('Travail pratique','Étude de cas','Practice','Case study'):
                             reserve=min(490,gap+sum(len(r[1])*r[4]+r[5] for r in rows[idx+1:])-rows[-1][5])
                     if y+len(ls)*lead+reserve>729: x,y=cont()
                     for line in ls:
@@ -168,7 +217,7 @@ def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
         txt(82,690,tr('2e édition    •    Rust 2024     •     CPython 3.12     •     Volume ','Second edition    •    Rust 2024     •     CPython 3.12     •     Volume ')+('II' if corr else 'I'),'s',11,accent)
         c.showPage()
         sheet('intro',tr('Mode de lecture','How to use this book'),intro,tr('Avant de commencer','Getting started'))
-        for j,part in enumerate([entries[:27],entries[27:]]):
+        for j,part in enumerate([entries[:28],entries[28:]]):
             x=start('toc' if not j else None,contents+'   /   '+str(j+1))
             y=67; last=''
             for n,t,_ in part:
@@ -177,7 +226,7 @@ def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
                 txt(x,y,n,'b',9);txt(x+38,y,t,'s',10)
                 txt(x+478,y,str(pages.get(n,'')),'b',9,accent,True)
                 if turn:c.linkRect('',n,(x,792-y-3,x+478,792-y+10),relative=0,thickness=0)
-                y+=12.9 if len(part)>32 else 18
+                y+=12.5 if len(part)>32 else 18
             if y>747:print('TOC',y)
             c.showPage()
         for n,title,blocks in entries:
@@ -185,7 +234,7 @@ def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
             sheet(n,title,blocks,group(n))
         c.save()
     def htmlblocks(b):
-        return ''.join(f'<p><a href="{esc(download(v))}">{tr("Télécharger les exercices","Download exercises")} · {esc(download(v).split("/")[-1])}</a></p>' if k=='body' and v.startswith(LAB_BASE + 'Rust-M') else '<'+tag+'>'+esc(v)+'</'+tag+'>' for k,v in b for tag in [{'code':'pre','body':'p','head':'h3'}[k]])
+        return ''.join(table_html(v) if k=='table' else f'<p><a href="{esc(download(v))}">{tr("Télécharger les exercices","Download exercises")} · {esc(download(v).split("/")[-1])}</a></p>' if k=='body' and v.startswith(LAB_BASE + 'Rust-M') else '<'+tag+'>'+esc(v)+'</'+tag+'>' for k,v in b for tag in [{'code':'pre','body':'p','head':'h3','table':'div'}[k]])
     h=['<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust • '+label+'</title><style>'+css+'</style><header><small>'+label+'</small><h1>'+heading+'</h1></header>',htmlblocks(intro),'<nav id="toc"><h2>'+contents+'</h2>']
     last=''
     for i,(n,t,b) in enumerate(entries):
