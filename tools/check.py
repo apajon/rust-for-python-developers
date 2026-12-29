@@ -114,10 +114,12 @@ def assemble(key):
     if key == "l0.2-4":
         prefix = "mod sensor {\n" + code("l0.2-3") + "\n}"
         text = text.replace("mod sensor;", "")
+    if key == "l1.7-10":
+        prefix = "mod lab_1_7 {\n" + (ROOT / "answers/1.7.rs").read_text() + "\n}"
     if key == "l1.7-2":
         prefix = (ROOT / "projects/robot/src/main.rs").read_text().split("fn main(")[
             0
-        ] + "const LINK_LENGTHS:[f64;2]=LENGTHS;"
+        ]
     if key == "l3.8-2":
         prefix = (
             code("s3.8-1").split("fn main(")[0]
@@ -192,6 +194,14 @@ def check(key, folder):
             return
     elif result.returncode == 0:
         run = sp.run([exe], check=False, capture_output=True, text=True, timeout=10)
+        if key == "l1.7-10":
+            assert run.stdout.splitlines()[-1] == "4.1158 m, singular=2, clamped=1"
+        if key == "l1.3-11":
+            assert run.returncode == 101 and "overflow" in run.stderr, run
+            assert "Some" not in run.stdout and "(4, true)" in run.stdout
+            sp.run(["rustc", "--edition=2024", "-O", path, "-o", exe], check=True)
+            assert sp.check_output([exe], text=True).rstrip().endswith("ordinary    4")
+            return
         if key == "l0.4-2":
             if run.returncode == 101 and "one_meter ... FAILED" in run.stdout:
                 return

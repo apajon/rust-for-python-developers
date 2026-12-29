@@ -10,6 +10,7 @@ fn sum_even(max:u32)->u64 {
     s
 }
 fn steps_to_target(target:f64,step:f64)->u32 {
+    assert!(target.is_finite() && step.is_finite() && step > 0.0);
     let mut x = 0.0;
     let mut n = 0;
     loop {
@@ -17,6 +18,7 @@ fn steps_to_target(target:f64,step:f64)->u32 {
         let next = x + step;
         assert!(next > x, "aucune progression");
         x = next;
+        assert!(n < u32::MAX);
         n += 1;
     }
 }
