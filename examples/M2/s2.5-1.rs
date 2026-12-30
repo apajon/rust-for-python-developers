@@ -4,6 +4,6 @@ fn main() {
     assert_eq!((label.len(),label.chars().count()),(3,2));
     assert_eq!(label.get(0..2),None);
     assert_eq!(clean("  axe  "),"axe");
-    let id=format!("capteur/{}",clean(&label));
+    let id=format!("sensor/{}",clean(&label));
     println!("{id}");
 }

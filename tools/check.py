@@ -114,6 +114,8 @@ def assemble(key):
     if key == "l0.2-4":
         prefix = "mod sensor {\n" + code("l0.2-3") + "\n}"
         text = text.replace("mod sensor;", "")
+    if key in {"l2.8-10", "s2.8-10"}:
+        prefix = "mod lab_2_8 {\n" + (ROOT / "answers/2.8.rs").read_text() + "\n}"
     if key == "l1.7-10":
         prefix = "mod lab_1_7 {\n" + (ROOT / "answers/1.7.rs").read_text() + "\n}"
     if key == "l1.7-2":
