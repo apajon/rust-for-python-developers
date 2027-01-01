@@ -40,7 +40,7 @@ def orbitlab(out, texts):
     files = ("core/Cargo.toml", "core/Cargo.lock", "core/src/lib.rs",
              "native/Cargo.toml", "native/Cargo.lock", "native/pyproject.toml",
              "native/src/lib.rs", "reference.py", "demo.py", "bench.py",
-             "tests/test_contract.py", "tests/test_prediction.py")
+             "tests/test_contract.py", "tests/test_prediction.py", "replay.py")
     for kind, title in (("lessons", "Exercises"), ("solutions", "Solutions")):
         with ZipFile(out / f"Rust-M16-{title}.zip", "w", ZIP_DEFLATED) as z:
             for f in [ROOT / "LICENSE.md", *(ROOT / "LICENSES").glob("*.txt")]:

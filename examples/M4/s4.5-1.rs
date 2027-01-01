@@ -14,6 +14,9 @@ mod state {
 }
 fn main() {
     let mut s=state::SampleSlot::new(false);
-    for v in [true,true,false] { s.set(v); }
-    assert_eq!((*s.get(),s.version()),(false,2));
+    assert_eq!(s.version(), 0);
+    for (value, expected) in [(true, 1), (true, 1), (false, 2)] {
+        s.set(value);
+        assert_eq!((*s.get(), s.version()), (value, expected));
+    }
 }

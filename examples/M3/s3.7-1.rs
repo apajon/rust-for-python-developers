@@ -1,10 +1,10 @@
 fn main() {
-    let a=Trace("a");
     {
-        let b=Trace("b");
-        let c=b;
+        let _a = Trace("a");
+        let b = Trace("b");
+        let c = b;
         drop(c);
         println!("marqueur");
     }
-    println!("encore {}",a.0);
+    println!("sortie");
 }

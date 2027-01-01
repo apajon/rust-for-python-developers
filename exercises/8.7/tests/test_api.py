@@ -49,3 +49,18 @@ def test_error():
     s.emit(4)
     assert log == [4]
     s.clear()
+
+
+def test_replace_during_delivery():
+    signal = native.Signal()
+    seen = []
+
+    def first(n):
+        seen.append(-n)
+        signal.on(seen.append)
+
+    signal.on(first)
+    signal.emit(7)
+    signal.emit(8)
+    assert seen == [-7, 8]
+    signal.clear()

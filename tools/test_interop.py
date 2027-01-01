@@ -10,6 +10,18 @@ ROOT = Path(__file__).resolve().parents[1]
 CODES = ("E0308", "E0308", "E0277", "E0594", "E0277", "E0382", "E0373", "E0603")
 
 
+OBSERVATIONS = {
+    "8.1": ["registered True", "result 7"],
+    "8.2": ["5.0", "TypeError"],
+    "8.3": ["[1.0, 2.0] [-2.0, -4.0] False", "2 3", "2 3", "1 4"],
+    "8.4": ["True False", "1.0 3.0 3.0 0.0"],
+    "8.5": ["TypeError 2.0", "ValueError 2.0", "accepted -4.0"],
+    "8.6": ["energy_attached", "extract", "25.0", "energy", "extract", "25.0"],
+    "8.7": ["before True", "received 7", "during True", "after False"],
+    "8.8": ["0.8.8", "0.0 [1, 1, 0]"],
+}
+
+
 def check(folder, kit, work):
     env = os.environ.copy()
     env.pop("VIRTUAL_ENV", None)
@@ -32,6 +44,9 @@ def check(folder, kit, work):
     print(kit, folder.name, flush=True)
     run("rustc", "--edition=2024", "--emit=metadata", "diagnostics/experiment.rs",
         failure=CODES[int(folder.name[-1])-1])
+    for lang in ("fr", "en"):
+        path = ROOT / "content" / lang / "solutions/M8" / (folder.name + ".md")
+        assert CODES[int(folder.name[-1])-1] in path.read_text(), path
     run("uv", "sync", "--locked", "--no-install-project", "--python", sys.executable)
     env["VIRTUAL_ENV"] = str(py.parent.parent)
     env["PATH"] = str(py.parent) + os.pathsep + env["PATH"]
@@ -61,6 +76,10 @@ def check(folder, kit, work):
             f"assert m.LESSON == '{folder.name}'", cwd=work)
         run("uv", "pip", "install", "--python", exe, "pytest>=8,<10")
         run(exe, "-I", "-m", "pytest", "-q", tests, cwd=work)
+        for interpreter in (py, exe):
+            lines = run(interpreter, "-I", folder / "observe.py", cwd=work).splitlines()
+            assert (lines[3:] if folder.name == "8.1" else lines) == OBSERVATIONS[folder.name], lines
+        print(folder.name, "development and wheel probes passed", flush=True)
         if (folder / "bench.py").exists():
             run(exe, "-I", folder / "bench.py", cwd=work)
 

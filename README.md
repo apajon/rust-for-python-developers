@@ -38,7 +38,7 @@ No previous experience with Rust, C, C++ or robotics is required.
 |---|---|
 | Curriculum | 56 lessons across 10 modules |
 | Practice | 52 guided projects and a two-part capstone |
-| Ownership lab | 47 additional compiler experiments |
+| Ownership lab | 63 additional compiler experiments |
 | Editions | English and French, each with a course book and a solutions volume |
 | Formats | Online reader, offline HTML and printable PDF |
 | Tools | Stable Rust, edition 2024, CPython 3.12, uv, PyO3 and Maturin |
@@ -184,7 +184,7 @@ Download a pair of ZIPs to work through individual modules. Extract each into it
 | 8 | Python integration | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M15-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M15-Solutions.zip) |
 | 9 | OrbitLab | [Exercises](https://apajon.github.io/rust-for-python-developers/Rust-M16-Exercises.zip) | [Solutions](https://apajon.github.io/rust-for-python-developers/Rust-M16-Solutions.zip) |
 
-The [additional ownership kit](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip) includes 47 standalone Rust programs. Fourteen deliberately fail to compile. Open `M3/index.html` and predict each diagnostic before checking the answer.
+The [additional ownership kit](https://apajon.github.io/rust-for-python-developers/Rust-M8-Labs.zip) includes 63 standalone Rust programs. Nineteen deliberately fail to compile. Open `M3/index.html` and predict each diagnostic before checking the answer.
 
 ## Contributing and translations
 

@@ -1,5 +1,7 @@
 # Contribuer au cours
 
+Avant de modifier une leçon ou un corrigé, lis le [manifeste pédagogique](docs/Manifeste-pedagogique.md).
+
 ## Prévisualisation
 
 ~~~sh

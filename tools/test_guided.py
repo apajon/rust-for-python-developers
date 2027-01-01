@@ -28,6 +28,9 @@ def check(milestone, expected, kit):
                 result = subprocess.run(['rustc','--edition=2024','--emit=metadata',
                                          'diagnostics/experiment.rs'], cwd=d, capture_output=True, text=True)
                 assert result.returncode and diagnostic in result.stderr, result.stderr
+                for lang in ("fr", "en"):
+                    path = root / "content" / lang / "solutions" / ("M" + d.name[0]) / (d.name + ".md")
+                    assert diagnostic in path.read_text(), (path, diagnostic)
             for args in (['check','--tests'], ['test'], ['test','--release']):
                 if kit == 'Exercises' and args[0] == 'test':
                     args = args + ['--test', 'validation']
@@ -48,13 +51,13 @@ def check(milestone, expected, kit):
                 if kit == "Solutions":
                     cargo("fmt","--check")
                     cargo("clippy","--offline","--locked","--all-targets","--all-features","--","-D","warnings")
-                    if d.name == "6.3":
+                    if d.name in ("6.3", "6.4"):
                         cargo("test","--offline","--locked","--no-default-features")
                         cargo("test","--offline","--locked","--all-features")
                     if (d / "examples/read.rs").exists():
                         output = subprocess.check_output(["cargo","run","--offline","--locked",
                             "--example","read","--all-features"], cwd=d, text=True)
-                        assert output.splitlines() == (["Some(2.0)", "count=1"] if d.name == "6.3" else ["Some(2.0)"])
+                        assert output.splitlines() == (["Some(2.0)", "count=1"] if d.name in ("6.3", "6.4") else ["Some(2.0)"])
                     if d.name == "6.4":
                         subprocess.run(["sh","audit.sh"],cwd=d,check=True,timeout=90)
             print(kit, d.name, count)

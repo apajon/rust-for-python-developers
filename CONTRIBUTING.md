@@ -1,5 +1,7 @@
 # Contributing to the course
 
+Before editing a lesson or a solution, read the [teaching manifesto](docs/Teaching-manifesto.md).
+
 ## Preview with Python 3.12 and uv
 
 ~~~sh

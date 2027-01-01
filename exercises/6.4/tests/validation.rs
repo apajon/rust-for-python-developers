@@ -28,3 +28,13 @@ fn missing() {
     assert_eq!(r.update(2, f64::INFINITY), Err(Failure::NonFinite));
     assert_eq!(r.get(2), None);
 }
+
+#[test]
+fn priority() {
+    let mut r = Registry::new();
+    r.insert(7, 2.).unwrap();
+    assert_eq!(r.update(9, f64::INFINITY), Err(Failure::NonFinite));
+    assert_eq!(r.insert(7, f64::NAN), Err(Failure::NonFinite));
+    assert_eq!(r.get(7), Some(2.));
+    assert_eq!(r.get(9), None);
+}

@@ -46,7 +46,7 @@ def include(z, out, ids, lang):
 <p>{t('Ouvre le dossier indiqué dans ton éditeur. Lis README.fr.md. Les fichiers sont déjà extraits. Ignore les boutons de téléchargement du livre. Pour 9.1 et 9.2, continue dans le même projet.', 'Open the listed folder in your editor and read README.md. Your files are already extracted. Skip the book’s download buttons. Keep the same project for 9.1 and 9.2.')}</p>
 <p>{t('La lecture ne demande aucune connexion. Installe Rust stable avant de partir. Les modules 8 et 9 nécessitent aussi uv, CPython 3.12 et les dépendances Cargo et Python. Prépare chaque environnement en ligne.', 'Reading requires no connection. Install stable Rust ahead of time. Modules 8 and 9 also require uv, CPython 3.12 and the Cargo and Python dependencies. Prepare each environment online.')}</p>
 <p>{t('Impression au format Lettre, taille réelle, recto verso sur le bord long. Imprime chaque volume séparément, couverture au recto.', 'Print at actual size on US Letter, duplex on the long edge. Start each volume separately with its cover on a right-hand page.')}</p>
-<p><a href="M3.zip">M3.zip</a> · {t('47 expériences supplémentaires. Après extraction, ouvre M3/index.html.', '47 extra experiments. Extract and open M3/index.html.')}</p>
+<p><a href="M3.zip">M3.zip</a> · {t('63 expériences supplémentaires. Après extraction, ouvre M3/index.html.', '63 extra experiments. Extract and open M3/index.html.')}</p>
 <ul>{''.join(rows)}</ul>
 <details><summary>{t('Après ton essai · corrigés','After your attempt · solutions')}</summary>
 <p><a href="Rust-V2-{answers}.html#toc">HTML</a> · <a href="Rust-V2-{answers}.pdf">PDF</a></p>

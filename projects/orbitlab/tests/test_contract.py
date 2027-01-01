@@ -124,6 +124,43 @@ class Contract:
         self.v.observe(False)
         self.assertEqual(self.v.version, 2)
 
+    def test_detached_event(self):
+        def capture():
+            tracker = self.factory(False)
+            history = []
+            tracker.on_sample(history.append)
+            try:
+                tracker.observe(True)
+                stamp = tracker.timestamp_ns
+                tracker.observe(False)
+                return history[0], stamp
+            finally:
+                tracker.clear()
+
+        event, stamp = capture()
+        self.assertEqual((event.was_in_shadow, event.in_shadow,
+                          event.version, event.timestamp_ns),
+                         (False, True, 1, stamp))
+
+    def test_clear_then_raise(self):
+        seen = []
+        error = LookupError("journal")
+
+        def interrupt(event):
+            seen.append((self.v.in_shadow(), event.version))
+            self.v.clear()
+            raise error
+
+        self.v.on_transition(interrupt)
+        self.v.on_ingress(lambda e: self.fail("late ingress"))
+        with self.assertRaises(LookupError) as caught:
+            self.v.observe(True)
+        self.assertIs(caught.exception, error)
+        self.assertEqual((self.v.in_shadow(), self.v.version), (True, 1))
+        self.v.observe(False)
+        self.assertEqual((self.v.in_shadow(), self.v.version), (False, 2))
+        self.assertEqual(seen, [(True, 1)])
+
     def test_release(self):
         import weakref
         import gc

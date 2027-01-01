@@ -13,6 +13,9 @@ cargo test --manifest-path core/Cargo.toml
 (cd native && maturin develop --release)
 python -m unittest discover -s tests
 python demo.py
+python replay.py
+python replay.py --native
+python replay.py --native --fail
 python bench.py
 (cd native && maturin build --release -i python)
 uv venv --python 3.12 .wheel

@@ -1,5 +1,5 @@
 fn consume(mut name:String)->String {
-    name.insert_str(0,"axis/");
+    name.insert_str(0,"sensor/");
     name
 }
 fn main() {

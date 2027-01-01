@@ -59,3 +59,23 @@ impl Signal {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+
+    #[test]
+    fn write_limit_preserves_state() {
+        let mut signal = Signal {
+            value: false,
+            write: u64::MAX,
+            version: 8,
+        };
+        let before = signal.snapshot();
+        let mut bus = Bus::default();
+        let result = catch_unwind(AssertUnwindSafe(|| signal.set(true, &mut bus)));
+        assert!(result.is_err());
+        assert_eq!(signal.snapshot(), before);
+    }
+}
