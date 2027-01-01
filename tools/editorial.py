@@ -5,7 +5,7 @@ import tomllib
 from pathlib import Path
 from statistics import median
 
-from snippets import ROOT, MARK, FILES
+from snippets import ROOT, MARK, FILES, NO_KIT
 
 
 HEADINGS = {
@@ -28,15 +28,50 @@ def analyze(text, expected, path):
         raise ValueError(f"{path}: unclosed fence")
     sections = re.split(r"^## (.+)$", text, flags=re.M)
     names = sections[1::2]
-    # Solutions may expand the analysis with titled diagnostic walkthroughs.
-    if "solutions" in path.parts:
-        valid = (names[:2] == expected[:2] and names[-2:] == expected[-2:]
-                 and [h for h in names if h in expected] == expected)
-    else:
-        valid = names[-4:] == expected and all(names.count(h) == 1 for h in expected)
-    if path.parent.name == "M0":
-        # Narrative lessons have their own sequence of experiments and debriefs.
+    lang = path.parents[2].name
+    module = int(path.parent.name[1:])
+    number = path.stem
+    solution = "solutions" in path.parts
+    if module == 0:
         valid = len(names) >= 3 and len(set(names)) == len(names)
+    elif solution:
+        required = expected.copy()
+        if number == "7.4":
+            required[0] = {"fr": "Le client de supervision", "en": "The monitoring client"}[lang]
+        valid = ([h for h in names if h in required] == required
+                 and names[-2:] == required[-2:])
+    elif module < 6:
+        valid = names[-4:] == expected and all(names.count(h) == 1 for h in expected)
+    else:
+        # In the connected projects the lab itself is the practical assignment.
+        # A transition to the next lesson can follow the three review sections.
+        if module in (6, 7):
+            lab = {"fr": "Atelier Cargo", "en": "Cargo lab"}[lang] + " · " + number
+        elif module == 8:
+            lab = {"fr": "Atelier Rust et Python", "en": "Rust and Python lab"}[lang] + " · " + number
+        else:
+            prefix = "1 • " if number == "9.1" else "4 • "
+            lab = next((h for h in names if h.startswith(prefix)), "")
+        required = [lab, *expected[1:]]
+        bridge = module == 6 or number == "7.4"
+        review = names[:-1] if bridge else names
+        valid = ([h for h in names if h in required] == required
+                 and review[-3:] == expected[1:])
+    markers = re.findall(r"{{(download|starter|validation|pytest|answer) ([^}]+)}}", text)
+    required_tags = []
+    if number not in NO_KIT:
+        if solution:
+            required_tags = ["answer"] if module < 9 else []
+        else:
+            required_tags = ["download"]
+            if 1 <= module <= 8:
+                required_tags.append("starter")
+            if module == 8:
+                required_tags.append("pytest")
+            elif any(tag == "validation" for tag, _ in markers) and 1 <= module <= 7:
+                required_tags.append("validation")
+    if markers != [(tag, number) for tag in required_tags]:
+        raise ValueError(f"{path}: unexpected lab references {markers}")
     if not valid:
         raise ValueError(f"{path}: check sections {names}")
     if any(not body.strip() for body in sections[2::2]):
@@ -57,12 +92,14 @@ def run():
             pair = []
             for lang, headings in HEADINGS.items():
                 p = ROOT / "content" / lang / kind / ("M" + n.split(".")[0]) / (n + ".md")
-                count, refs = analyze(p.read_text(), headings[i], p)
-                pair.append(refs)
+                text = p.read_text(encoding="utf-8")
+                count, refs = analyze(text, headings[i], p)
+                pair.append((refs, re.findall(r"{{(?!example )[^}]+}}", text),
+                             set(re.findall(r"\bE[0-9]{4}\b", text))))
                 counts.append(count)
             if pair[0] != pair[1]:
-                raise ValueError(f"{kind}/{n}: inconsistent examples")
-            references.extend(pair[0])
+                raise ValueError(f"{kind}/{n}: inconsistent examples, lab references or diagnostics")
+            references.extend(pair[0][0])
         used.update(references)
         rows.append([n, *counts, len(references)])
     if used != set(FILES):

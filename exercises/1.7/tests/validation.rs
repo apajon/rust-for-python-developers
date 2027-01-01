@@ -54,6 +54,10 @@ fn products() {
 
 #[test]
 fn velocity() {
+    let q = [0., std::f64::consts::FRAC_PI_2];
+    let [x, y] = forward_velocity(q, [0., 1.], LENGTHS);
+    near(x, -0.7);
+    near(y, 0.);
     let [x, y] = forward_velocity([0., std::f64::consts::FRAC_PI_2], [1., 0.5], LENGTHS);
     near(x, -1.05);
     near(y, 1.);

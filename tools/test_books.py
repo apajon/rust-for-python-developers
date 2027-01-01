@@ -37,10 +37,10 @@ for lang, archive, names in [
                 page = data.decode()
                 assert f'<html lang="{lang}">' in page
                 assert "{{" + "example " not in page
-                assert page.count('<section id="l') == len(ids) + 1 + 13 * i
+                assert page.count('<section id="l') == len(ids) + 1 + 14 * i
                 for n in ids:
                     assert page.count(f'<section id="l{n}"') == 1
-                assert ('id="lB.11"' in page) == bool(i)
+                assert ('id="lB.12"' in page) == bool(i)
 print("All four books and both offline archives passed")
 
 with ZipFile("_site/Rust-M8-Labs.zip") as z:

@@ -17,3 +17,10 @@ fn refusal() {
     assert_eq!(insert(&mut d, 1, f64::INFINITY), Err(Failure::NonFinite));
     assert!(d.is_empty());
 }
+#[test]
+fn priority() {
+    let mut d = Data::from([(7, 2.)]);
+    assert_eq!(update(&mut d, 9, f64::INFINITY), Err(Failure::NonFinite));
+    assert_eq!(insert(&mut d, 7, f64::NAN), Err(Failure::NonFinite));
+    assert_eq!(d, Data::from([(7, 2.)]));
+}

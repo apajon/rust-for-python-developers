@@ -71,6 +71,9 @@ def export(dest):
                     if "~~~" in raw:
                         raise ValueError(f"Expected shared blocks in {p}")
                     for typ, text in book.parse(raw):
+                        if typ == "table":
+                            pages.append(book.table_html(text))
+                            continue
                         if text.startswith(LAB_BASE + 'Rust-M'):
                             pages.append(f'<p><a href="Exercises/{p.stem}/Cargo.toml">Exercises/{p.stem}/Cargo.toml</a></p>')
                             continue

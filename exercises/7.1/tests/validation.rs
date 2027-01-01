@@ -20,3 +20,17 @@ fn series() {
     assert_eq!(transform(&xs, |x| x + delta), [5, 1, 5]);
     assert!(transform(&[], |x| x).is_empty());
 }
+
+#[test]
+fn exactly_once() {
+    use std::cell::Cell;
+    let calls = Cell::new(0);
+    let record = |x| {
+        calls.set(calls.get() + 1);
+        x
+    };
+    assert!(transform(&[], record).is_empty());
+    assert_eq!(calls.get(), 0);
+    assert_eq!(transform(&[4, 4, 0], record), [4, 4, 0]);
+    assert_eq!(calls.get(), 3);
+}

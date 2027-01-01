@@ -22,6 +22,10 @@ pub struct Registry {
     data: Data,
 }
 impl Registry {
+    #[cfg(feature = "diagnostics")]
+    pub fn count(&self) -> usize {
+        todo!()
+    }
     pub fn new() -> Self {
         todo!()
     }

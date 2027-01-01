@@ -8,6 +8,6 @@ Place les instructions dans main et les définitions au niveau du module. Certai
 ## Périmètre et vérification
 Rust stable, édition 2024, CPython 3.12 classique et PyO3 0.27.2. La lecture fonctionne hors ligne. Prépare les outils et les dépendances avant de compiler sans réseau. Construis et teste chaque wheel avec le même interpréteur.
 ## Depuis le ZIP
-Décompresse tout et ouvre index.html. Les activités 0.0 et 0.5 se font sans téléchargement. Les projets 0.1 à 0.4 sont facultatifs. Les 52 projets numérotés sont dans exercises/ avec leur numéro. Les leçons 9.1 et 9.2 partagent exercises/orbitlab. Les corrigés exécutables se trouvent dans solutions/ aux mêmes chemins relatifs. M3.zip ajoute 47 expériences.
+Décompresse tout et ouvre index.html. Les activités 0.0 et 0.5 se font sans téléchargement. Les projets 0.1 à 0.4 sont facultatifs. Les 52 projets numérotés sont dans exercises/ avec leur numéro. Les leçons 9.1 et 9.2 partagent exercises/orbitlab. Les corrigés exécutables se trouvent dans solutions/ aux mêmes chemins relatifs. M3.zip ajoute 63 expériences.
 ## Impression
 Choisis le format Lettre, la taille réelle et le recto verso sur le bord long. Commence chaque volume au recto pour conserver les marges de reliure.

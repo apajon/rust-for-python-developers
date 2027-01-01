@@ -84,7 +84,7 @@ def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
         src=((base / "solutions")/p.parent.name/p.name if corr else p).read_text()
         entries.append((n,title,parse(src)))
     if corr:
-        for root,letter,files in [('robot','A',['Cargo.toml','src/main.rs']),('orbitlab','B',['README.md','core/Cargo.toml','core/src/lib.rs','native/Cargo.toml','native/pyproject.toml','native/src/lib.rs','reference.py','tests/test_contract.py','demo.py','tests/test_prediction.py','bench.py'])]:
+        for root,letter,files in [('robot','A',['Cargo.toml','src/main.rs']),('orbitlab','B',['README.md','core/Cargo.toml','core/src/lib.rs','native/Cargo.toml','native/pyproject.toml','native/src/lib.rs','reference.py','tests/test_contract.py','demo.py','tests/test_prediction.py','bench.py','replay.py'])]:
             for i,f in enumerate(files,1):
                 src=(Path("projects")/root/f).read_text()
                 if lang == "en" and f == "README.md":
@@ -189,7 +189,7 @@ def render(corr, lang="fr", *, dest=dest, version="", exercise_url=""):
                     reserve=0
                     if typ=='head' and idx+1<len(rows):
                         follow=rows[idx+1]
-                        reserve=gap+min(14,len(follow[1]))*follow[4]+(20 if follow[0]=='code' else 0)
+                        reserve=gap+min(14,len(follow[1]))*follow[4]+(26 if follow[0]=='code' else 0)
                         if ls[0].startswith(('Complément ', 'Optional practice ', 'Bilan du module', 'Wrapping up')) or ls[0] in ('Travail pratique','Étude de cas','Practice','Case study'):
                             reserve=min(490,gap+sum(len(r[1])*r[4]+r[5] for r in rows[idx+1:])-rows[-1][5])
                     if y+len(ls)*lead+reserve>729: x,y=cont()

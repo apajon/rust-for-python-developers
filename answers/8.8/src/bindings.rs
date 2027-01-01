@@ -50,7 +50,10 @@ impl Signal {
         self.cb = None;
     }
     fn emit(slf: Py<Self>, py: Python<'_>, n: u64) -> PyResult<()> {
-        let cb = slf.borrow(py).cb.as_ref().map(|f| f.clone_ref(py));
+        let cb = {
+            let state = slf.try_borrow(py)?;
+            state.cb.as_ref().map(|f| f.clone_ref(py))
+        };
         if let Some(f) = cb {
             f.call1(py, (n,))?;
         }

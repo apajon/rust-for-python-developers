@@ -56,3 +56,19 @@ fn failure() {
     assert!(result.is_err());
     assert_eq!(s.snapshot(), (true, 1, 1));
 }
+
+#[test]
+fn filtering() {
+    use std::{cell::Cell, rc::Rc};
+    let counts = Rc::new(Cell::new((0, 0)));
+    let mut bus = Bus::default();
+    for target in [Kind::Change, Kind::Change, Kind::Rise] {
+        let out = Rc::clone(&counts);
+        bus.on(move |e| {
+            let (calls, hits) = out.get();
+            out.set((calls + 1, hits + i32::from(e.kind == target)));
+        });
+    }
+    Signal::new(false).set(true, &mut bus);
+    assert_eq!(counts.get(), (9, 3));
+}

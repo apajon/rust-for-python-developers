@@ -64,5 +64,10 @@ with tempfile.TemporaryDirectory() as tmp:
         run(py, "-I", "-c", "import sys, orbitlab_native as m; from pathlib import Path; "
             "assert Path(m.__file__).is_relative_to(sys.prefix)")
         print(run(py, *tests))
+        for flags in ([], ["--fail"]):
+            expected = run(py, "replay.py", *flags)
+            assert expected == run(py, "replay.py", "--native", *flags)
+            assert expected.splitlines()[-1] == "first 0 1 1"
+            assert ("1 error 1 1" in expected) == bool(flags)
         assert run(py, "demo.py").splitlines()[-1] == "False 2"
         print(run(py, "bench.py"))

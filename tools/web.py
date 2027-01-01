@@ -155,7 +155,7 @@ def build(out, ids, languages, texts):
             history = t("Toutes les éditions sur GitHub", "All editions on GitHub")
             docs += f'<p><a class="btn" href="{RELEASES}">{history} →</a></p>'
             lab_url = ("" if root else "../") + "Rust-M8-Labs.zip"
-            lab_text = t("Module 3 · 47 expériences rustc", "Module 3 · 47 rustc experiments")
+            lab_text = t("Module 3 · 63 expériences rustc", "Module 3 · 63 rustc experiments")
             docs += f'<p><a class="btn" href="{lab_url}">{lab_text} · ZIP ↓</a></p>'
             base = "" if root else "../"
             labels = ("Exercices", "Corrigés") if fr else ("Exercises", "Solutions")

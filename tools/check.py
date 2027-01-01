@@ -15,6 +15,15 @@ else:
     from snippets import FILES, MARK, ROOT, code, expand
 
 FAIL = {
+    "l7.3-3": "E0597",
+    "l4.2-11": "E0369",
+    "l4.4-11": "E0308",
+    "l4.2-10": "E0277",
+    "l3.2-10": "E0382",
+    "l3.3-10": "E0382",
+    "l3.4-10": "E0502",
+    "l3.6-10": "E0597",
+    "l3.8-10": "E0507",
     "l3.2-4": "E0382",
     "l3.3-4": "E0204",
     "l3.4-4": "E0506",
@@ -33,6 +42,14 @@ FAIL = {
     "l3.8-3": "E0507",
 }
 CONTEXT = {
+    "l4.3-11": "l4.3-1 l4.3-2 l4.3-3",
+    "l4.4-11": "l4.4-2",
+    "s4.5-11": "s4.5-1",
+    "s5.2-10": "l5.2-2 l5.2-3",
+    "s5.3-10": "l5.3-2",
+    "s5.4-10": "l5.3-1 s5.3-1 l5.4-1",
+    "s4.3-10": "l4.3-1 l4.3-2 l4.3-3",
+    "s4.4-10": "l4.4-2",
     "s1.5-1": "s1.4-1",
     "l2.2-3": "l2.2-2",
     "l3.6-4": "l3.6-3",
@@ -43,12 +60,13 @@ CONTEXT = {
     "l4.4-1": "l4.3-1",
     "l4.4-3": "l4.4-2",
     "l5.2-3": "l5.2-2",
+    "l6.4-4": "l6.4-2",
     "l6.2-1": "l5.4-1",
     "l7.4-2": "l7.4-1",
     "s2.8-1": "l2.8-1",
     "s3.7-1": "l3.7-1",
     "s4.2-1": "s4.1-1",
-    "s4.3-1": "l4.3-1",
+    "s4.3-1": "l4.3-1 l4.3-2",
     "s4.4-1": "l4.3-1 l4.4-1",
     "s5.2-1": "l5.2-1",
     "s5.3-1": "l5.3-1",
@@ -56,7 +74,6 @@ CONTEXT = {
     "s6.3-1": "l5.4-1",
     "s6.4-2": "l5.4-1",
     "s7.3-1": "l7.3-1",
-    "s7.4-1": "l7.4-1",
 }
 CHECKS = {
     "s1.3-1": "assert_eq!(distance_2d(1.,2.,4.,6.),5.); assert_eq!(calibrated_position(-1250,25),-1.225);",
@@ -64,16 +81,13 @@ CHECKS = {
         assert_eq!(clamp_joints([2.;6],[-1.;6],[1.;6]),[1.;6]);""",
     "s1.6-1": 'assert_eq!(state((false,true,true)),"Fault"); assert_eq!(vector([1,0,0]),"X");',
     "s2.3-1": "assert!(!may_move(&State::Fault(1))); assert!(may_move(&State::Ready));",
-    "s5.1-1": 'assert_eq!(positive(-1),Err("négatif")); assert_eq!(positive(1),Ok(1));',
+    "s5.1-1": 'assert_eq!(positive(-1),Err("negative")); assert_eq!(positive(0),Err("zero")); assert_eq!(positive(1),Ok(1)); let m=Map::new();assert_eq!(require(&m,"x"),Err("missing"));',
     "s4.2-1": "check();",
     "s2.8-1": """let mut r=Registry::new();
         for (t,x) in [(1,2.),(1,9.),(2,f64::NAN)] {
             r.push(Measurement{id:12,value:x,timestamp_ns:t});
         }
         assert_eq!(r.get(12).unwrap().value,2.);""",
-    "s7.4-1": """assert_eq!(kinds(false,true),vec![Kind::Update,Kind::Change,Kind::Rise]);
-        assert_eq!(kinds(true,true),vec![Kind::Update]);
-        assert_eq!(kinds(true,false),vec![Kind::Update,Kind::Change,Kind::Fall]);""",
     "l1.7-2": """let q=[0.1,0.2]; let j=jacobian(q,LENGTHS);
         for i in 0..2 { let col=numerical_column(q,i);
         for r in 0..2 { assert!((col[r]-j[r][i]).abs()<1e-8); } }""",
@@ -111,9 +125,13 @@ def assemble(key):
     prefix = "\n".join(
         code(other).split("fn main(")[0] for other in CONTEXT.get(key, "").split()
     )
+    if key == "s4.5-10":
+        return code("s4.5-1").split("fn main(")[0].rstrip()[:-1] + text + "\n}", ["--test"]
     if key == "l0.2-4":
         prefix = "mod sensor {\n" + code("l0.2-3") + "\n}"
         text = text.replace("mod sensor;", "")
+    if key in {"l2.8-10", "s2.8-10"}:
+        prefix = "mod lab_2_8 {\n" + (ROOT / "answers/2.8.rs").read_text() + "\n}"
     if key == "l1.7-10":
         prefix = "mod lab_1_7 {\n" + (ROOT / "answers/1.7.rs").read_text() + "\n}"
     if key == "l1.7-2":
@@ -121,17 +139,15 @@ def assemble(key):
             0
         ]
     if key == "l3.8-2":
-        prefix = (
-            code("s3.8-1").split("fn main(")[0]
-            + """
-        impl Label {fn replace(&mut self,n:String)->String{std::mem::replace(&mut self.text,n)}}"""
-        )
+        prefix = code("s3.8-1").split("fn main(")[0]
     if key == "s7.4-1":
-        prefix += (
-            "\n"
-            + ("type Handler" + code("l7.3-1").split("type Handler")[1] + "\n")
-            + code("s7.3-1").split("fn main(")[0]
-        )
+        client = (ROOT / "answers/7.4/examples/monitor.rs").read_text()
+        assert text.strip() in client
+        bus = (ROOT / "exercises/7.4/src/bus.rs").read_text()
+        signal = (ROOT / "answers/7.4/src/signal.rs").read_text()
+        return ("mod bus {\n" + bus + "\n} use bus::Bus;\nmod signal {\n"
+                + signal + "\n} use signal::{Event, Signal};\n"
+                + client.split("use signals::{Bus, Signal};")[1]), ["--test"]
     if key in ["l6.1-2", "l6.1-4"]:
         prefix = (
             "extern crate self as state_core; mod counting {\n" + code("l6.1-3") + "\n}"
