@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.0.0-rc.2 (release candidate)
+
+The English and French editions now cover 56 lessons in 10 modules. Readers can follow a measurement from a Rust registry into a Python callback and compare the result with a pure Python implementation.
+
+### Learning path
+
+- Work from a first Cargo build to the planar robot exercise with the units, equations and numerical checks supplied.
+- Explore ownership through 63 standalone experiments, including 19 deliberate compilation failures.
+- Trace how errors, subscriptions and state changes interact across modules. Each of the eight Python integration labs includes an observation script.
+- Replay a failing OrbitLab callback against both implementations and explain which notifications are lost.
+
+### Books and checks
+
+- Use 52 numbered projects and one shared two-part capstone with separate starting points and worked solutions.
+- Check expected compiler diagnostics against both language editions. Verify the exercises bundled with the books and the behavior of installed wheels.
+
+See the [RC2 reading and review guide](docs/RELEASE-v1.0.0-rc.2.md). The [course audit](docs/Audit-M30.md) records the scope and limits of the checks.
+
 ## v1.0.0-rc.1 (release candidate)
 
 The first release candidate covers 54 lessons in English and French, from the first Cargo project to a tested native Python wheel. The language editions share code examples and keep answers in a separate volume.

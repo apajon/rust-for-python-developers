@@ -96,9 +96,11 @@ Turn individual functions into a tested library and make it available to Python 
 
 ## Teaching approach
 
-Each lesson starts with a concept and a comparison with Python where useful. Read the example, predict the result and test your prediction. Some exercises deliberately trigger a compiler error so you can identify the violated rule before changing the code.
+What happens if a Python callback unsubscribes itself while Rust is calling it? In [lesson 8.7](https://apajon.github.io/rust-for-python-developers/en/lessons/8.7.html), you remove the last Python name for a listener, trigger two notifications and watch when the listener disappears. By then, you have already used the same borrowing rules to update a sensor registry.
 
-Early labs provide function signatures, expected outputs and progressive hints. Later projects leave more decisions about interfaces, validation and testing to you. Use the matching lesson number in the solutions volume to review your implementation.
+In the first labs, you get a function signature, a few concrete inputs and a test you can run immediately. Later, you decide which operations belong in the public API and what a caller can safely assume after a failure. The worked solutions explain how to check those decisions.
+
+Some programs deliberately fail to compile. Before applying a suggested fix, identify the line that created the constraint and the line that broke it. That habit also helps when reviewing AI-generated Rust that adds a clone to make a diagnostic disappear.
 
 ### A sample exercise
 
@@ -157,6 +159,17 @@ You build a Rust library, package it as an installable Python wheel and run a de
 
 <a id="books"></a>
 
+### Replay a failed notification
+
+After building the extension, run these commands from the OrbitLab directory in the same Python environment.
+
+```sh
+python replay.py --fail
+python replay.py --native --fail
+```
+
+The first command runs the Python reference. The second runs the installed Rust extension. Compare the state just after the error and again after the next reading. Would retrying the first reading deliver the notification that was missed?
+
 ## Books and offline access
 
 Extract the ZIP for your language and open `index.html`. Both volumes, the starter projects and the runnable solutions are included. Work in `exercises/` and keep `solutions/` for review.
@@ -192,7 +205,7 @@ Corrections, exercise improvements and technical reviews are welcome. To [report
 
 The course is available in English and French. To contribute another language, start with a pull request for one lesson.
 
-[Contribution guidelines](CONTRIBUTING.md) · [Translation guidelines](TRANSLATING.md)
+[Contribution guidelines](CONTRIBUTING.md) · [Teaching manifesto](docs/Teaching-manifesto.md) · [Translation guidelines](TRANSLATING.md) · [Changelog](CHANGELOG.md)
 
 ## License
 

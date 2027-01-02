@@ -2,6 +2,20 @@
 
 Before editing a lesson or a solution, read the [teaching manifesto](docs/Teaching-manifesto.md).
 
+## Review a teaching change
+
+Start with the last exercise in the preceding lesson. Tell readers which file to keep, what to predict and which observation distinguishes two explanations. Supply any domain equations and units. Keep the complete solution in the solutions volume.
+
+For an intentional failure, reproduce the diagnostic in the starter project. Explain in the solution which line introduces the constraint and which line breaks it. Keep example IDs in the same order across languages. A [new translation](TRANSLATING.md) can start with one lesson.
+
+Run these checks from the repository root with Python 3.12 before building the books. If a translation review is pending, flag it in the PR and follow the translation guide before approving changes.
+
+~~~sh
+python3 tools/editorial.py
+python3 tools/test_editorial.py
+python3 tools/translations.py
+~~~
+
 ## Preview with Python 3.12 and uv
 
 ~~~sh
@@ -13,9 +27,11 @@ Open http://127.0.0.1:8000/ or _site/index.html. Each lesson and solution has a 
 
 ## GitHub Pages
 
+The [release guide](docs/Releasing.md) covers Pages, previews and stable editions.
+
 Select GitHub Actions under Settings > Pages. Run the Livre et site workflow from main. Subsequent pushes to main publish the generated site. Pull requests only build and test.
 
-The workflow checks lesson pairs, links and Python reference tests. It also compiles the shared examples, verifies expected errors and tests two installed Python wheels on Linux. See [example validation](examples/README.md). See [OrbitLab](projects/orbitlab/README.md) for native build commands.
+The workflow checks lesson pairs, links and Python reference tests. It also compiles the shared examples, verifies expected errors and tests all eight PyO3 labs and OrbitLab with installed wheels on Linux. See [example validation](examples/README.md). See [OrbitLab](projects/orbitlab/README.md) for native build commands.
 
 ## Reader
 
