@@ -4,24 +4,32 @@ Use the **Livre et site** workflow in GitHub Actions. Normal pushes to main upda
 
 ## Rehearse without publishing
 
-Select **Run workflow**, choose main and fill **preview** with the proposed tag, for example `v1.0.0-rc.1`. A nonempty preview skips Pages deployment. Download the artifact named books followed by the run ID and attempt. GitHub retains it for seven days. The URLs in these preview PDFs become usable after publication. Both book ZIPs already contain the matching projects.
+Select **Run workflow**, choose main and fill **preview** with the proposed tag, for example `v1.0.0-rc.2`. A nonempty preview skips Pages deployment. Download the artifact named books followed by the run ID and attempt. GitHub retains it for seven days. The URLs in these preview PDFs become usable after publication. Both book ZIPs already contain the matching projects.
 
 An empty preview on main runs the normal Pages deployment. Pull requests check a temporary version without uploading a release. Neither case creates a tag.
 
 ## Publish from the reviewed commit
 
-After the merge and a successful build on main, check the displayed commit before tagging. Use a new annotated tag for each edition.
+Before tagging, review the [changelog](../CHANGELOG.md) and [RC2 notes](RELEASE-v1.0.0-rc.2.md). The following example is for RC2. For later editions use a new version throughout. Run the first block after merging the documentation PR.
 
 ```bash
 git switch main
 git pull --ff-only origin main
 git status --short
-git log -1 --oneline
-git tag -a v1.0.0-rc.1 -m "First public release candidate"
-git push origin refs/tags/v1.0.0-rc.1
+git log -1 --oneline origin/main
+git ls-remote --tags origin refs/tags/v1.0.0-rc.2
+```
+
+Check that the working tree is clean and the tag lookup succeeded with no output. Confirm the [workflow on main](https://github.com/apajon/rust-for-python-developers/actions/workflows/pages.yml) succeeded for the displayed commit. Tag that exact remote-tracking commit.
+
+```bash
+git tag -a v1.0.0-rc.2 -m "Second release candidate: guided Rust labs and Python integration" origin/main
+git push origin refs/tags/v1.0.0-rc.2
 ```
 
 Supported tags are vX.Y.Z and vX.Y.Z-alpha.N, vX.Y.Z-beta.N or vX.Y.Z-rc.N. Numeric components have no leading zeroes and the full tag is limited to 48 characters. Build metadata is excluded. Prereleases never take the Latest badge on GitHub. GitHub applies its default ordering to stable editions. The README badge includes previews.
+
+The release description includes download links and GitHub-generated changes. The editorial notes live in the tagged repository. To include them in the description, append them in the GitHub release editor after publication, preserving the generated links.
 
 The workflow uses the built-in GitHub token. Only the release job requests contents write access. It downloads the artifact by ID, verifies checksums, resolves the remote tag to a commit and compares it with the manifest. GitHub generates the change notes and the workflow adds both book links. Restrict creation of version tags to release maintainers using repository rulesets where appropriate.
 
@@ -47,8 +55,8 @@ python publish.py
 python tools/test_books.py
 python tools/test_release.py
 python tools/test_print.py
-python tools/package_release.py v1.0.0-rc.1
-python tools/test_package.py dist/v1.0.0-rc.1
+python tools/package_release.py v1.0.0-rc.2
+python tools/test_package.py dist/v1.0.0-rc.2
 ```
 
 Use an empty output directory for each attempt. The last command replaces GitHub CLI with a local test double and checks success, a changed tag target and a damaged archive. It never publishes.

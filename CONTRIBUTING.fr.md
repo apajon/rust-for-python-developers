@@ -2,6 +2,20 @@
 
 Avant de modifier une leçon ou un corrigé, lis le [manifeste pédagogique](docs/Manifeste-pedagogique.md).
 
+## Vérifier une modification pédagogique
+
+Reprends le dernier exercice de la leçon précédente. Précise quel fichier conserver, ce que le lecteur peut prédire et quelle observation permet de départager deux explications. Donne les unités et les formules nécessaires. Garde la solution complète dans le volume des corrigés.
+
+Pour une erreur volontaire, vérifie le diagnostic depuis le projet de départ. Explique dans le corrigé quelle ligne impose la contrainte et quelle ligne la viole. Conserve les mêmes identifiants d’exemples dans les deux langues. Une nouvelle traduction peut commencer par une seule leçon selon le [guide de traduction](TRANSLATING.md).
+
+Depuis la racine du dépôt, avec Python 3.12, lance les contrôles suivants avant de générer les livres. Si une révision linguistique est demandée, indique-la dans la PR et suis le guide avant de valider les changements.
+
+~~~sh
+python3 tools/editorial.py
+python3 tools/test_editorial.py
+python3 tools/translations.py
+~~~
+
 ## Prévisualisation
 
 ~~~sh
@@ -13,9 +27,11 @@ Ouvre http://127.0.0.1:8000/ ou directement _site/index.html. Le script construi
 
 ## GitHub Pages
 
+La procédure de [publication](docs/Releasing.md) distingue le site, les préversions et les éditions stables.
+
 Pour un nouveau dépôt, crée le dépôt vide sur GitHub puis pousse la branche main. Dans Settings > Pages > Build and deployment, choisis GitHub Actions comme source. Dans Actions > Livre et site, lance Run workflow sur main si nécessaire. L’étape deployment affiche l’adresse du site.
 
-Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI compile les exemples Rust, vérifie les erreurs attendues et teste les deux roues Python sous Linux. Les commandes de test natives figurent dans projects/orbitlab/README.md.
+Chaque push sur main reconstruit les livres, contrôle les liens, exécute les tests Python de référence et déploie _site/. Les pull requests vérifient la construction sans déployer. La CI compile les exemples Rust, vérifie les erreurs attendues et teste les huit ateliers PyO3 et OrbitLab avec des wheels installées sous Linux. Les commandes de test natives figurent dans projects/orbitlab/README.md.
 
 ## Éditions autonomes
 
